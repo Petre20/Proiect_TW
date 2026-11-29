@@ -1,7 +1,19 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr, field_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, SecretStr, computed_field, field_validator
+
+from app.services.avatar import avatar_version
+
+
+def normalize_display_name(value: str) -> str:
+    value = value.strip()
+    if not value:
+        raise ValueError("Numele este obligatoriu.")
+    return value
+
+
+DisplayName = Annotated[str, Field(min_length=1, max_length=100), AfterValidator(normalize_display_name)]
 
 
 class AuthInput(BaseModel):
@@ -18,16 +30,8 @@ class EmailInput(AuthInput):
 
 
 class RegisterInput(EmailInput):
-    name: str = Field(min_length=1, max_length=100)
+    name: DisplayName
     password: SecretStr = Field(min_length=8, max_length=128)
-
-    @field_validator("name")
-    @classmethod
-    def normalize_name(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Numele este obligatoriu.")
-        return value
 
 
 class LoginInput(EmailInput):
@@ -49,6 +53,14 @@ class UserOutput(BaseModel):
     email_verified: bool
     interests: list[str]
     created_at: datetime
+    avatar_key: str | None = Field(default=None, exclude=True)
+
+    @computed_field
+    @property
+    def avatar_url(self) -> str | None:
+        if self.avatar_key is None:
+            return None
+        return f"/api/users/me/avatar?v={avatar_version(self.avatar_key)}"
 
 
 class MessageOutput(BaseModel):

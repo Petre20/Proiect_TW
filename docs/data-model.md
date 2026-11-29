@@ -36,6 +36,7 @@ Stocheaza informatiile necesare autentificarii, verificarii emailului, administr
 | `email_verified` | BOOLEAN | Indica daca emailul a fost verificat |
 | `email_verification_token_hash` | TEXT, NULL | Hash-ul tokenului de verificare |
 | `email_verification_expires_at` | TIMESTAMPTZ, NULL | Momentul expirarii tokenului |
+| `avatar_key` | TEXT, NULL | Cheia obiectului din R2 pentru poza de profil |
 | `interests` | TEXT[] | Lista temelor de interes selectate, de exemplu `running`, `habits` sau `recovery` |
 | `created_at` | TIMESTAMPTZ | Momentul crearii contului |
 
