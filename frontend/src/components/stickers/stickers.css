@@ -1,0 +1,35 @@
+:root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer components {
+  .sticker {
+    display: block;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: visible;
+    filter: drop-shadow(0 3px 0 rgb(15 61 46 / 0.26));
+    rotate: var(--tilt, 0deg);
+    scale: 1;
+    transition:
+      rotate 0.4s var(--spring),
+      scale 0.4s var(--spring),
+      opacity 0.4s,
+      filter 0.4s;
+  }
+
+  .dark .sticker {
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.45));
+  }
+
+  [data-fx]:is(:hover, :has(:focus-visible), [data-go]) .sticker {
+    rotate: 0deg;
+    scale: 1.1;
+  }
+
+  .sticker.is-ghost {
+    opacity: 0.62;
+    filter: grayscale(0.55) drop-shadow(0 2px 0 rgb(15 61 46 / 0.2));
+  }
+}
