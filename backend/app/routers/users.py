@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from app.dependencies import AppSettings, DatabaseSession, get_current_user, require_trusted_request
 from app.models import User
@@ -17,6 +17,23 @@ router = APIRouter(prefix="/api/users/me", tags=["Profil"])
 trusted = [Depends(require_trusted_request)]
 CurrentUser = Annotated[User, Depends(get_current_user)]
 STORAGE_UNAVAILABLE = "Stocarea imaginilor nu este disponibila."
+TOO_LARGE = "Imaginea trebuie sa aiba cel mult 5 MB."
+
+
+async def read_avatar_body(request: Request) -> bytes:
+    # Corpul brut este citit in flux si oprit la limita, fara a-l salva integral pe disc.
+    declared = request.headers.get("content-length", "")
+    if declared.isdigit() and int(declared) > MAX_AVATAR_BYTES:
+        raise HTTPException(413, TOO_LARGE)
+    body = bytearray()
+    async for chunk in request.stream():
+        body += chunk
+        if len(body) > MAX_AVATAR_BYTES:
+            raise HTTPException(413, TOO_LARGE)
+    return bytes(body)
+
+
+AvatarBody = Annotated[bytes, Depends(read_avatar_body)]
 
 
 @router.patch("", response_model=UserOutput, dependencies=trusted)
@@ -30,15 +47,14 @@ def update_profile(payload: ProfileUpdate, response: Response, user: CurrentUser
 
 @router.put("/avatar", response_model=UserOutput, dependencies=trusted)
 def upload_avatar(
-    response: Response, user: CurrentUser, database: DatabaseSession, settings: AppSettings,
-    file: Annotated[UploadFile, File()],
+    response: Response, user: CurrentUser, database: DatabaseSession, settings: AppSettings, body: AvatarBody,
 ) -> User:
     if not settings.r2_enabled:
         raise HTTPException(503, STORAGE_UNAVAILABLE)
     try:
-        content = process_avatar(file.file.read(MAX_AVATAR_BYTES + 1))
+        content = process_avatar(body)
     except AvatarTooLargeError:
-        raise HTTPException(413, "Imaginea trebuie sa aiba cel mult 5 MB.") from None
+        raise HTTPException(413, TOO_LARGE) from None
     except InvalidAvatarError:
         raise HTTPException(422, "Imaginea trebuie sa fie JPEG, PNG sau WebP, de cel mult 5 MB.") from None
     try:
