@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.models import User
+from app.services.google_avatar import import_google_avatar
 from app.services.sessions import issue_session
 
 
@@ -73,6 +74,7 @@ def complete_google_login(claims: dict, next_path: str, request: Request, databa
         return google_error(settings, "google_failed", next_path)
 
     user = database.scalar(select(User).where(User.google_sub == subject))
+    created = user is None
     if user is None:
         if database.scalar(select(User.id).where(func.lower(User.email) == email)) is not None:
             # Asocierea automata dupa email ar putea prelua un cont existent.
@@ -88,6 +90,7 @@ def complete_google_login(claims: dict, next_path: str, request: Request, databa
             database.rollback()
             # Permite finalizarea a doua autentificari concurente pentru acelasi sub.
             user = database.scalar(select(User).where(User.google_sub == subject))
+            created = False
             if user is None:
                 return google_error(settings, "google_email_in_use", next_path)
     if not user.is_active or not user.email_verified:
@@ -95,5 +98,7 @@ def complete_google_login(claims: dict, next_path: str, request: Request, databa
 
     response = RedirectResponse(settings.frontend_url.rstrip("/") + safe_next(next_path), status_code=303)
     issue_session(user.id, request, response, database, settings)
+    if created:
+        import_google_avatar(user, claims.get("picture"), database, settings)
     response.headers["Referrer-Policy"] = "no-referrer"
     return response
