@@ -1,10 +1,13 @@
 import { BarChart3, BookOpen, Goal, LayoutDashboard, ListChecks, MoreHorizontal, Plus, Activity, ArrowLeftRight, Users, FileText } from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
 import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Avatar } from '@/components/Avatar'
 import { HurdleTrack } from '@/components/brand/HurdleTrack'
 import { Logo } from '@/components/brand/Logo'
 import { ThemeToggle } from '@/components/brand/ThemeToggle'
 import { AuthModal } from '@/features/auth/components/AuthModal'
 import { LogoutButton } from '@/features/auth/components/LogoutButton'
+import { meQuery } from '@/features/auth/queries'
 import { cn } from '@/lib/utils'
 
 export function RootLayout() {
@@ -45,6 +48,7 @@ const railLink = ({ isActive }: { isActive: boolean }) =>
   )
 
 export function AppLayout() {
+  const { data: user } = useQuery(meQuery)
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-1 bg-brand-ink p-4 text-on-brand lg:flex" aria-label="Sidebar">
@@ -57,7 +61,10 @@ export function AppLayout() {
           <NavLink key={to} to={to} className={railLink}><Icon className="size-5" />{label}</NavLink>
         ))}
         <div className="mt-auto flex items-center justify-between rounded-2xl bg-brand-ink-2 p-3">
-          <NavLink to="/profile" className="font-bold">Profile</NavLink>
+          <NavLink to="/profile" className="flex min-w-0 items-center gap-2.5 font-bold">
+            <Avatar name={user?.name ?? ''} src={user?.avatar_url ?? null} className="size-9" />
+            <span className="truncate">{user?.name ?? 'Profile'}</span>
+          </NavLink>
           <div className="flex items-center gap-1">
             <ThemeToggle className="text-on-brand hover:bg-brand-ink" />
             <LogoutButton showLabel={false} variant="ghost" className="text-on-brand hover:bg-brand-ink" />
