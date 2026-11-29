@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" fill="none">
+  <defs>
+    <linearGradient id="track-face" x1="0" y1="130" x2="0" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#23684B" />
+      <stop offset=".38" stop-color="#0F3D2E" />
+      <stop offset="1" stop-color="#08291E" />
+    </linearGradient>
+    <linearGradient id="check-face" x1="280" y1="300" x2="300" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8FF78" />
+      <stop offset=".5" stop-color="#D8F45A" />
+      <stop offset="1" stop-color="#A9C83A" />
+    </linearGradient>
+    <linearGradient id="track-glint" x1="0" y1="160" x2="0" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".36" />
+      <stop offset=".48" stop-color="#FFFFFF" stop-opacity=".08" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Slightly lowered silhouette gives the path a soft, raised edge. -->
+  <path
+    d="M105 215 C135 270 170 385 205 455 C238 520 278 515 315 445 L375 320 C408 245 450 235 480 300 L552 445 C590 520 640 512 678 435 C708 360 730 245 748 155"
+    transform="translate(0 10)"
+    stroke="#06241A"
+    stroke-width="82"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Continuous track face. -->
+  <path
+    d="M105 215 C135 270 170 385 205 455 C238 520 278 515 315 445 L375 320 C408 245 450 235 480 300 L552 445 C590 520 640 512 678 435 C708 360 730 245 748 155"
+    stroke="url(#track-face)"
+    stroke-width="78"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- The check is a color change on the same route, so the join stays seamless. -->
+  <path
+    d="M205 455 C238 520 278 515 315 445 L375 320"
+    stroke="url(#check-face)"
+    stroke-width="78"
+    stroke-linecap="butt"
+    stroke-linejoin="round"
+  />
+
+  <!-- Narrow specular line adds a restrained 3D finish without breaking the silhouette. -->
+  <path
+    d="M105 215 C135 270 170 385 205 455 C238 520 278 515 315 445 L375 320 C408 245 450 235 480 300 L552 445 C590 520 640 512 678 435 C708 360 730 245 748 155"
+    stroke="url(#track-glint)"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

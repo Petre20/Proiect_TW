@@ -6,6 +6,7 @@ export type User = {
   is_active: boolean
   email_verified: boolean
   interests: string[]
+  avatar_url: string | null
   created_at: string
 }
 
