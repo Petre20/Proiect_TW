@@ -62,9 +62,10 @@ def shell(title, active, body, *, tabbar=True, head="", script="", lang_desc="We
 {SPRITE}
 <div class="app">
 <aside class="rail" aria-label="Sidebar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a>{rail}
+<a class="streak streak-rail" href="streak-history.html">{ico("flame")}13<span class="sr"> day streak</span><span aria-hidden="true">day streak</span></a>
 <a class="me" href="profile.html"><span class="avatar" aria-hidden="true">AP</span>Ana Popescu</a></aside>
 <div class="main">
-<header class="topbar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a><a class="avatar" href="more.html" aria-label="Ana Popescu, account">AP</a></header>
+<header class="topbar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a><span class="topright"><a class="streak" href="streak-history.html">{ico("flame")}13<span class="sr"> day streak</span></a><a class="avatar" href="more.html" aria-label="Ana Popescu, account">AP</a></span></header>
 {body}
 </div></div>{tb}
 <script src="app.js"></script>{script}</body></html>"""
@@ -433,6 +434,9 @@ figcaption{{font-weight:800}}.links{{display:flex;gap:.8rem;flex-wrap:wrap;margi
 <div class="phones">{ph}</div><h2>Open full size</h2><div class="links">{desk}</div></div></body></html>"""
 
 
+import streaks
+from types import SimpleNamespace
+
 PAGES = {
     "index": index(), "dashboard": dashboard(), "dashboard-comeback": dashboard(comeback=True), "habits": habits(), "activities": activities(),
     "activities-empty": activities(empty=True), "log": log_page(), "goals": goals(), "statistics": statistics(), "more": more(),
@@ -441,7 +445,9 @@ PAGES = {
     "import": simple_stub("Import / Export", "import", "Import / Export", "Move your activities in and out as CSV."),
     "profile": simple_stub("Profile", "more", "Profile and settings", "Account, password and your data."),
 }
+PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))
 for name, html in PAGES.items():
-    html = html.replace('<link rel="stylesheet" href="globals.css">', '<script src="theme.js"></script><link rel="stylesheet" href="globals.css">', 1)
+    if 'class="stage"' not in html:  # takeover pages are always the dark stage
+        html = html.replace('<link rel="stylesheet" href="globals.css">', '<script src="theme.js"></script><link rel="stylesheet" href="globals.css">', 1)
     (OUT / f"{name}.html").write_text(html, encoding="utf-8")
 print("wrote", len(PAGES), "pages")

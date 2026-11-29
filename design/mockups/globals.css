@@ -356,3 +356,13 @@ body{background:radial-gradient(70% 38% at 95% -8%,var(--glow) 0%,transparent 70
   &:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
   &:disabled{transform:none;filter:grayscale(.4);opacity:.7}
 }
+
+/* ---------- streak chips (rail and topbar) ---------- */
+.topright{display:inline-flex;align-items:center;gap:.6rem}
+.topright .streak{min-height:36px;padding:.3rem .75rem;text-decoration:none}
+@media (min-width:1024px){
+  .rail .streak-rail{align-self:flex-start;margin:0 .2rem .6rem;padding:.35rem .8rem;text-decoration:none;gap:.4rem}
+  .rail .streak-rail span[aria-hidden]{font-weight:700;font-size:.8125rem;opacity:.85}
+  .rail .me{margin-top:0}
+  .rail .streak-rail{margin-top:auto}
+}
