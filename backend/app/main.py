@@ -15,6 +15,7 @@ from app.routers.auth import router as auth_router
 from app.routers.google import router as google_router
 from app.services.google import create_google_client
 from app.routers.activities import router as activities_router
+from app.routers.users import router as users_router
 
 
 async def validation_error(request: Request, exception: RequestValidationError) -> JSONResponse:
@@ -54,6 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(auth_router)
     application.include_router(google_router)
     application.include_router(activities_router)
+    application.include_router(users_router)
     application.add_exception_handler(RequestValidationError, validation_error)
     application.add_api_route("/api/health", health, methods=["GET"], tags=["Health"])
     return application
