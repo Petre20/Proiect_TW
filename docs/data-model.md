@@ -144,14 +144,16 @@ Stocheaza obiceiurile repetitive definite de utilizatori.
 | `name` | VARCHAR(150) | Denumirea obiceiului |
 | `frequency` | VARCHAR(20) | `daily` sau `selected_days` |
 | `start_date` | DATE | Data inceperii obiceiului |
-| `is_archived` | BOOLEAN | Indica daca obiceiul este arhivat |
+| `is_active` | BOOLEAN | Indica daca obiceiul este urmarit in prezent |
 | `created_at` | TIMESTAMPTZ | Momentul crearii |
 
 **Constrangeri:**
 - `user_id` refera `users(id)`.
 - `frequency` accepta valorile `daily` si `selected_days`.
-- `is_archived` are implicit valoarea `FALSE`.
-- Arhivarea unui obicei nu sterge istoricul realizarilor.
+- `is_active` este obligatoriu si are implicit valoarea `TRUE`.
+- Dezactivarea (`is_active = FALSE`) pastreaza obiceiul, programarea si istoricul realizarilor; nu permite adaugarea de realizari noi.
+- Un obicei inactiv este exclus din lista obiceiurilor de realizat astazi. Istoricul sau ramane disponibil si nu este eliminat din calculele realizarilor deja inregistrate.
+- Reactivarea (`is_active = TRUE`) permite reluarea urmaririi, cu pastrarea programarii si a istoricului.
 - Obiceiurile sunt independente de activitati.
 
 ### Tabelul `habit_schedule`
@@ -354,7 +356,7 @@ erDiagram
         varchar name
         varchar frequency
         date start_date
-        boolean is_archived
+        boolean is_active
         timestamptz created_at
     }
 
@@ -490,15 +492,23 @@ Backend-ul FastAPI va expune un API REST cu prefixul `/api`. Rutele din tabelele
 
 | Metoda | Endpoint | Descriere | Acces |
 |---|---|---|---|
-| `GET` | `/habits` | Listeaza obiceiurile proprii si programarea lor, cu posibilitatea filtrarii dupa starea de arhivare. | Utilizator autentificat |
+| `GET` | `/habits` | Listeaza obiceiurile proprii si programarea lor, cu filtrul optional `is_active`. Fara filtru sunt incluse ambele stari. | Utilizator autentificat |
 | `POST` | `/habits` | Creeaza un obicei si programarea acestuia; pentru `selected_days` primeste cel putin o zi a saptamanii. | Utilizator autentificat |
 | `GET` | `/habits/{id}` | Returneaza detaliile unui obicei propriu si zilele programate. | Utilizator autentificat |
-| `PATCH` | `/habits/{id}` | Actualizeaza un obicei propriu, inclusiv starea `is_archived`; arhivarea pastreaza istoricul realizarilor. | Utilizator autentificat |
+| `PATCH` | `/habits/{id}` | Actualizeaza un obicei propriu. `is_active=false` il dezactiveaza, iar `is_active=true` il reactiveaza, pastrand programarea si istoricul realizarilor. | Utilizator autentificat |
 | `GET` | `/habits/{id}/completions` | Listeaza realizarile unui obicei propriu pentru un interval de date. | Utilizator autentificat |
-| `PUT` | `/habits/{id}/completions/{date}` | Marcheaza obiceiul ca realizat in ziua indicata. Repetarea cererii nu creeaza inregistrari duplicate. | Utilizator autentificat |
+| `PUT` | `/habits/{id}/completions/{date}` | Marcheaza un obicei propriu ca realizat pentru o data permisa. Adaugarea unei realizari noi necesita `is_active=true`. Repetarea cererii nu creeaza inregistrari duplicate. | Utilizator autentificat |
 | `DELETE` | `/habits/{id}/completions/{date}` | Elimina bifarea realizarii obiceiului pentru ziua indicata. | Utilizator autentificat |
 
 Parametrul `{date}` va utiliza formatul `YYYY-MM-DD`. Crearea obiceiului si salvarea zilelor programate se vor realiza in aceeasi tranzactie.
+
+Zilele sunt numerotate de la 1 (luni) la 7 (duminica). Pentru `daily`, toate zilele sunt programate implicit, fara randuri necesare in `habit_schedule`; pentru `selected_days`, lista zilelor este nevida si fara duplicate.
+
+**Contractul de creare (`POST /api/habits`):** `name`, `frequency` si `start_date` sunt obligatorii. Numele este curatat de spatiile de la capete si are 1-150 de caractere. `start_date` foloseste strict formatul `YYYY-MM-DD`; poate fi si o data viitoare, pentru un obicei planificat. `is_active` este optional, implicit `true`, si accepta doar valori JSON booleene. `weekdays` este optional, implicit `[]`: pentru `daily` trebuie sa fie gol, iar pentru `selected_days` contine 1-7 numere intregi distincte din intervalul 1-7. Zilele sunt normalizate in ordine crescatoare. Campurile neprevazute, inclusiv `user_id`, sunt respinse; proprietarul este determinat din sesiune.
+
+**Raspunsul unui obicei (`HabitOutput`):** contine `id`, `name`, `frequency`, `start_date`, `is_active`, `weekdays` si `created_at`. Backend-ul compune raspunsul din `habits` si `habit_schedule`, fara expunerea lui `user_id`. Pentru `daily`, `weekdays=[]` inseamna toate zilele implicit; pentru `selected_days`, lista contine zilele programate, in ordine crescatoare. Datele sunt serializate in format ISO.
+
+La dezactivare se modifica starea curenta, fara stergerea realizarilor existente. Datele viitoare, datele anterioare lui `start_date` si zilele neprogramate nu sunt eligibile pentru realizari noi. Posibilitatea completarii zilelor trecute, debifarea cand obiceiul este inactiv si regulile de modificare a programului istoric vor fi stabilite inaintea implementarii endpoint-urilor de realizare.
 
 ### 2.7.4. Obiective si progres
 

@@ -76,6 +76,25 @@ Duratele sunt estimări relative și se ajustează în funcție de termenele sta
 
 **Ordinea în interiorul fiecărei funcționalități:** mai întâi se stabilește contractul API (endpoint-ul și forma JSON), apoi backend-ul implementează endpoint-ul, iar frontend-ul construiește ecranul. Frontend-ul poate folosi date simulate până când endpoint-ul este gata, astfel încât niciun membru nu așteaptă celălalt.
 
+### 4.1. Planul modulului Habits
+
+Modulul se implementeaza dupa Activities, cu activare/dezactivare prin `is_active`, implicit `true`. Starea `false` opreste urmarirea si adaugarea de realizari noi, pastrand programarea si istoricul. Reactivarea foloseste acelasi camp. Activitatile si obiceiurile raman independente.
+
+| Pas | Modificari propuse | Verificare |
+|---|---|---|
+| 1. Contract si reguli | Stabilim JSON-ul pentru creare, modificare si raspunsuri; frecventele `daily`/`selected_days`, zilele 1-7 si filtrul optional `is_active`. | Exemple valide si invalide comune pentru backend si frontend. |
+| 2. Modele si migratie | Adaugam `Habit`, `HabitSchedule` si `HabitCompletion`, cheile externe, verificarea frecventei/zilelor si unicitatea `(habit_id, completion_date)`. | Revizuire model si migratie inainte de aplicare; `alembic check` dupa aplicare. Urmatoarea revizie este prevazuta ca `0007`, dupa verificarea istoricului existent. |
+| 3. Scheme Pydantic | Validam numele, datele strict `YYYY-MM-DD`, programarea nevida pentru `selected_days`, lipsa duplicatelor si actualizarile partiale. | Date invalide respinse; campurile omise la `PATCH` sunt pastrate. |
+| 4. Gestionare obiceiuri | Implementam `POST /api/habits`, `GET /api/habits`, `GET /api/habits/{id}` si `PATCH /api/habits/{id}`, inclusiv `is_active`. | Acces numai la datele proprii; creare si actualizare a programarii in tranzactii; dezactivare/reactivare fara pierderea istoricului. |
+| 5. Realizari | Implementam `GET /api/habits/{id}/completions`, `PUT /api/habits/{id}/completions/{date}` si `DELETE /api/habits/{id}/completions/{date}`. | O singura realizare pe obicei/data inclusiv la cereri repetate; validarea datelor permise si a starii obiceiului. |
+| 6. Integrare | Verificam din Swagger si cu frontend-ul lista, programarea, activarile si realizarile. | Erori clare, resurse izolate intre conturi, istoric pastrat si scenarii UC-03/UC-04 verificabile. |
+
+Backend-ul foloseste infrastructura existenta: FastAPI, SQLAlchemy, Alembic si PostgreSQL pe Neon. Nu sunt necesare servicii externe noi pentru Habits. Frontend-ul implementeaza formularul, filtrarea activ/inactiv si actiunile de bifare pe baza contractului API.
+
+Inaintea endpoint-urilor pentru realizari trebuie finalizate: bifarea pentru zile trecute, debifarea cand obiceiul este inactiv si efectul modificarii programului sau al datei de inceput asupra istoricului. Inaintea modulului Goals trebuie stabilit comportamentul obiectivelor asociate unui obicei dezactivat. Pana atunci, regulile deschise nu sunt prezentate drept comportament implementat.
+
+Testele care scriu date folosesc o baza izolata; baza comuna nu este resetata pentru verificari automate.
+
 ## 5. Prioritizarea activităților
 
 Prioritățile urmează clasificarea din `requirements.md`.

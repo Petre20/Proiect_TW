@@ -43,24 +43,31 @@ Documentul descrie cazurile de utilizare acoperite de **prototipul** aplicației
 - **Alternativ:** Credențiale incorecte → mesaj generic de eroare.
 - **Regulă:** Paginile aplicației sunt accesibile doar cu sesiune validă, iar fiecare utilizator vede exclusiv datele proprii.
 
-### UC-03 – Gestionare obiceiuri
+### UC-03 - Gestionare, dezactivare si reactivare obiceiuri
 
 - **Actor:** Utilizator
+- **Preconditii:** Sesiune valida, cont activ si email verificat.
 - **Flux principal:**
-  1. Utilizatorul deschide lista obiceiurilor.
-  2. Creează un obicei (nume, frecvență: zilnic sau anumite zile ale săptămânii) sau modifică / șterge unul existent.
-  3. Sistemul validează și salvează modificările.
-- **Alternativ:** Nume gol sau frecvență invalidă → eroare de validare.
+  1. Utilizatorul deschide lista obiceiurilor proprii.
+  2. Creeaza un obicei cu nume, data de inceput si frecventa `daily` sau `selected_days`; pentru a doua varianta selecteaza cel putin o zi.
+  3. Sistemul valideaza datele si salveaza obiceiul si programarea in aceeasi tranzactie, cu `is_active=true` implicit.
+  4. Utilizatorul poate modifica obiceiul sau il poate dezactiva prin `is_active=false`.
+  5. Obiceiul dezactivat poate fi regasit prin filtrul pentru obiceiuri inactive si reactivat prin `is_active=true`.
+- **Alternative:** Nume gol, frecventa invalida sau programare invalida produc o eroare de validare, fara salvare partiala. Un ID inexistent sau al altui utilizator produce `404`.
+- **Postconditii:** Dezactivarea exclude obiceiul din lista de realizat astazi si blocheaza realizarile noi, pastrand programarea si istoricul. Reactivarea pastreaza aceleasi date.
+- **Verificare:** Creeaza un obicei, inregistreaza o realizare, dezactiveaza-l si verifica faptul ca realizarea ramane vizibila; reactiveaza-l si verifica pastrarea programarii si istoricului.
 
-### UC-04 – Bifare obicei ca realizat
+### UC-04 - Bifare obicei ca realizat
 
 - **Actor:** Utilizator
-- **Precondiție:** Există cel puțin un obicei programat pentru ziua curentă.
+- **Preconditii:** Sesiune valida si un obicei propriu activ, programat pentru ziua curenta, cu `start_date` cel tarziu astazi.
 - **Flux principal:**
-  1. Utilizatorul bifează un obicei din dashboard.
-  2. Sistemul înregistrează realizarea pentru ziua respectivă și actualizează progresul.
-- **Alternativ:** Utilizatorul debifează obiceiul → realizarea este eliminată. Eroare de server → bifarea revine la starea anterioară.
-- **Regulă:** O singură realizare pe obicei pe zi.
+  1. Utilizatorul bifeaza obiceiul din dashboard.
+  2. Sistemul valideaza proprietarul, starea si data, apoi inregistreaza realizarea.
+  3. Repetarea cererii pentru acelasi obicei si aceeasi data pastreaza o singura realizare.
+- **Alternative:** Adaugarea unei realizari pentru un obicei inactiv sau o data nepermisa este respinsa. Pentru un obicei activ, debifarea elimina realizarea. La o eroare de server, interfata revine la starea anterioara.
+- **Postconditii:** Exista cel mult o realizare pentru perechea `(habit_id, completion_date)`; datele altor utilizatori nu sunt accesibile.
+- **Reguli de finalizat:** Bifarea zilelor trecute si debifarea pentru obiceiuri inactive se stabilesc inaintea implementarii acestor operatii.
 
 ### UC-05 – Gestionare obiective
 
@@ -85,7 +92,7 @@ Documentul descrie cazurile de utilizare acoperite de **prototipul** aplicației
 - **Actor:** Utilizator
 - **Flux principal:**
   1. După autentificare, sistemul afișează o vedere compactă cu:
-     - obiceiurile de azi, cu casete de bifare (UC-04);
+     - obiceiurile active programate pentru azi, cu casete de bifare (UC-04);
      - obiectivele active, cu bară de progres;
      - ultimele sesiuni înregistrate.
   2. Utilizatorul poate adăuga rapid un obicei, un obiectiv sau o sesiune direct de aici.

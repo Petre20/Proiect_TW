@@ -52,8 +52,9 @@ Lista tuturor activităților înregistrate (sport, plimbări etc.).
 ### 04 – Habits
 Obiceiurile zilnice sau săptămânale (de exemplu „Drink 8 glasses of water”).
 - Tabel cu zilele săptămânii (L–D), unde utilizatorul bifează ce a făcut, și un total (de exemplu 6/7).
-- Butoane: *New habit* și *Show archived*.
-- Formularul **Edit habit**: nume, frecvență (zilnic sau anumite zile). Un obicei poate fi arhivat.
+- Butoane propuse: *New habit*, filtrul *Active / Inactive* si actiunile *Deactivate / Reactivate*.
+- Formularul **Edit habit**: nume, frecventa (zilnic sau anumite zile) si starea `is_active`. Dezactivarea pastreaza istoricul si programarea.
+- Imaginea existenta foloseste eticheta veche *Show archived*; aceasta urmeaza sa fie aliniata in mock-up/frontend cu termenii de activare si dezactivare.
 
 ![Ecranul Habits](img/04-habits.png)
 

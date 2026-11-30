@@ -23,11 +23,11 @@ Cerintele functionale descriu actiunile pe care aplicatia le pune la dispozitia 
 | RF-03 | Sistemul permite autentificarea conturilor active si verificate, precum si deconectarea cu invalidarea sesiunii curente. | P1 |
 | RF-04 | Utilizatorul poate crea, vizualiza si redenumi propriile tipuri de activitati. | P1 |
 | RF-05 | Utilizatorul poate adauga, vizualiza, modifica si sterge activitatile proprii, indicand tipul, data si, optional, ora, durata, distanta, intensitatea si observatiile. | P1 |
-| RF-06 | Utilizatorul poate crea, vizualiza si modifica obiceiuri zilnice sau programate in anumite zile ale saptamanii. | P1 |
-| RF-07 | Utilizatorul poate marca sau demarca realizarea unui obicei pentru o data permisa. Sistemul pastreaza cel mult o realizare pentru acelasi obicei si aceeasi data. | P1 |
+| RF-06 | Utilizatorul poate crea, vizualiza, modifica, dezactiva si reactiva obiceiuri zilnice sau programate in anumite zile ale saptamanii. Obiceiurile sunt implicit active; dezactivarea pastreaza programarea si istoricul realizarilor. | P1 |
+| RF-07 | Utilizatorul poate marca sau demarca realizarea unui obicei pentru o data permisa. Sistemul pastreaza cel mult o realizare pentru acelasi obicei si aceeasi data. Obiceiurile inactive nu permit adaugarea de realizari noi. | P1 |
 | RF-08 | Utilizatorul poate crea, vizualiza, modifica, dezactiva si sterge obiective pentru activitati sau obiceiuri, specificand tinta, unitatea si perioada. | P1 |
 | RF-09 | Sistemul calculeaza progresul obiectivelor din activitatile si realizarile inregistrate, pentru intervalul evaluat. Modificarea datelor sursa este reflectata in progres. | P1 |
-| RF-10 | Dashboard-ul afiseaza activitatile recente, obiceiurile programate pentru ziua curenta si progresul obiectivelor active. | P1 |
+| RF-10 | Dashboard-ul afiseaza activitatile recente, obiceiurile active programate pentru ziua curenta si progresul obiectivelor active. | P1 |
 | RF-11 | Sistemul afiseaza statistici si grafice pentru intervalul selectat: numar de activitati, minute active, distanta si realizari ale obiceiurilor. | P1 |
 | RF-12 | Utilizatorul poate importa activitati dintr-un fisier CSV si poate exporta activitatile proprii. Sistemul raporteaza erorile de validare ale importului. | P1 |
 | RF-13 | Administratorul poate vizualiza lista conturilor si poate activa sau dezactiva un cont. Conturile dezactivate nu pot accesa functionalitatile protejate. | P1 |
@@ -52,6 +52,6 @@ Cerintele nefunctionale descriu calitatea aplicatiei si conditiile in care aceas
 ## 5. Reguli de clarificat inainte de implementare
 
 1. **Perioadele obiectivelor:** stabilirea intervalelor pentru obiectivele zilnice, saptamanale, lunare si personalizate, inclusiv momentul resetarii progresului.
-2. **Realizarea obiceiurilor:** stabilirea datelor permise pentru bifare si a comportamentului pentru zile neprogramate, viitoare sau anterioare inceperii obiceiului.
+2. **Realizarea obiceiurilor:** stabilirea posibilitatii de bifare a zilelor trecute si de debifare a realizarilor unui obicei inactiv. Nu se adauga realizari pentru date viitoare, anterioare lui `start_date` sau neprogramate. Trebuie stabilit si efectul modificarii programului asupra validarii realizarilor istorice.
 3. **Stergerea tipurilor de activitati:** stabilirea comportamentului atunci cand un tip este utilizat de activitati sau obiective existente.
 4. **Importul CSV:** definirea coloanelor, formatelor acceptate, tratarii duplicatelor si comportamentului in cazul fisierelor care contin randuri invalide.
