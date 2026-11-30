@@ -54,7 +54,7 @@ Documentul descrie cazurile de utilizare acoperite de **prototipul** aplicației
   4. Utilizatorul poate modifica obiceiul sau il poate dezactiva prin `is_active=false`.
   5. Obiceiul dezactivat poate fi regasit prin filtrul pentru obiceiuri inactive si reactivat prin `is_active=true`.
 - **Alternative:** Nume gol, frecventa invalida sau programare invalida produc o eroare de validare, fara salvare partiala. Un ID inexistent sau al altui utilizator produce `404`.
-- **Postconditii:** Dezactivarea exclude obiceiul din lista de realizat astazi si blocheaza realizarile noi, pastrand programarea si istoricul. Reactivarea pastreaza aceleasi date.
+- **Postconditii:** Dezactivarea exclude obiceiul din lista de realizat astazi si blocheaza realizarile noi, pastrand programarea si istoricul. Reactivarea pastreaza aceleasi date. Modificarea programarii sau a datei de inceput este permisa dupa primele realizari si nu modifica realizarile existente.
 - **Verificare:** Creeaza un obicei, inregistreaza o realizare, dezactiveaza-l si verifica faptul ca realizarea ramane vizibila; reactiveaza-l si verifica pastrarea programarii si istoricului.
 
 ### UC-04 - Bifare obicei ca realizat
@@ -65,9 +65,9 @@ Documentul descrie cazurile de utilizare acoperite de **prototipul** aplicației
   1. Utilizatorul bifeaza obiceiul din dashboard.
   2. Sistemul valideaza proprietarul, starea si data, apoi inregistreaza realizarea.
   3. Repetarea cererii pentru acelasi obicei si aceeasi data pastreaza o singura realizare.
-- **Alternative:** Adaugarea unei realizari pentru un obicei inactiv sau o data nepermisa este respinsa. Pentru un obicei activ, debifarea elimina realizarea. La o eroare de server, interfata revine la starea anterioara.
+- **Alternative:** Utilizatorul poate selecta si o zi trecuta programata, de la `start_date` pana astazi. Adaugarea unei realizari pentru un obicei inactiv sau o data nepermisa este respinsa. Debifarea unei realizari existente este permisa inclusiv pentru un obicei inactiv sau dupa schimbarea programarii. La o eroare de server, interfata revine la starea anterioara.
 - **Postconditii:** Exista cel mult o realizare pentru perechea `(habit_id, completion_date)`; datele altor utilizatori nu sunt accesibile.
-- **Reguli de finalizat:** Bifarea zilelor trecute si debifarea pentru obiceiuri inactive se stabilesc inaintea implementarii acestor operatii.
+- **Reguli:** Bifarile noi folosesc programarea si data de inceput curente. Realizarile existente raman in istoric chiar daca noile reguli nu ar mai permite adaugarea lor.
 
 ### UC-05 – Gestionare obiective
 

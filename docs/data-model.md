@@ -498,7 +498,7 @@ Backend-ul FastAPI va expune un API REST cu prefixul `/api`. Rutele din tabelele
 | `PATCH` | `/habits/{id}` | Actualizeaza un obicei propriu. `is_active=false` il dezactiveaza, iar `is_active=true` il reactiveaza, pastrand programarea si istoricul realizarilor. | Utilizator autentificat |
 | `GET` | `/habits/{id}/completions` | Listeaza realizarile unui obicei propriu pentru un interval de date. | Utilizator autentificat |
 | `PUT` | `/habits/{id}/completions/{date}` | Marcheaza un obicei propriu ca realizat pentru o data permisa. Adaugarea unei realizari noi necesita `is_active=true`. Repetarea cererii nu creeaza inregistrari duplicate. | Utilizator autentificat |
-| `DELETE` | `/habits/{id}/completions/{date}` | Elimina bifarea realizarii obiceiului pentru ziua indicata. | Utilizator autentificat |
+| `DELETE` | `/habits/{id}/completions/{date}` | Elimina bifarea realizarii obiceiului pentru ziua indicata, inclusiv daca obiceiul este inactiv sau programarea s-a schimbat. | Utilizator autentificat |
 
 Parametrul `{date}` va utiliza formatul `YYYY-MM-DD`. Crearea obiceiului si salvarea zilelor programate se vor realiza in aceeasi tranzactie.
 
@@ -508,7 +508,13 @@ Zilele sunt numerotate de la 1 (luni) la 7 (duminica). Pentru `daily`, toate zil
 
 **Raspunsul unui obicei (`HabitOutput`):** contine `id`, `name`, `frequency`, `start_date`, `is_active`, `weekdays` si `created_at`. Backend-ul compune raspunsul din `habits` si `habit_schedule`, fara expunerea lui `user_id`. Pentru `daily`, `weekdays=[]` inseamna toate zilele implicit; pentru `selected_days`, lista contine zilele programate, in ordine crescatoare. Datele sunt serializate in format ISO.
 
-La dezactivare se modifica starea curenta, fara stergerea realizarilor existente. Datele viitoare, datele anterioare lui `start_date` si zilele neprogramate nu sunt eligibile pentru realizari noi. Posibilitatea completarii zilelor trecute, debifarea cand obiceiul este inactiv si regulile de modificare a programului istoric vor fi stabilite inaintea implementarii endpoint-urilor de realizare.
+**Modificarile partiale (`HabitUpdate`):** campurile omise isi pastreaza valorile salvate; valorile explicite `null`, cererea goala si campurile necunoscute sunt respinse. `is_active` accepta doar valori JSON booleene. Datele au acelasi format strict ca la creare, iar zilele nu pot fi duplicate. Compatibilitatea dintre `frequency` si `weekdays` se valideaza in endpoint dupa combinarea modificarilor cu starea existenta, astfel incat omiterea programarii sa nu o stearga implicit.
+
+La dezactivare se modifica starea curenta, fara stergerea realizarilor existente. Sunt permise realizari noi pentru ziua curenta si zile trecute programate, de la `start_date` pana astazi inclusiv, doar pentru obiceiuri active. Ziua curenta se determina folosind `Europe/Bucharest`. Datele viitoare, datele anterioare inceperii si zilele neprogramate nu sunt eligibile pentru realizari noi.
+
+Programarea si `start_date` pot fi schimbate chiar daca exista realizari. Modificarile nu rescriu sau elimina istoricul; acesta poate contine date care nu mai corespund programului actual. Realizarile noi sunt validate dupa regulile curente. Debifarea unei realizari existente este permisa inclusiv pentru un obicei inactiv sau o zi care nu mai corespunde programului. Retrimiterea unui `PUT` pentru o realizare deja existenta nu creeaza o inregistrare noua si nu rescrie istoricul.
+
+**Contractul realizarilor:** `PUT` returneaza `201` la creare si `200` daca realizarea exista deja, cu acelasi identificator si moment al crearii. Raspunsul contine `id`, `habit_id`, `completion_date` si `created_at`. Un obicei inactiv respinge adaugarea unei realizari noi cu `409`; o data neeligibila pentru o realizare noua produce `422`. `DELETE` returneaza `204` fara corp, inclusiv daca bifarea lipseste deja, si permite corectarea istoricului indiferent de starea sau programarea curenta. `GET` returneaza o lista, ordonata dupa data descrescator, cu filtre optionale inclusive `start_date` si `end_date`; nu ascunde realizarile unui obicei inactiv. Filtrele inversate si datele care nu respecta strict `YYYY-MM-DD` sunt respinse cu `422`. Resursele inexistente sau ale altui cont produc `404` pentru toate cele trei operatii. Bifarea, debifarea si modificarile de stare/program folosesc blocarea aceluiasi obicei pe durata tranzactiei.
 
 ### 2.7.4. Obiective si progres
 

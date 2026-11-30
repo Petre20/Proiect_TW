@@ -1,5 +1,8 @@
 import re
 from datetime import date
+from typing import Annotated
+
+from pydantic import BeforeValidator
 
 
 def validate_iso_date(value: object) -> object:
@@ -18,3 +21,6 @@ def validate_iso_date(value: object) -> object:
         )
 
     return value
+
+
+ISODate = Annotated[date, BeforeValidator(validate_iso_date)]

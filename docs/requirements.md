@@ -52,6 +52,13 @@ Cerintele nefunctionale descriu calitatea aplicatiei si conditiile in care aceas
 ## 5. Reguli de clarificat inainte de implementare
 
 1. **Perioadele obiectivelor:** stabilirea intervalelor pentru obiectivele zilnice, saptamanale, lunare si personalizate, inclusiv momentul resetarii progresului.
-2. **Realizarea obiceiurilor:** stabilirea posibilitatii de bifare a zilelor trecute si de debifare a realizarilor unui obicei inactiv. Nu se adauga realizari pentru date viitoare, anterioare lui `start_date` sau neprogramate. Trebuie stabilit si efectul modificarii programului asupra validarii realizarilor istorice.
-3. **Stergerea tipurilor de activitati:** stabilirea comportamentului atunci cand un tip este utilizat de activitati sau obiective existente.
-4. **Importul CSV:** definirea coloanelor, formatelor acceptate, tratarii duplicatelor si comportamentului in cazul fisierelor care contin randuri invalide.
+2. **Stergerea tipurilor de activitati:** stabilirea comportamentului atunci cand un tip este utilizat de activitati sau obiective existente.
+3. **Importul CSV:** definirea coloanelor, formatelor acceptate, tratarii duplicatelor si comportamentului in cazul fisierelor care contin randuri invalide.
+
+## 6. Reguli stabilite pentru Habits
+
+- Realizarile noi sunt permise pentru ziua curenta si pentru zile trecute programate, de la `start_date` pana astazi inclusiv, doar cand obiceiul este activ.
+- Datele viitoare, datele anterioare inceperii si zilele neprogramate nu permit realizari noi. Ziua curenta este determinata folosind `Europe/Bucharest`.
+- Debifarea unei realizari existente este permisa si cand obiceiul este inactiv, pentru corectarea istoricului.
+- Programarea si `start_date` pot fi modificate si dupa inregistrarea realizarilor. Realizarile existente sunt pastrate, chiar daca nu mai corespund noului program; realizarile noi folosesc regulile actualizate.
+- Dezactivarea si reactivarea nu adauga si nu elimina automat realizari. Istoricul ramane vizibil indiferent de starea curenta.

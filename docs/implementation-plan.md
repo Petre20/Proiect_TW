@@ -91,7 +91,7 @@ Modulul se implementeaza dupa Activities, cu activare/dezactivare prin `is_activ
 
 Backend-ul foloseste infrastructura existenta: FastAPI, SQLAlchemy, Alembic si PostgreSQL pe Neon. Nu sunt necesare servicii externe noi pentru Habits. Frontend-ul implementeaza formularul, filtrarea activ/inactiv si actiunile de bifare pe baza contractului API.
 
-Inaintea endpoint-urilor pentru realizari trebuie finalizate: bifarea pentru zile trecute, debifarea cand obiceiul este inactiv si efectul modificarii programului sau al datei de inceput asupra istoricului. Inaintea modulului Goals trebuie stabilit comportamentul obiectivelor asociate unui obicei dezactivat. Pana atunci, regulile deschise nu sunt prezentate drept comportament implementat.
+Regulile pentru realizari sunt stabilite: bifarea este permisa astazi si pentru zile trecute programate, de la `start_date`, doar pentru obiceiuri active; debifarea istoricului este permisa inclusiv pentru obiceiuri inactive. Modificarea programarii sau a datei de inceput este permisa dupa primele realizari, fara rescrierea istoricului; realizarile noi se valideaza dupa regulile actualizate. Inaintea modulului Goals trebuie stabilit comportamentul obiectivelor asociate unui obicei dezactivat.
 
 Testele care scriu date folosesc o baza izolata; baza comuna nu este resetata pentru verificari automate.
 
