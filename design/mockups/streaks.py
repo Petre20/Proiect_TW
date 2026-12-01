@@ -13,13 +13,19 @@ CLOSE = ('<button class="close" aria-label="Close"><svg class="i" viewBox="0 0 2
          '<path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>')
 
 FLAME_ART = """<div class="flame{cls}" aria-hidden="true">
-<svg viewBox="0 0 120 140"><defs>
+<svg viewBox="0 0 120 140" overflow="visible"><defs>
 <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".55" stop-color="#FF8A2E"/><stop offset="1" stop-color="#E5531A"/></linearGradient>
 <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFC23D"/></linearGradient>
-<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE6"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient></defs>
-<path fill="url(#g1)" d="M62 2C66 28 98 42 98 84c0 31-17 52-38 52S22 115 22 84c0-22 12-32 21-47 4 11 9 17 15 20-3-18-2-37 4-55z"/>
-<path class="core" fill="url(#g2)" d="M60 52c3 16 24 26 24 50 0 19-10 30-24 30S36 121 36 102c0-13 8-19 13-28 3 6 6 9 10 11-2-11-1-22 1-33z"/>
-<path class="core" fill="url(#g3)" d="M60 88c2 10 13 15 13 28 0 10-5 16-13 16s-13-6-13-16c0-7 4-10 7-15 2 3 3 5 6 6-1-6-1-12 0-19z"/>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE6"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF9A4D" stop-opacity=".75"/><stop offset="1" stop-color="#FF9A4D" stop-opacity="0"/></radialGradient></defs>
+<ellipse class="glow" cx="60" cy="96" rx="64" ry="58" fill="url(#gl)"/>
+<path class="tongue tl" fill="url(#g1)" d="M27 98C13 76 24 55 30 38c6 14 17 25 17 52z"/>
+<path class="tongue tr" fill="url(#g1)" d="M94 98c13-23 3-44-4-64-6 15-17 27-16 56z"/>
+<path class="body" fill="url(#g1)" d="M62 2C66 28 98 42 98 84c0 31-17 52-38 52S22 115 22 84c0-22 12-32 21-47 4 11 9 17 15 20-3-18-2-37 4-55z"/>
+<path class="mid" fill="url(#g2)" d="M60 52c3 16 24 26 24 50 0 19-10 30-24 30S36 121 36 102c0-13 8-19 13-28 3 6 6 9 10 11-2-11-1-22 1-33z"/>
+<path class="heart" fill="url(#g3)" d="M60 88c2 10 13 15 13 28 0 10-5 16-13 16s-13-6-13-16c0-7 4-10 7-15 2 3 3 5 6 6-1-6-1-12 0-19z"/>
+<path class="wisp w1" fill="url(#g2)" d="M60 14c4 8 6 14 0 22-6-8-4-14 0-22z"/>
+<path class="wisp w2" fill="url(#g2)" d="M60 14c4 8 6 14 0 22-6-8-4-14 0-22z"/>
 </svg></div>"""
 EMBERS = '<div class="embers" aria-hidden="true">' + "<i></i>" * 8 + "</div>"
 

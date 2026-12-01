@@ -20,15 +20,14 @@ body{margin:0;color:var(--on-brand);font-family:var(--font-ui);-webkit-font-smoo
 .date{font-weight:600;color:var(--on-brand-muted);font-size:.9375rem}
 
 .burst{position:relative;display:grid;justify-items:center;margin-top:0;background:none;border:0;padding:0;box-shadow:none}
-.flame{width:124px;height:146px;position:relative;z-index:2;margin-bottom:-30px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35));transform-origin:50% 100%;animation:ignite .9s var(--ease) both,flicker 2.6s ease-in-out .9s infinite}
+.flame{width:124px;height:146px;position:relative;z-index:2;margin-bottom:-30px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35));transform-origin:50% 100%;animation:ignite .9s var(--ease) both}
 .flame svg{width:100%;height:100%;display:block;overflow:visible}
-.flame .core{transform-origin:60px 122px;animation:core 1.7s ease-in-out infinite}
 .embers{position:absolute;inset:0;pointer-events:none;z-index:1}
-.embers i{position:absolute;bottom:42%;left:50%;width:6px;height:6px;border-radius:50%;background:var(--sun);opacity:0;animation:rise 3.2s ease-out infinite;animation-delay:var(--d);--x:0px}
+.embers i{position:absolute;bottom:42%;left:50%;width:6px;height:6px;border-radius:50%;background:var(--sun);opacity:0;animation:rise var(--t,3.2s) ease-out infinite,drift 1.3s ease-in-out infinite alternate;animation-delay:var(--d),var(--d);--x:0px}
 .embers i:nth-child(odd){background:var(--ember);width:4px;height:4px}
-.embers i:nth-child(1){--x:-58px;--d:1.0s}.embers i:nth-child(2){--x:46px;--d:1.5s}.embers i:nth-child(3){--x:-24px;--d:2.1s}
-.embers i:nth-child(4){--x:72px;--d:2.6s}.embers i:nth-child(5){--x:-84px;--d:3.0s}.embers i:nth-child(6){--x:14px;--d:3.5s}
-.embers i:nth-child(7){--x:-40px;--d:4.0s}.embers i:nth-child(8){--x:60px;--d:4.4s}
+.embers i:nth-child(1){--x:-58px;--d:1.0s;--t:3.6s}.embers i:nth-child(2){--x:46px;--d:1.5s;--t:2.9s}.embers i:nth-child(3){--x:-24px;--d:2.1s;--t:4.1s}
+.embers i:nth-child(4){--x:72px;--d:2.6s;--t:3.3s}.embers i:nth-child(5){--x:-84px;--d:3.0s;--t:3.9s}.embers i:nth-child(6){--x:14px;--d:3.5s;--t:2.7s}
+.embers i:nth-child(7){--x:-40px;--d:4.0s;--t:4.4s}.embers i:nth-child(8){--x:60px;--d:4.4s;--t:3.1s}
 
 .bib{position:relative;z-index:3;background:var(--on-brand);color:var(--brand-ink);border-radius:20px;padding:.5rem 2rem 0;min-width:232px;text-align:center;transform:rotate(-2.5deg);
   box-shadow:0 6px 0 #A9A596,0 26px 34px -10px rgba(0,0,0,.55);animation:drop .8s var(--ease) .25s both}
@@ -76,8 +75,6 @@ body{margin:0;color:var(--on-brand);font-family:var(--font-ui);-webkit-font-smoo
 .btn.share:hover{background:rgba(255,255,255,.08);transform:none;box-shadow:none;filter:none}
 
 @keyframes ignite{from{transform:scale(.4) translateY(30px);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
-@keyframes flicker{0%,100%{transform:scale(1,1)}30%{transform:scale(1.025,1.045)}60%{transform:scale(.985,.975)}}
-@keyframes core{0%,100%{transform:scale(1)}50%{transform:scale(1.08,1.14)}}
 @keyframes rise{0%{opacity:0;transform:translate(0,0)}12%{opacity:.95}100%{opacity:0;transform:translate(var(--x),-190px) scale(.4)}}
 @keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-9deg) scale(.92)}to{opacity:1;transform:rotate(-2.5deg)}}
 @keyframes roll{from{transform:translateY(0)}to{transform:translateY(-100%)}}
@@ -85,12 +82,35 @@ body{margin:0;color:var(--on-brand);font-family:var(--font-ui);-webkit-font-smoo
 @keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-10px)}86%{transform:translateY(0)}}
 @keyframes fill{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  .flame,.flame .core,.embers i,.bib,.roll span,.day i,.day.today i,.segs i{animation:none!important}
+  .flame,.flame *,.embers i,.bib,.roll span,.day i,.day.today i,.segs i{animation:none!important}
   .roll span{transform:translateY(-100%)}.embers{display:none}
 }
 @media (max-height:760px){.digits{font-size:4.25rem}.flame{width:116px;height:136px;margin-bottom:-24px}.day{height:80px}.msg{margin-top:1rem}.msg p{margin-top:.4rem}.lane{margin-top:1rem}}
-.still .flame,.still .flame .core,.still .embers i,.still .bib,.still .roll span,.still .day i,.still .segs i{animation:none!important}.still .roll span{transform:translateY(-100%)}.still .embers i{opacity:.8}
+.still .flame,.still .flame *,.still .embers i,.still .bib,.still .roll span,.still .day i,.still .segs i{animation:none!important}.still .roll span{transform:translateY(-100%)}.still .embers i{opacity:.8}
 
 /* quiet day: calm dashed hurdle, never red */
 .day.quiet i{background:transparent;box-shadow:none;border:3px dashed #5E8D78;color:#8FB5A1;animation:none}
 .still .day.quiet i{animation:none}
+
+/* ---------- living flame: each layer moves on its own clock, so it never loops in step ---------- */
+.flame svg *{transform-box:fill-box}
+.flame .glow{transform-origin:50% 60%;animation:glow 2.7s ease-in-out infinite}
+.flame .body{transform-origin:50% 100%;animation:body 3.4s ease-in-out infinite}
+.flame .tongue{transform-origin:50% 100%}
+.flame .tl{animation:lickL 2.3s ease-in-out infinite}
+.flame .tr{animation:lickR 1.8s ease-in-out .4s infinite}
+.flame .mid{transform-origin:50% 100%;animation:mid 2.1s ease-in-out infinite}
+.flame .heart{transform-origin:50% 100%;animation:heart 1.45s ease-in-out infinite}
+.flame .wisp{transform-origin:50% 100%;opacity:0;animation:wisp 2.6s ease-out infinite}
+.flame .w2{animation-duration:3.3s;animation-delay:1.4s;--lx:7px}
+.flame .w1{animation-delay:.6s;--lx:-6px}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.94)}35%{opacity:.95;transform:scale(1.06)}62%{opacity:.7;transform:scale(.98)}}
+@keyframes body{0%,100%{transform:scale(1,1) skewX(0)}18%{transform:scale(1.02,1.05) skewX(1.6deg)}37%{transform:scale(.985,.965) skewX(-1deg)}55%{transform:scale(1.015,1.07) skewX(-2.2deg)}78%{transform:scale(.99,.985) skewX(1deg)}}
+@keyframes lickL{0%,100%{transform:rotate(-3deg) scaleY(.92)}30%{transform:rotate(5deg) scaleY(1.14)}60%{transform:rotate(-6deg) scaleY(.84)}82%{transform:rotate(2deg) scaleY(1.06)}}
+@keyframes lickR{0%,100%{transform:rotate(3deg) scaleY(.9)}25%{transform:rotate(-5deg) scaleY(1.12)}55%{transform:rotate(6deg) scaleY(.86)}80%{transform:rotate(-2deg) scaleY(1.04)}}
+@keyframes mid{0%,100%{transform:scale(1,1) skewX(0)}22%{transform:scale(1.04,1.1) skewX(-2deg)}48%{transform:scale(.97,.94) skewX(2.4deg)}74%{transform:scale(1.03,1.08) skewX(-1deg)}}
+@keyframes heart{0%,100%{transform:scale(1)}20%{transform:scale(1.07,1.16)}45%{transform:scale(.95,.9)}70%{transform:scale(1.05,1.12)}}
+@keyframes wisp{0%{opacity:0;transform:translate(0,22px) scale(.7)}18%{opacity:.9}100%{opacity:0;transform:translate(var(--lx,0),-34px) scale(.12)}}
+@keyframes drift{from{translate:-7px 0}to{translate:8px 0}}
+@media (prefers-reduced-motion:reduce){.flame *{animation:none!important}.flame .wisp{opacity:0}}
+.still .flame .wisp{opacity:0}
