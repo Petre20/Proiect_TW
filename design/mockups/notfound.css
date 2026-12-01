@@ -1,0 +1,91 @@
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+body{background:radial-gradient(60% 38% at 50% 0%,var(--glow) 0%,transparent 70%),var(--background)}
+.nf{min-height:100dvh;display:flex;flex-direction:column;padding:max(1rem,env(safe-area-inset-top)) 1.25rem max(1.5rem,env(safe-area-inset-bottom))}
+.nf .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.nf-top{display:flex;align-items:center;justify-content:space-between;min-height:48px;width:min(100%,960px);margin:0 auto}
+.nf-brand{display:flex;align-items:center;gap:.6rem;font:800 1.25rem var(--font-display);letter-spacing:-.02em;color:var(--foreground);text-decoration:none}
+.nf-brand:focus-visible{outline:3px solid var(--ring);outline-offset:4px;border-radius:10px}
+
+.nf-main{flex:1;width:min(100%,680px);margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem 0 1rem}
+
+/* ---------- the track ---------- */
+.nf-arena{position:relative;width:100%;border-radius:30px;padding:1.1rem 1rem 2.4rem;cursor:pointer;overflow:hidden;isolation:isolate;
+  background:radial-gradient(80% 90% at 100% 0%,rgba(61,168,118,.5) 0%,rgba(61,168,118,0) 60%),radial-gradient(60% 80% at 0% 100%,rgba(255,154,77,.22) 0%,rgba(255,154,77,0) 65%),linear-gradient(165deg,#145238 0%,#0B2E22 100%);
+  box-shadow:0 5px 0 #06241A,0 26px 36px -16px rgba(6,36,26,.7)}
+.nf-arena:focus-visible{outline:3px solid var(--volt);outline-offset:4px}
+.nf-lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--on-brand);border-bottom:3px solid var(--on-brand);
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/5 - 2px),rgba(247,245,239,.22) calc(100%/5 - 2px),rgba(247,245,239,.22) calc(100%/5))}
+.nf-cell{position:relative;display:grid;align-items:end;justify-items:center;height:clamp(118px,26vw,168px);padding-bottom:clamp(10px,2.4vw,18px)}
+.nf-cell .stk{display:block;width:100%;max-width:96px;height:auto;overflow:visible;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.nf-cell>span{display:block;width:84%;max-width:96px}
+
+.nf-wind{fill:none;stroke:var(--on-brand);stroke-width:3;stroke-linecap:round;opacity:.5}
+.nf-run{z-index:2}
+.nf-runner{translate:0 -4%;rotate:11deg;transform-origin:50% 80%}
+.nf-hit{overflow:visible}
+.nf-down{position:relative;z-index:1;transform-origin:50% 92%}
+.nf-bonk{position:absolute!important;z-index:3;left:-26%;top:7%;width:62%!important;rotate:-8deg}
+.nf-dust{position:absolute;left:0;right:0;bottom:6px;width:100%;height:auto;fill:var(--on-brand);opacity:.28;overflow:visible}
+
+.nf-ghost{display:grid!important;place-items:center;aspect-ratio:1;border-radius:20px;border:3px dashed #5E8D78;color:#8FB5A1}
+.nf-ghost i{font:800 clamp(1.4rem,6vw,2.1rem) var(--font-display);font-style:normal}
+
+/* the trip: the shoe runs in, stumbles, the hurdle goes over and the dust flies */
+.nf-pre{position:absolute!important;left:50%;bottom:clamp(10px,2.4vw,18px);translate:-50% 0;opacity:0}
+.play .nf-runner{animation:nf-run 1.4s linear both}
+.play .nf-pre{animation:nf-pre .84s linear both}
+.play .nf-down{animation:nf-topple .85s var(--spring) .84s both}
+.play .nf-bonk{animation:nf-bonk .55s var(--spring) .82s both}
+.play .nf-dust{animation:nf-dust 1.1s ease-out .95s both}
+.play .nf-wind{animation:nf-wind 1.4s ease-out both}
+@keyframes nf-run{
+  0%{translate:-420% 0;rotate:0deg}
+  18%{translate:-290% 0;rotate:0deg}
+  23%{translate:-254% -95%;rotate:-10deg}
+  28%{translate:-218% 0;rotate:0deg}
+  36%{translate:-160% 0;rotate:0deg}
+  40%{translate:-127% -95%;rotate:-10deg}
+  45%{translate:-92% 0;rotate:0deg}
+  60%{translate:0 0;rotate:-3deg}
+  76%{translate:5% -22%;rotate:18deg}
+  100%{translate:0 -4%;rotate:11deg}}
+@keyframes nf-pre{0%,98%{opacity:1}100%{opacity:0}}
+@keyframes nf-topple{0%{rotate:76deg;opacity:0}1%{opacity:1}100%{rotate:0deg;opacity:1}}
+@keyframes nf-bonk{0%{scale:0;opacity:0}60%{scale:1.25;opacity:1}100%{scale:1;opacity:1}}
+@keyframes nf-dust{0%{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:.5}100%{transform:translateY(-6px) scale(1.15);opacity:.28}}
+@keyframes nf-wind{0%{opacity:0}30%{opacity:.6}100%{opacity:.5}}
+
+/* ---------- the bib ---------- */
+.nf-bib{position:relative;z-index:2;margin-top:-1.9rem;min-width:168px;padding:.45rem 1.6rem .25rem;border-radius:18px;background:#fff;color:var(--brand-ink);border:2px solid #E6E1D6;
+  transform:rotate(-2.5deg);box-shadow:0 6px 0 #A9A596,0 18px 26px -10px rgba(6,36,26,.45)}
+.nf-bib::before,.nf-bib::after{content:"";position:absolute;top:10px;width:8px;height:8px;border-radius:50%;background:#B9B5A4;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.nf-bib::before{left:11px}.nf-bib::after{right:11px}
+.nf-brandline{display:block;font:800 .625rem/1 var(--font-display);letter-spacing:.16em;color:#6B7A72;padding-top:.1rem}
+.nf-digits{display:block;font:800 clamp(3.2rem,12vw,4.6rem)/1.05 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* ---------- words ---------- */
+.nf-main h1{margin-top:1.5rem;font-size:clamp(1.75rem,6vw,2.6rem);max-width:18ch}
+.nf-text{margin-top:.6rem;max-width:44ch;color:var(--muted-foreground);font-size:1.0625rem}
+.nf-path{margin-top:1.2rem;display:inline-flex;align-items:center;gap:.6rem;max-width:100%;padding:.3rem .95rem .3rem .35rem;border-radius:999px;background:var(--muted);border:2px dashed var(--border)}
+.nf-tried{flex:none;padding:.18rem .6rem;border-radius:999px;background:var(--card);box-shadow:0 2px 0 var(--control-edge);font-size:.8125rem;font-weight:800;color:var(--muted-foreground)}
+.nf-path code{min-width:0;font:700 .9375rem var(--font-ui);letter-spacing:0;font-variant-ligatures:none;color:var(--foreground);overflow-wrap:anywhere}
+.nf-did{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;font-weight:700}
+.nf-actions{margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+
+.nf-jump{margin-top:1.9rem;padding-top:1.3rem;width:100%;border-top:2px dashed var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem}
+.nf-jl{flex-basis:100%;font-size:.8125rem;font-weight:800;color:var(--muted-foreground)}
+.nf-pill{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .95rem;border-radius:14px;background:var(--control);color:var(--foreground);text-decoration:none;font-weight:700;font-size:.9375rem;
+  box-shadow:0 3px 0 var(--control-edge),0 0 0 2px var(--border) inset;transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.nf-pill:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--control-edge),0 0 0 2px var(--ring) inset}
+.nf-pill:active{transform:translateY(3px);box-shadow:0 0 0 2px var(--border) inset}
+.nf-pill:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+
+@media (max-width:430px){
+  .nf-arena{padding:.8rem .6rem 2.2rem;border-radius:24px}
+  .nf-actions .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .nf *{animation:none!important;transition:none!important}
+}
+.still .nf *{animation:none!important}

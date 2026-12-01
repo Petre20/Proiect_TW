@@ -361,7 +361,8 @@ def simple_stub(title, active, h, p):
 
 def index():
     shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
-             ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("login", "Log in"), ("onboarding", "Onboarding")]
+             ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("login", "Log in"), ("onboarding", "Onboarding"),
+             ("not-found", "Not found"), ("not-found-guest", "Not found: guest"), ("not-found-habit", "Not found: habit")]
     ph = "".join(f'<figure><iframe src="{k}.html" title="{n} on phone" loading="lazy"></iframe><figcaption>{n}</figcaption></figure>' for k, n in shots)
     desk = "".join(f'<a class="btn line sm" href="{k}.html">{n}</a>' for k, n in shots)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WellTrack direction mockups</title>
@@ -379,6 +380,7 @@ figcaption{{font-weight:800}}.links{{display:flex;gap:.8rem;flex-wrap:wrap;margi
 import activities_screen
 import habits_screen
 import log_screen
+import notfound_screen
 import pickers_screen
 import streaks
 from types import SimpleNamespace
@@ -395,6 +397,7 @@ PAGES.update(activities_screen.make_pages(SimpleNamespace(shell=shell, ico=ico))
 PAGES.update(log_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(habits_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(pickers_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(notfound_screen.make_pages(SimpleNamespace(ico=ico, logo=LOGO, sprite=SPRITE)))
 PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))
 for name, html in PAGES.items():
     if 'class="stage"' not in html:  # takeover pages are always the dark stage
