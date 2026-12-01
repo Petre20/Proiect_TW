@@ -56,7 +56,10 @@
 .ip-stop{overflow:hidden;--deep:#03100A;--fade:#0F2B21}
 .ip-stop:has(input:checked){--deep:color-mix(in srgb,var(--lv-edge) 58%,#1c0d02);--fade:color-mix(in srgb,var(--lv) 84%,#000)}
 .ip-stop:has(input:focus-visible){outline-offset:-4px}
-.ip-nm{position:relative;display:block;line-height:1;white-space:nowrap;color:transparent;transition:transform .4s var(--spring)}
+.ip-nm{position:relative;display:block;line-height:1;white-space:nowrap;color:transparent;transition:transform .4s var(--spring),opacity .25s}
+.ip-stop .ip-nm{opacity:.5}
+.ip-stop:hover .ip-nm{opacity:.8}
+.ip-stop:has(input:checked) .ip-nm{opacity:1}
 .ip-nm::before,.ip-nm::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;pointer-events:none}
 .ip-nm::before{color:transparent;text-shadow:-1px -1px 0 var(--deep),1px -1px 0 var(--deep),-1px 1px 0 var(--deep),1px 1px 0 var(--deep),0 2px 0 var(--deep),0 3px 0 var(--deep),0 5px 5px rgba(0,0,0,.28)}
 .ip-nm::after{color:color-mix(in srgb,var(--c) 82%,#fff);transition:filter .25s,color .25s}
