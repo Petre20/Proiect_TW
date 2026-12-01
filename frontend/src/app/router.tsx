@@ -30,6 +30,7 @@ export const router = createBrowserRouter([
         children: [
           { path: 'dashboard', lazy: () => import('@/features/dashboard/DashboardPage') },
           { path: 'activities', lazy: () => import('@/features/activities/ActivitiesPage') },
+          { path: 'activities/log', lazy: () => import('@/features/activities/LogActivityPage') },
           { path: 'habits', lazy: () => import('@/features/habits/HabitsPage') },
           { path: 'goals', lazy: () => import('@/features/goals/GoalsPage') },
           { path: 'statistics', lazy: () => import('@/features/statistics/StatisticsPage') },
