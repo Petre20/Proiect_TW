@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 async def google_start(request: Request, settings: AppSettings, next: Annotated[str | None, Query(max_length=512)] = None):
     client = request.app.state.google_client
     if not settings.google_enabled or client is None:
-        raise HTTPException(503, "Autentificarea Google nu este configurata.")
+        raise HTTPException(503, "Google sign-in is not configured.")
     request.session.clear()
     request.session["google_next"] = safe_next(next)
     try:
@@ -29,7 +29,7 @@ async def google_start(request: Request, settings: AppSettings, next: Annotated[
         return response
     except (OAuthError, httpx2.HTTPError):
         request.session.clear()
-        logger.warning("Initializarea autentificarii Google a esuat.")
+        logger.warning("Google sign-in initialization failed.")
         return google_error(settings, "google_failed", safe_next(next))
 
 
@@ -46,7 +46,7 @@ async def google_callback(request: Request, database: DatabaseSession, settings:
         return await run_in_threadpool(complete_google_login, token["userinfo"], next_path, request, database, settings)
     except (OAuthError, httpx2.HTTPError, JoseError, ValueError):
         # Nu include coduri OAuth, tokenuri sau mesaje ale furnizorului in loguri.
-        logger.warning("Validarea autentificarii Google a esuat.")
+        logger.warning("Google sign-in validation failed.")
         return google_error(settings, "google_failed", next_path)
     finally:
         request.session.clear()

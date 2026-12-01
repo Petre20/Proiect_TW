@@ -27,12 +27,12 @@ def require_trusted_request(
 ) -> None:
     # Headerul personalizat si originile explicite impiedica cererile CSRF din browser.
     if x_requested_with != "WellTrack":
-        raise HTTPException(403, "Este necesar headerul X-Requested-With: WellTrack.")
+        raise HTTPException(403, "The X-Requested-With: WellTrack header is required.")
     origin = request.headers.get("origin")
     if origin is not None and origin not in settings.cors_origins:
-        raise HTTPException(403, "Originea cererii nu este permisa.")
+        raise HTTPException(403, "The request origin is not allowed.")
     if request.headers.get("sec-fetch-site") == "cross-site":
-        raise HTTPException(403, "Cererile cross-site nu sunt permise.")
+        raise HTTPException(403, "Cross-site requests are not allowed.")
 
 
 class AuthRateLimiter:
@@ -53,7 +53,7 @@ class AuthRateLimiter:
             while times and times[0] <= now - 60:
                 times.popleft()
             if len(times) >= settings.auth_requests_per_minute:
-                raise HTTPException(429, "Prea multe incercari. Reincearca mai tarziu.", headers={"Retry-After": "60"})
+                raise HTTPException(429, "Too many attempts. Try again later.", headers={"Retry-After": "60"})
             times.append(now)
 
 
@@ -69,17 +69,17 @@ class AuthContext:
 def get_auth_context(request: Request, database: DatabaseSession, settings: AppSettings) -> AuthContext:
     token = request.cookies.get(settings.session_cookie_name)
     if not token or len(token) > 512:
-        raise HTTPException(401, "Autentificarea este necesara.")
+        raise HTTPException(401, "Authentication is required.")
     result = database.execute(
         select(AuthSession, User)
         .join(User, AuthSession.user_id == User.id)
         .where(AuthSession.session_token_hash == hash_token(token), AuthSession.expires_at > utc_now())
     ).one_or_none()
     if result is None:
-        raise HTTPException(401, "Sesiunea nu este valida sau a expirat.")
+        raise HTTPException(401, "The session is not valid or has expired.")
     auth_session, user = result
     if not user.is_active or not user.email_verified:
-        raise HTTPException(403, "Contul nu are acces la aplicatie.")
+        raise HTTPException(403, "The account does not have access to the application.")
     return AuthContext(user=user, auth_session=auth_session)
 
 
@@ -89,5 +89,5 @@ def get_current_user(context: Annotated[AuthContext, Depends(get_auth_context)])
 
 def require_admin(user: Annotated[User, Depends(get_current_user)]) -> User:
     if user.role != "admin":
-        raise HTTPException(403, "Acces rezervat administratorilor.")
+        raise HTTPException(403, "Administrator access only.")
     return user

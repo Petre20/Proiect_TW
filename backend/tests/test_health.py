@@ -30,6 +30,6 @@ def test_health_hides_database_error():
         with TestClient(app) as client:
             response = client.get("/api/health")
         assert response.status_code == 503
-        assert response.json() == {"detail": "Baza de date nu este disponibila."}
+        assert response.json() == {"detail": "The database is unavailable."}
     finally:
         app.dependency_overrides.clear()

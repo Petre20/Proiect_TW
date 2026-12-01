@@ -30,7 +30,7 @@ def health(session: Annotated[Session, Depends(get_session)]) -> dict[str, str]:
     except SQLAlchemyError:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Baza de date nu este disponibila.",
+            detail="The database is unavailable.",
         ) from None
     return {"status": "ok", "database": "ok"}
 

@@ -112,7 +112,7 @@ def test_download_file_closes_stream_when_response_is_incomplete(storage_client)
         with pytest.raises(storage.StorageError) as exception:
             storage.download_file("tests/example.txt")
 
-        assert str(exception.value) == "Fisierul nu a putut fi citit din R2."
+        assert str(exception.value) == "The file could not be read from R2."
         assert stream.closed
         stub.assert_no_pending_responses()
 
@@ -143,17 +143,17 @@ def test_download_missing_file_raises_specific_error(storage_client, error_code)
         with pytest.raises(storage.StorageFileNotFoundError) as exception:
             storage.download_file("tests/missing.txt")
 
-        assert str(exception.value) == "Fisierul nu exista in R2."
+        assert str(exception.value) == "The file does not exist in R2."
         stub.assert_no_pending_responses()
 
 
 OPERATIONS = [
     ("upload_file", "put_object", ("tests/example.txt", b"test", "text/plain"),
-     "Fisierul nu a putut fi incarcat in R2."),
+     "The file could not be uploaded to R2."),
     ("download_file", "get_object", ("tests/example.txt",),
-     "Fisierul nu a putut fi citit din R2."),
+     "The file could not be read from R2."),
     ("delete_file", "delete_object", ("tests/example.txt",),
-     "Fisierul nu a putut fi sters din R2."),
+     "The file could not be deleted from R2."),
 ]
 
 
@@ -257,7 +257,7 @@ def test_disabled_storage_allows_empty_configuration_and_does_not_create_client(
     factory = Mock(side_effect=AssertionError("Clientul dezactivat nu trebuie creat."))
     monkeypatch.setattr(storage.boto3, "client", factory)
 
-    with pytest.raises(storage.StorageError, match="Stocarea R2 nu este activata"):
+    with pytest.raises(storage.StorageError, match="R2 storage is not enabled"):
         storage.get_storage_client()
     factory.assert_not_called()
 

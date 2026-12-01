@@ -16,8 +16,8 @@ from app.services.storage import StorageError, StorageFileNotFoundError, downloa
 router = APIRouter(prefix="/api/users/me", tags=["Profil"])
 trusted = [Depends(require_trusted_request)]
 CurrentUser = Annotated[User, Depends(get_current_user)]
-STORAGE_UNAVAILABLE = "Stocarea imaginilor nu este disponibila."
-TOO_LARGE = "Imaginea trebuie sa aiba cel mult 5 MB."
+STORAGE_UNAVAILABLE = "Image storage is unavailable."
+TOO_LARGE = "The image must be 5 MB or smaller."
 
 
 async def read_avatar_body(request: Request) -> bytes:
@@ -56,7 +56,7 @@ def upload_avatar(
     except AvatarTooLargeError:
         raise HTTPException(413, TOO_LARGE) from None
     except InvalidAvatarError:
-        raise HTTPException(422, "Imaginea trebuie sa fie JPEG, PNG sau WebP, de cel mult 5 MB.") from None
+        raise HTTPException(422, "The image must be JPEG, PNG or WebP, and at most 5 MB.") from None
     try:
         replace_avatar(user, content, database)
     except StorageError:
@@ -69,13 +69,13 @@ def upload_avatar(
 @router.get("/avatar")
 def get_avatar(user: CurrentUser, settings: AppSettings) -> Response:
     if user.avatar_key is None:
-        raise HTTPException(404, "Nu exista poza de profil.")
+        raise HTTPException(404, "There is no profile photo.")
     if not settings.r2_enabled:
         raise HTTPException(503, STORAGE_UNAVAILABLE)
     try:
         content = download_file(user.avatar_key)
     except StorageFileNotFoundError:
-        raise HTTPException(404, "Nu exista poza de profil.") from None
+        raise HTTPException(404, "There is no profile photo.") from None
     except StorageError:
         raise HTTPException(503, STORAGE_UNAVAILABLE) from None
     return Response(

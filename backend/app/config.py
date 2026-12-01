@@ -70,7 +70,7 @@ class Settings(BaseSettings):
     def validate_auth_configuration(self) -> "Settings":
         frontend = urlsplit(self.frontend_url)
         if frontend.scheme not in {"http", "https"} or not frontend.netloc:
-            raise ValueError("FRONTEND_URL trebuie sa fie un URL HTTP sau HTTPS.")
+            raise ValueError("FRONTEND_URL must be an HTTP or HTTPS URL.")
         for origin in self.cors_origins:
             parsed = urlsplit(origin)
             if (
@@ -78,14 +78,14 @@ class Settings(BaseSettings):
                 or parsed.path or parsed.query or parsed.fragment
                 or parsed.username or parsed.password or "*" in origin
             ):
-                raise ValueError("CORS_ORIGINS trebuie sa contina origini explicite, fara cale sau wildcard.")
+                raise ValueError("CORS_ORIGINS must contain explicit origins, without a path or wildcard.")
         if self.email_delivery == "resend" and (
             not self.resend_api_key.get_secret_value() or not self.email_from
         ):
-            raise ValueError("Pentru Resend sunt necesare RESEND_API_KEY si EMAIL_FROM.")
+            raise ValueError("Resend requires RESEND_API_KEY and EMAIL_FROM.")
         if self.email_delivery == "brevo":
             if not self.brevo_api_key.get_secret_value().strip() or not self.email_from:
-                raise ValueError("Pentru Brevo sunt necesare BREVO_API_KEY si EMAIL_FROM.")
+                raise ValueError("Brevo requires BREVO_API_KEY and EMAIL_FROM.")
             self.email_from = str(TypeAdapter(EmailStr).validate_python(self.email_from))
         if self.google_enabled:
             redirect = urlsplit(self.google_redirect_uri)
@@ -100,9 +100,9 @@ class Settings(BaseSettings):
                 or redirect.path != "/api/auth/google/callback"
                 or redirect.query or redirect.fragment or redirect.username or redirect.password
             ):
-                raise ValueError("GOOGLE_REDIRECT_URI trebuie sa indice ruta /api/auth/google/callback.")
+                raise ValueError("GOOGLE_REDIRECT_URI must point to the /api/auth/google/callback route.")
             if redirect.hostname != frontend.hostname or frontend_origin not in self.cors_origins:
-                raise ValueError("Google necesita acelasi hostname pentru callback si frontend si o origine frontend permisa in CORS.")
+                raise ValueError("Google requires the same hostname for the callback and the frontend, and a frontend origin allowed by CORS.")
             if self.app_env == "production" and redirect.scheme != "https":
                 raise ValueError("Callback-ul Google necesita HTTPS in productie.")
         if self.app_env == "production" and (
@@ -120,7 +120,7 @@ class Settings(BaseSettings):
             try:
                 url = make_url(connection_url)
             except (ArgumentError, ValueError):
-                raise ValueError("DATABASE_URL nu este un URL PostgreSQL valid.") from None
+                raise ValueError("DATABASE_URL is not a valid PostgreSQL URL.") from None
             if (
                 url.drivername not in {"postgres", "postgresql", "postgresql+psycopg"}
                 or not url.host or not url.database or not url.username
@@ -153,7 +153,7 @@ class Settings(BaseSettings):
             self.r2_secret_access_key.get_secret_value().strip(),
             self.r2_bucket_name.strip(),
         ]):
-            raise ValueError("Pentru R2 sunt necesare endpoint-ul, credentialele si bucket-ul.")
+            raise ValueError("R2 requires the endpoint, the credentials and the bucket.")
 
         endpoint = urlsplit(self.r2_endpoint_url)
 
@@ -168,15 +168,15 @@ class Settings(BaseSettings):
             or endpoint.query
             or endpoint.fragment
         ):
-            raise ValueError("R2_ENDPOINT_URL trebuie sa fie un endpoint HTTPS Cloudflare R2.")
+            raise ValueError("R2_ENDPOINT_URL must be a Cloudflare R2 HTTPS endpoint.")
 
         if not re.fullmatch(
             r"[a-z0-9][a-z0-9-]{1,61}[a-z0-9]",
             self.r2_bucket_name,
         ):
             raise ValueError(
-                "R2_BUCKET_NAME trebuie sa aiba 3-63 de caractere: "
-                "litere mici, cifre sau cratime, fara cratima la capete."
+                "R2_BUCKET_NAME must be 3-63 characters: "
+                "lowercase letters, digits or hyphens, with no hyphen at either end."
             )
         return self
 

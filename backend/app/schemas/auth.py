@@ -9,7 +9,7 @@ from app.services.avatar import avatar_version
 def normalize_display_name(value: str) -> str:
     value = value.strip()
     if not value:
-        raise ValueError("Numele este obligatoriu.")
+        raise ValueError("The name is required.")
     return value
 
 
