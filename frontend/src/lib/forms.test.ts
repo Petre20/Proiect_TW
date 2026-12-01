@@ -25,8 +25,8 @@ describe('applyServerErrors', () => {
 
   it('returns the message of an error without field errors', () => {
     const form = setup()
-    expect(applyServerErrors(form, new ApiError(409, 'Adresa de email este deja folosita.'))).toBe(
-      'Adresa de email este deja folosita.',
+    expect(applyServerErrors(form, new ApiError(409, 'That email address is already in use.'))).toBe(
+      'That email address is already in use.',
     )
   })
 

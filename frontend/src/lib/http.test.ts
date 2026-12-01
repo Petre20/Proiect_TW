@@ -10,10 +10,10 @@ function axiosError(status: number, data: unknown) {
 
 describe('toApiError', () => {
   it('keeps the backend message', () => {
-    const e = toApiError(axiosError(400, { detail: 'Email sau parola incorecta.' }))
+    const e = toApiError(axiosError(400, { detail: 'Wrong email or password.' }))
     expect(e).toBeInstanceOf(ApiError)
     expect(e.status).toBe(400)
-    expect(e.message).toBe('Email sau parola incorecta.')
+    expect(e.message).toBe('Wrong email or password.')
   })
 
   it('maps 422 validation issues to fields', () => {

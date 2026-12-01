@@ -48,9 +48,9 @@ describe('VerifyEmailPage', () => {
 
   it('shows the backend message and a resend form for an invalid token', async () => {
     server.use(http.post('*/api/auth/verify-email', () =>
-      HttpResponse.json({ detail: 'Tokenul de verificare nu este valid sau a expirat.' }, { status: 400 })))
+      HttpResponse.json({ detail: 'The verification token is not valid or has expired.' }, { status: 400 })))
     renderPage(`?token=${token('bad')}`)
-    expect(await screen.findByText('Tokenul de verificare nu este valid sau a expirat.')).toBeInTheDocument()
+    expect(await screen.findByText('The verification token is not valid or has expired.')).toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toBeInTheDocument()
   })
 

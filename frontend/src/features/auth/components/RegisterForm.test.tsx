@@ -88,11 +88,11 @@ describe('RegisterForm', () => {
   })
 
   it('puts an already-used email on the email field only', async () => {
-    server.use(http.post('*/api/auth/register', () => HttpResponse.json({ detail: 'Adresa de email este deja folosita.' }, { status: 409 })))
+    server.use(http.post('*/api/auth/register', () => HttpResponse.json({ detail: 'That email address is already in use.' }, { status: 409 })))
     renderRegister()
     await fill()
     await submit()
-    expect(await screen.findByText('Adresa de email este deja folosita.')).toBeInTheDocument()
+    expect(await screen.findByText('That email address is already in use.')).toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true')
     expect(screen.getByLabelText('Password')).not.toHaveAttribute('aria-invalid', 'true')
     expect(screen.getAllByRole('alert')).toHaveLength(1)
