@@ -116,7 +116,7 @@ def get_habit(
         select(Habit).where(Habit.id == habit_id, Habit.user_id == user.id)
     )
     if habit is None:
-        raise HTTPException(404, "Obiceiul nu a fost gasit.")
+        raise HTTPException(404, "Habit not found.")
 
     weekdays_by_habit = _load_weekdays(database, [habit.id])
     return _habit_output(habit, weekdays_by_habit.get(habit.id, []))
@@ -139,7 +139,7 @@ def update_habit(
         .with_for_update()
     )
     if habit is None:
-        raise HTTPException(404, "Obiceiul nu a fost gasit.")
+        raise HTTPException(404, "Habit not found.")
 
     current_weekdays = _load_weekdays(database, [habit.id]).get(habit.id, [])
     current = {
@@ -193,7 +193,7 @@ def _get_owned_habit(
         statement = statement.with_for_update()
     habit = database.scalar(statement)
     if habit is None:
-        raise HTTPException(404, "Obiceiul nu a fost gasit.")
+        raise HTTPException(404, "Habit not found.")
     return habit
 
 
@@ -219,7 +219,7 @@ def list_completions(
     "/{habit_id}/completions/{date}",
     status_code=201,
     response_model=HabitCompletionOutput,
-    responses={200: {"model": HabitCompletionOutput, "description": "Realizarea exista deja."}},
+    responses={200: {"model": HabitCompletionOutput, "description": "The completion already exists."}},
     dependencies=[Depends(require_trusted_request)],
 )
 def complete_habit(
@@ -240,19 +240,19 @@ def complete_habit(
         return existing
 
     if not habit.is_active:
-        raise HTTPException(409, "Obiceiul este inactiv si nu permite realizari noi.")
+        raise HTTPException(409, "The habit is inactive and does not accept new completions.")
     today = datetime.now(ZoneInfo("Europe/Bucharest")).date()
     if completion_date > today:
-        raise HTTPException(422, "Data realizarii nu poate fi in viitor.")
+        raise HTTPException(422, "The completion date cannot be in the future.")
     if completion_date < habit.start_date:
-        raise HTTPException(422, "Data realizarii este anterioara inceperii obiceiului.")
+        raise HTTPException(422, "The completion date is before the habit started.")
     if habit.frequency == "selected_days":
         scheduled = database.scalar(select(HabitSchedule.weekday).where(
             HabitSchedule.habit_id == habit_id,
             HabitSchedule.weekday == completion_date.isoweekday(),
         ))
         if scheduled is None:
-            raise HTTPException(422, "Obiceiul nu este programat pentru aceasta zi.")
+            raise HTTPException(422, "The habit is not scheduled for this day.")
 
     completion = HabitCompletion(habit_id=habit_id, completion_date=completion_date)
     try:

@@ -35,14 +35,14 @@ class HabitCreate(BaseModel):
     @classmethod
     def validate_weekdays(cls, value: list[int]) -> list[int]:
         if len(value) != len(set(value)):
-            raise ValueError("Zilele programate nu pot contine duplicate.")
+            raise ValueError("The scheduled days cannot contain duplicates.")
         return sorted(value)
 
     @model_validator(mode="after")
     def validate_schedule(self) -> "HabitCreate":
         if self.frequency == "daily" and self.weekdays:
             raise ValueError(
-                "Pentru daily, lista weekdays trebuie sa fie goala."
+                "For daily habits, the weekdays list must be empty."
             )
         if self.frequency == "selected_days" and not self.weekdays:
             raise ValueError(
@@ -52,7 +52,7 @@ class HabitCreate(BaseModel):
 
 
 class HabitOutput(BaseModel):
-    """Raspuns compus din obicei si zilele programate."""
+    """A habit together with its scheduled days."""
 
     id: int
     name: str
@@ -64,7 +64,7 @@ class HabitOutput(BaseModel):
 
 
 class HabitUpdate(BaseModel):
-    """Actualizare partiala; programarea completa se valideaza in endpoint."""
+    """Partial update; the full schedule is validated in the endpoint."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -82,7 +82,7 @@ class HabitUpdate(BaseModel):
                 raise ValueError("Trimite cel putin un camp pentru modificare.")
             for field_name in ("name", "frequency", "start_date", "weekdays", "is_active"):
                 if field_name in value and value[field_name] is None:
-                    raise ValueError(f"Campul {field_name} nu poate fi null.")
+                    raise ValueError(f"The {field_name} field cannot be null.")
         return value
 
     @field_validator("name", mode="before")
@@ -101,7 +101,7 @@ class HabitUpdate(BaseModel):
     @classmethod
     def validate_weekdays(cls, value: list[int]) -> list[int]:
         if len(value) != len(set(value)):
-            raise ValueError("Zilele programate nu pot contine duplicate.")
+            raise ValueError("The scheduled days cannot contain duplicates.")
         return sorted(value)
 
 
@@ -127,5 +127,5 @@ class HabitCompletionQuery(BaseModel):
             and self.end_date is not None
             and self.start_date > self.end_date
         ):
-            raise ValueError("Data de inceput nu poate fi dupa data de sfarsit.")
+            raise ValueError("The start date cannot be after the end date.")
         return self

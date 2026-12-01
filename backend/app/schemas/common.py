@@ -17,7 +17,7 @@ def validate_iso_date(value: object) -> object:
         ) is None
     ):
         raise ValueError(
-            "Data trebuie sa fie in formatul YYYY-MM-DD."
+            "The date must use the YYYY-MM-DD format."
         )
 
     return value
