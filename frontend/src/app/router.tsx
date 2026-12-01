@@ -1,10 +1,12 @@
 import { createBrowserRouter, redirect } from 'react-router'
 import { requireAdmin, requireAuth, requireGuest } from './guards'
 import { AppLayout, AuthLayout, RootLayout } from './layouts'
+import { RouteError } from './RouteError'
 
 export const router = createBrowserRouter([
   {
     Component: RootLayout,
+    ErrorBoundary: RouteError,
     children: [
       { index: true, lazy: () => import('@/features/landing/LandingPage') },
       { path: 'styleguide', lazy: () => import('@/features/styleguide/StyleguidePage') },
