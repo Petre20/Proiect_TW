@@ -1,6 +1,8 @@
 import { Minus, Plus } from 'lucide-react'
 import { Controller, useWatch, type UseFormReturn } from 'react-hook-form'
 import { Collapse } from '@/components/Collapse'
+import { DatePicker } from '@/components/pickers/DatePicker'
+import { TimePicker } from '@/components/pickers/TimePicker'
 import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -8,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { addDays, toIso } from '@/lib/dates'
 import { cn } from '@/lib/utils'
 import { fieldsFor } from '../lib/type-fields'
-import { DURATION_MAX, type ActivityFormValues } from '../schemas'
+import { DURATION_MAX, NOTES_MAX, type ActivityFormValues } from '../schemas'
 import { IntensityPicker } from './IntensityPicker'
 
 const QUICK = [15, 30, 45, 60]
@@ -34,7 +36,7 @@ export function ActivityFields({ form, typeName, today, idPrefix = 'af' }: Props
   const fields = fieldsFor(typeName)
   const todayIso = toIso(today)
   const yesterdayIso = toIso(addDays(today, -1))
-  const [date, duration] = useWatch({ control, name: ['date', 'duration'] })
+  const [date, duration, notes] = useWatch({ control, name: ['date', 'duration', 'notes'] })
 
   function setField(name: 'date' | 'duration', value: string) {
     setValue(name, value, { shouldDirty: true, shouldValidate: true })
@@ -65,15 +67,36 @@ export function ActivityFields({ form, typeName, today, idPrefix = 'af' }: Props
       <div className="grid grid-cols-2 gap-3">
         <Field>
           <FieldLabel htmlFor={`${idPrefix}-date`}>Date</FieldLabel>
-          <Input id={`${idPrefix}-date`} type="date" max={todayIso} aria-invalid={!!errors.date || undefined} {...register('date')} />
-          <FieldError>{errors.date?.message}</FieldError>
+          <Controller
+            control={control}
+            name="date"
+            render={({ field }) => (
+              <DatePicker
+                id={`${idPrefix}-date`}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                today={today}
+                max={todayIso}
+                invalid={!!errors.date}
+                describedBy={errors.date ? `${idPrefix}-date-error` : undefined}
+              />
+            )}
+          />
+          <FieldError id={`${idPrefix}-date-error`}>{errors.date?.message}</FieldError>
         </Field>
         <Field>
           <FieldLabel htmlFor={`${idPrefix}-time`}>
             Start time
             <Optional />
           </FieldLabel>
-          <Input id={`${idPrefix}-time`} type="time" {...register('time')} />
+          <Controller
+            control={control}
+            name="time"
+            render={({ field }) => (
+              <TimePicker id={`${idPrefix}-time`} value={field.value} onChange={field.onChange} onBlur={field.onBlur} optional />
+            )}
+          />
         </Field>
       </div>
 
@@ -161,7 +184,19 @@ export function ActivityFields({ form, typeName, today, idPrefix = 'af' }: Props
           Notes
           <Optional />
         </FieldLabel>
-        <Textarea id={`${idPrefix}-notes`} rows={2} placeholder={fields.notesHint} aria-invalid={!!errors.notes || undefined} {...register('notes')} />
+        <Textarea
+          id={`${idPrefix}-notes`}
+          rows={2}
+          maxLength={NOTES_MAX}
+          placeholder={fields.notesHint}
+          aria-invalid={!!errors.notes || undefined}
+          {...register('notes')}
+        />
+        {notes.length >= NOTES_MAX * 0.8 && (
+          <p aria-live="polite" className={cn('num text-right text-sm font-semibold', notes.length >= NOTES_MAX ? 'text-destructive-text' : 'text-muted-foreground')}>
+            {notes.length} / {NOTES_MAX}
+          </p>
+        )}
         <FieldError>{errors.notes?.message}</FieldError>
       </Field>
     </div>
