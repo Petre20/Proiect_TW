@@ -1,8 +1,6 @@
 import { http, ApiError, toApiError } from '@/lib/http'
-import { ACTIVITY_STICKER_KEYS, STICKER_ART } from '@/components/stickers/sticker-data'
+import { DEFAULT_TYPE_NAMES } from './lib/type-fields'
 import type { Activity, ActivityFilters, ActivityInput, ActivityPage, ActivityType } from './types'
-
-export const DEFAULT_TYPE_NAMES = ACTIVITY_STICKER_KEYS.map((key) => STICKER_ART[key].name)
 
 export const activitiesApi = {
   types: () => http.get<ActivityType[]>('/activity-types').then((r) => r.data),
@@ -28,11 +26,13 @@ export const activitiesApi = {
   remove: (id: number) => http.delete<void>(`/activities/${id}`).then(() => undefined),
 }
 
-/** A new user has no types yet, so the first load creates the six drawn ones. */
+/** Every account gets the drawn types; any that are missing are created on the first load. */
 export async function loadTypesWithDefaults(): Promise<ActivityType[]> {
   const existing = await activitiesApi.types()
-  if (existing.length > 0) return existing
-  for (const name of DEFAULT_TYPE_NAMES) {
+  const have = new Set(existing.map((type) => type.name.trim().toLowerCase()))
+  const missing = DEFAULT_TYPE_NAMES.filter((name) => !have.has(name.toLowerCase()))
+  if (missing.length === 0) return existing
+  for (const name of missing) {
     try {
       await activitiesApi.createType(name)
     } catch (e) {

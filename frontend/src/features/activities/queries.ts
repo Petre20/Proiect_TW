@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 import { activitiesApi, loadTypesWithDefaults } from './api'
+import { sortTypes } from './lib/type-fields'
 import type { ActivityFilters } from './types'
 
 export const activityKeys = {
@@ -12,6 +13,7 @@ export const activityKeys = {
 export const typesQuery = queryOptions({
   queryKey: activityKeys.types(),
   queryFn: loadTypesWithDefaults,
+  select: sortTypes,
   staleTime: 5 * 60_000,
 })
 
