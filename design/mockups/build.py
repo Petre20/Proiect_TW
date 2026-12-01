@@ -377,7 +377,9 @@ figcaption{{font-weight:800}}.links{{display:flex;gap:.8rem;flex-wrap:wrap;margi
 
 
 import activities_screen
+import habits_screen
 import log_screen
+import pickers_screen
 import streaks
 from types import SimpleNamespace
 
@@ -391,6 +393,8 @@ PAGES = {
 }
 PAGES.update(activities_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(log_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(habits_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(pickers_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))
 for name, html in PAGES.items():
     if 'class="stage"' not in html:  # takeover pages are always the dark stage
