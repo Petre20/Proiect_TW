@@ -37,15 +37,19 @@ export function IntensityBars({ level, compact, className }: Props) {
   if (!level) return null
   const { n, label, face, edge } = LEVELS[level]
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
+    <span title={compact ? label : undefined} className={cn('inline-flex items-center gap-2.5', className)}>
       <span aria-hidden="true" className="inline-flex items-center">
         {Array.from({ length: n }, (_, i) => (
           <MiniBolt key={i} face={face} edge={edge} />
         ))}
       </span>
-      <span className={cn('ip-nm ip-word', compact && 'sr-only')} data-n={n} data-t={label}>
-        {label}
-      </span>
+      {compact ? (
+        <span className="sr-only">{label}</span>
+      ) : (
+        <span className="ip-nm ip-word" data-n={n} data-t={label}>
+          {label}
+        </span>
+      )}
     </span>
   )
 }

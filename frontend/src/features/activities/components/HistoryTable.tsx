@@ -4,7 +4,6 @@ import { formatDay } from '@/lib/dates'
 import { cn } from '@/lib/utils'
 import type { HistoryGroup } from '../lib/history'
 import type { Activity, ActivityType } from '../types'
-import { BevelDefs } from './BevelDefs'
 import { IntensityBars } from './IntensityBars'
 
 const TILTS = [-3, 2.5, -2, 3]
@@ -38,7 +37,13 @@ function Dash({ why }: { why: string }) {
 
 function Head({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div role="columnheader" className={cn('px-3 py-2 text-caption font-bold whitespace-nowrap text-muted-foreground', className)}>
+    <div
+      role="columnheader"
+      className={cn(
+        'px-3 py-2 text-caption font-bold whitespace-nowrap text-muted-foreground',
+        className,
+      )}
+    >
       {children}
     </div>
   )
@@ -48,15 +53,10 @@ export function HistoryTable({ groups, types, onOpen, className }: Props) {
   const nameOf = (id: number) => types.find((t) => t.id === id)?.name ?? 'Activity'
 
   return (
-    <>
-    <BevelDefs />
     <div role="table" aria-label="Logged sessions" className={cn('grid', COLUMNS, className)}>
       <div
         role="row"
-        className={cn(
-          'sr-only md:not-sr-only md:grid md:border-b-2 md:border-border',
-          SUBGRID,
-        )}
+        className={cn('sr-only md:not-sr-only md:grid md:border-b-2 md:border-border', SUBGRID)}
       >
         <Head className="md:col-span-2">Type</Head>
         <Head>Date</Head>
@@ -98,14 +98,14 @@ export function HistoryTable({ groups, types, onOpen, className }: Props) {
               >
                 <div
                   aria-hidden="true"
-                  className={cn('row-span-3 row-start-1 grid place-items-center md:pr-1 md:pl-1', RESET)}
+                  className={cn(
+                    'row-span-3 row-start-1 grid place-items-center md:pr-1 md:pl-1',
+                    RESET,
+                  )}
                 >
                   <TypeSticker typeName={name} className="size-11.5 md:size-11" />
                 </div>
-                <div
-                  role="cell"
-                  className={cn('col-[2/5] row-1 font-extrabold', RESET)}
-                >
+                <div role="cell" className={cn('col-[2/5] row-1 font-extrabold', RESET)}>
                   {name}
                 </div>
                 <div
@@ -124,9 +124,16 @@ export function HistoryTable({ groups, types, onOpen, className }: Props) {
                 </div>
                 <div
                   role="cell"
-                  className={cn('num col-2 row-2 text-sm font-semibold text-muted-foreground md:text-base md:text-foreground', RESET)}
+                  className={cn(
+                    'num col-2 row-2 text-sm font-semibold text-muted-foreground md:text-base md:text-foreground',
+                    RESET,
+                  )}
                 >
-                  {activity.duration_minutes ? `${activity.duration_minutes} min` : <Dash why="no duration" />}
+                  {activity.duration_minutes ? (
+                    `${activity.duration_minutes} min`
+                  ) : (
+                    <Dash why="no duration" />
+                  )}
                 </div>
                 <div
                   role="cell"
@@ -147,7 +154,7 @@ export function HistoryTable({ groups, types, onOpen, className }: Props) {
                   )}
                 >
                   {activity.intensity ? (
-                    <IntensityBars level={activity.intensity} className="[&>span:last-child]:max-[379px]:sr-only" />
+                    <IntensityBars level={activity.intensity} compact />
                   ) : (
                     <Dash why="no intensity" />
                   )}
@@ -162,7 +169,10 @@ export function HistoryTable({ groups, types, onOpen, className }: Props) {
                 >
                   {activity.notes ?? <Dash why="no notes" />}
                 </div>
-                <div role="cell" className={cn('col-6 row-[1/4] justify-self-end md:justify-self-center', RESET)}>
+                <div
+                  role="cell"
+                  className={cn('col-6 row-[1/4] justify-self-end md:justify-self-center', RESET)}
+                >
                   <button
                     type="button"
                     aria-label={`Edit ${name} on ${day}`}
@@ -172,7 +182,11 @@ export function HistoryTable({ groups, types, onOpen, className }: Props) {
                     }}
                     className="grid size-7 cursor-pointer place-items-center rounded-xl text-muted-foreground outline-offset-2 hover:bg-control hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring group-hover:text-foreground md:size-11"
                   >
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-none stroke-current stroke-[2.8] [stroke-linecap:round] [stroke-linejoin:round]">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="size-5 fill-none stroke-current stroke-[2.8] [stroke-linecap:round] [stroke-linejoin:round]"
+                    >
                       <path d="m9 6 6 6-6 6" />
                     </svg>
                   </button>
@@ -183,6 +197,5 @@ export function HistoryTable({ groups, types, onOpen, className }: Props) {
         </div>
       ))}
     </div>
-    </>
   )
 }
