@@ -51,6 +51,17 @@ alembic revision --autogenerate -m "Describe schema change"
 alembic upgrade head
 ```
 
+### Date demo pentru activitati
+
+Pentru a vedea aplicatia cu date, scriptul urmator adauga activitati fictive (ultimele 75 de zile) si cele 8 tipuri de activitate unui cont existent:
+
+```sh
+python scripts/seed_demo_activities.py --email EMAILUL_TAU
+python scripts/seed_demo_activities.py --email EMAILUL_TAU --reset  # inlocuieste activitatile existente ale contului
+```
+
+Scriptul foloseste baza din `.env` si modifica doar contul indicat.
+
 ## 4. Pornirea API-ului
 
 ```sh
