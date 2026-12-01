@@ -54,5 +54,5 @@ def test_update_rejects_invalid_changes(payload):
 
 def test_update_rejects_future_date():
     tomorrow = datetime.now(ZoneInfo("Europe/Bucharest")).date() + timedelta(days=1)
-    with pytest.raises(ValidationError, match="nu poate fi in viitor"):
+    with pytest.raises(ValidationError, match="cannot be in the future"):
         ActivityUpdate(activity_date=tomorrow.isoformat())

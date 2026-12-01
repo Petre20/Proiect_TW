@@ -32,5 +32,5 @@ def test_activity_date_accepts_today_as_iso_string_or_python_date():
 
 def test_activity_date_still_rejects_future_dates():
     tomorrow = datetime.now(ZoneInfo("Europe/Bucharest")).date() + timedelta(days=1)
-    with pytest.raises(ValidationError, match="nu poate fi in viitor"):
+    with pytest.raises(ValidationError, match="cannot be in the future"):
         ActivityCreate(activity_type_id=1, activity_date=tomorrow.isoformat())

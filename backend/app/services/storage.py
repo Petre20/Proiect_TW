@@ -20,7 +20,7 @@ def get_storage_client() -> BaseClient:
     settings = get_settings()
 
     if not settings.r2_enabled:
-        raise StorageError("Stocarea R2 nu este activata.")
+        raise StorageError("R2 storage is not enabled.")
 
     return boto3.client(
         service_name="s3",
@@ -55,7 +55,7 @@ def upload_file(
             ContentType=content_type,
         )
     except (BotoCoreError, ClientError):
-        raise StorageError("Fisierul nu a putut fi incarcat in R2.") from None
+        raise StorageError("The file could not be uploaded to R2.") from None
 
     return key
 
@@ -75,13 +75,13 @@ def download_file(key: str) -> bytes:
         error_code = error.response.get("Error", {}).get("Code")
 
         if error_code in {"NoSuchKey", "NotFound", "404"}:
-            raise StorageFileNotFoundError("Fisierul nu exista in R2.") from None
+            raise StorageFileNotFoundError("The file does not exist in R2.") from None
 
-        raise StorageError("Fisierul nu a putut fi citit din R2.") from None
+        raise StorageError("The file could not be read from R2.") from None
 
     except BotoCoreError:
         raise StorageError(
-            "Fisierul nu a putut fi citit din R2.") from None
+            "The file could not be read from R2.") from None
 
 def delete_file(key: str) -> None:
     settings = get_settings()
@@ -94,4 +94,4 @@ def delete_file(key: str) -> None:
         )
     except (BotoCoreError, ClientError):
         raise StorageError(
-            "Fisierul nu a putut fi sters din R2.") from None
+            "The file could not be deleted from R2.") from None

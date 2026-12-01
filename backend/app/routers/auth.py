@@ -21,7 +21,7 @@ from app.services.security import (
 
 router = APIRouter(prefix="/api/auth", tags=["Autentificare"])
 mutating_dependencies = [Depends(require_trusted_request), Depends(auth_rate_limiter.check)]
-RESEND_MESSAGE = "Daca adresa apartine unui cont eligibil, vei primi un email de verificare."
+RESEND_MESSAGE = "If the address belongs to an account that can be verified, you will receive a verification email."
 
 
 def deliver_verification(user: User, database: DatabaseSession, settings: AppSettings) -> None:
@@ -33,7 +33,7 @@ def deliver_verification(user: User, database: DatabaseSession, settings: AppSet
         send_verification_email(user.email, token, settings)
     except EmailDeliveryError:
         database.rollback()
-        raise HTTPException(503, "Emailul nu a putut fi trimis. Reincearca mai tarziu.") from None
+        raise HTTPException(503, "The email could not be sent. Try again later.") from None
 
 
 @router.post("/register", status_code=201, response_model=MessageOutput, dependencies=mutating_dependencies)
@@ -45,8 +45,8 @@ def register(data: RegisterInput, database: DatabaseSession, settings: AppSettin
         database.commit()
     except IntegrityError:
         database.rollback()
-        raise HTTPException(409, "Adresa de email este deja folosita.") from None
-    return {"message": "Contul a fost creat. Verifica emailul inainte de autentificare."}
+        raise HTTPException(409, "That email address is already in use.") from None
+    return {"message": "Account created. Check your email to verify it before logging in."}
 
 
 @router.post("/verify-email", response_model=MessageOutput, dependencies=mutating_dependencies)
@@ -55,14 +55,14 @@ def verify_email(data: VerifyEmailInput, database: DatabaseSession) -> dict[str,
         select(User).where(User.email_verification_token_hash == hash_token(data.token.get_secret_value())).with_for_update()
     )
     if user is None or user.email_verification_expires_at is None or user.email_verification_expires_at <= utc_now():
-        raise HTTPException(400, "Tokenul de verificare nu este valid sau a expirat.")
+        raise HTTPException(400, "The verification token is not valid or has expired.")
     if not user.is_active:
-        raise HTTPException(403, "Contul nu este activ.")
+        raise HTTPException(403, "The account is not active.")
     user.email_verified = True
     user.email_verification_token_hash = None
     user.email_verification_expires_at = None
     database.commit()
-    return {"message": "Emailul a fost verificat. Te poti autentifica."}
+    return {"message": "Email verified. You can log in now."}
 
 
 @router.post("/resend-verification", status_code=202, response_model=MessageOutput, dependencies=mutating_dependencies)
@@ -86,11 +86,11 @@ def login(data: LoginInput, request: Request, response: Response, database: Data
     password = data.password.get_secret_value()
     valid_password = verify_password(password, stored_hash)
     if user is None or user.password_hash is None or not valid_password:
-        raise HTTPException(401, "Email sau parola incorecta.")
+        raise HTTPException(401, "Wrong email or password.")
     if not user.is_active:
-        raise HTTPException(403, "Contul nu este activ.")
+        raise HTTPException(403, "The account is not active.")
     if not user.email_verified:
-        raise HTTPException(403, "Verifica adresa de email inainte de autentificare.")
+        raise HTTPException(403, "Verify your email address before logging in.")
     if password_hasher.check_needs_rehash(user.password_hash):
         user.password_hash = hash_password(password)
 

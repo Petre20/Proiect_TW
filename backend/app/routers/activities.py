@@ -54,7 +54,7 @@ def create_activity_type(
         if constraint_name == "uq_activity_types_user_name_lower":
             raise HTTPException(
                 status_code=409,
-                detail="Exista deja un tip de activitate cu acest nume.",
+                detail="An activity type with this name already exists.",
             ) from None
 
         raise
@@ -102,7 +102,7 @@ def update_activity_type(
     if activity_type is None:
         raise HTTPException(
             status_code=404,
-            detail="Tipul de activitate nu a fost gasit.",
+            detail="Activity type not found.",
         )
 
     activity_type.name = data.name
@@ -121,7 +121,7 @@ def update_activity_type(
         if constraint_name == "uq_activity_types_user_name_lower":
             raise HTTPException(
                 status_code=409,
-                detail="Exista deja un tip de activitate cu acest nume.",
+                detail="An activity type with this name already exists.",
             ) from None
 
         raise
@@ -150,7 +150,7 @@ def create_activity(
     if activity_type is None:
         raise HTTPException(
             status_code=404,
-            detail="Tipul de activitate nu a fost gasit.",
+            detail="Activity type not found.",
         )
 
     activity = Activity(
@@ -174,7 +174,7 @@ def create_activity(
         if constraint_name == "fk_activities_type_owner":
             raise HTTPException(
                 status_code=404,
-                detail="Tipul de activitate nu mai este disponibil.",
+                detail="The activity type is no longer available.",
             ) from None
 
         raise
@@ -256,7 +256,7 @@ def get_activity(
     if activity is None:
         raise HTTPException(
             status_code=404,
-            detail="Activitatea nu a fost gasita.",
+            detail="Activity not found.",
         )
 
     return activity
@@ -286,7 +286,7 @@ def update_activity(
     )
 
     if activity is None:
-        raise HTTPException(404, "Activitatea nu a fost gasita.")
+        raise HTTPException(404, "Activity not found.")
 
     changes = data.model_dump(exclude_unset=True)
 
@@ -298,7 +298,7 @@ def update_activity(
             )
         )
         if activity_type is None:
-            raise HTTPException(404, "Tipul de activitate nu a fost gasit.")
+            raise HTTPException(404, "Activity type not found.")
 
     for field_name, value in changes.items():
         setattr(activity, field_name, value)
@@ -314,7 +314,7 @@ def update_activity(
         )
         if constraint_name == "fk_activities_type_owner":
             raise HTTPException(
-                404, "Tipul de activitate nu mai este disponibil."
+                404, "The activity type is no longer available."
             ) from None
         raise
 
@@ -346,7 +346,7 @@ def delete_activity(
     )
 
     if activity is None:
-        raise HTTPException(404, "Activitatea nu a fost gasita.")
+        raise HTTPException(404, "Activity not found.")
 
     try:
         database.delete(activity)
@@ -382,7 +382,7 @@ def delete_activity_type(
     )
 
     if activity_type is None:
-        raise HTTPException(404, "Tipul de activitate nu a fost gasit.")
+        raise HTTPException(404, "Activity type not found.")
 
     used_by_activity = database.scalar(
         select(Activity.id)
@@ -395,7 +395,7 @@ def delete_activity_type(
 
     if used_by_activity is not None:
         raise HTTPException(
-            409, "Tipul de activitate este utilizat si nu poate fi sters."
+            409, "The activity type is in use and cannot be deleted."
         )
 
     try:
@@ -409,7 +409,7 @@ def delete_activity_type(
             and getattr(error.orig, "sqlstate", None) == "23503"
         ):
             raise HTTPException(
-                409, "Tipul de activitate este utilizat si nu poate fi sters."
+                409, "The activity type is in use and cannot be deleted."
             ) from None
         raise
 

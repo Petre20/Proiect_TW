@@ -48,7 +48,7 @@ def download_picture(url: str, client: httpx.Client | None = None) -> bytes:
             for chunk in response.iter_bytes():
                 data += chunk
                 if len(data) > MAX_AVATAR_BYTES:
-                    raise AvatarTooLargeError("Poza Google depaseste dimensiunea permisa.")
+                    raise AvatarTooLargeError("The Google photo exceeds the allowed size.")
             return bytes(data)
     finally:
         if owned:
@@ -65,4 +65,4 @@ def import_google_avatar(user: User, picture: object, database: Session, setting
         replace_avatar(user, process_avatar(download_picture(url)), database)
     except (httpx.HTTPError, InvalidAvatarError, StorageError, SQLAlchemyError):
         # Autentificarea nu depinde de poza; contul ramane fara imagine.
-        logger.warning("Poza contului Google nu a putut fi importata.")
+        logger.warning("The Google account photo could not be imported.")

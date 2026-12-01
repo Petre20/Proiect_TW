@@ -94,7 +94,7 @@ export function AppLayout() {
             </NavLink>
           ) : (
             <NavLink
-              key={i} to="/activities" aria-label="Log activity"
+              key={i} to="/activities/log" aria-label="Log activity"
               className="keycap -mt-7 grid size-16 place-items-center justify-self-center rounded-[20px] [--edge:var(--volt-edge)] [--fg:var(--brand-ink)] [--fill:var(--volt)]"
             >
               <Plus className="size-7" strokeWidth={3} />

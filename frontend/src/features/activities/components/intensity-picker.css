@@ -1,0 +1,119 @@
+@font-face{font-family:"Fredoka";font-style:normal;font-weight:500 700;font-display:swap;src:url("../../../assets/fonts/fredoka-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("../../../assets/fonts/anton-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+
+/* One colour per effort level. Everything that shows the level (ring, glow, knob, the word) reads these, so they animate together.
+   Types with no intensity use "none", and an unset level uses "unset". */
+@property --lv{syntax:"<color>";inherits:true;initial-value:#FFC23D}
+@property --lv-edge{syntax:"<color>";inherits:true;initial-value:#C48F00}
+@property --lv-ink{syntax:"<color>";inherits:true;initial-value:#8A6400}
+@property --lv-on{syntax:"<color>";inherits:true;initial-value:#3B2A00}
+
+.lv-scope{--lv-font:var(--font-display);--lv-fw:800;--lv-tt:none;--lv-ls:0;--lv:#FFC23D;--lv-edge:#C48F00;--lv-ink:#8A6400;--lv-on:#3B2A00;--arc:66;--gl:.4;
+  transition:--lv .6s ease,--lv-edge .6s ease,--lv-ink .6s ease,--lv-on .6s ease,--gl .6s ease}
+.lv-scope[data-level="light"]{--lv-font:"Fredoka",var(--font-ui);--lv-fw:600;--lv:#5BD08A;--lv-edge:#15803D;--lv-ink:#15803D;--lv-on:#05301D;--arc:33;--gl:.3}
+.lv-scope[data-level="hard"]{--lv-font:"Anton",var(--font-display);--lv-fw:400;--lv-tt:uppercase;--lv-ls:.06em;--lv:#FF7F3F;--lv-edge:#C2501A;--lv-ink:#A8420E;--lv-on:#2E0F00;--arc:100;--gl:.55}
+.lv-scope[data-level="none"]{--lv:#C9EE62;--lv-edge:#8DB033;--lv-ink:#4F6A0A;--lv-on:#1E2B00;--arc:100;--gl:.32}
+.lv-scope[data-level="unset"]{--lv:#8FB5A1;--lv-edge:#5E8D78;--lv-ink:#66655E;--lv-on:#0F3D2E;--arc:0;--gl:.15}
+.dark .lv-scope{--lv-ink:#FFC23D}
+.dark .lv-scope[data-level="light"]{--lv-ink:#5BD08A}
+.dark .lv-scope[data-level="hard"]{--lv-ink:#FF8A4D}
+.dark .lv-scope[data-level="none"]{--lv-ink:#C9EE62}
+.dark .lv-scope[data-level="unset"]{--lv-ink:#AEB2AA}
+
+.ip{min-width:0}
+.ip[data-level="unset"] .ip-knob{opacity:0}
+.ip-knob{--i:1}
+.ip[data-level="light"] .ip-knob{--i:0}.ip[data-level="hard"] .ip-knob{--i:2}
+
+/* ---------- intensity: a dark glass trough, only the chosen stop is lit ---------- */
+.ip-track{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);padding:.4rem;border-radius:24px;
+  background:linear-gradient(180deg,#1A3D30 0%,#0E2A20 100%);border:1px solid rgba(255,255,255,.07);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 1px 0 rgba(255,255,255,.7)}
+.ip-track::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 38%)}
+.dark .ip-track{background:linear-gradient(180deg,#0F1A15 0%,#090F0C 100%);box-shadow:inset 0 2px 7px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.05)}
+
+.ip-knob{position:absolute;top:.4rem;bottom:.4rem;left:.4rem;width:calc((100% - .8rem)/3);border-radius:18px;overflow:hidden;z-index:0;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--lv) 52%,#fff) 0%,var(--lv) 52%,color-mix(in srgb,var(--lv) 80%,#000) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 -9px 14px -8px rgba(0,0,0,.28),0 4px 0 var(--lv-edge),0 10px 22px -6px color-mix(in srgb,var(--lv) 75%,transparent);
+  translate:calc(var(--i,1)*100%) 0;transition:translate .5s var(--spring)}
+.ip-knob::before{content:"";position:absolute;inset:2px 2px 46% 2px;border-radius:16px 16px 40% 40%/16px 16px 20px 20px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.1))}
+.ip-knob::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;translate:-130% 0;
+  background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.8) 50%,transparent 68%)}
+
+.ip-stop{--c:#5BD08A;position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:.5rem;min-height:92px;padding:.7rem .2rem .6rem;border-radius:18px;cursor:pointer;
+  color:color-mix(in srgb,var(--c) 58%,#2B4A3C);transition:color .25s}
+.ip-stop[data-n="2"]{--c:#FFC23D}.ip-stop[data-n="3"]{--c:#FF7F3F}
+.ip-stop+.ip-stop::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:rgba(255,255,255,.09)}
+.ip-stop input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ip-stop:hover{color:color-mix(in srgb,var(--c) 85%,#fff)}
+.ip-stop:has(input:checked)::before,.ip-stop:has(input:checked)+.ip-stop::before{opacity:0}
+.ip-stop:has(input:focus-visible){outline:3px solid var(--volt);outline-offset:2px}
+
+/* the label is lettering, not text: a bevelled face (SVG filter, lit from the top left) over a thin outline and base lip.
+   .ip-nm holds the width, ::before is the outline, ::after is the face */
+.ip-stop{overflow:hidden;--deep:#03100A;--fade:#0F2B21}
+.ip-stop:has(input:checked){--deep:color-mix(in srgb,var(--lv-edge) 58%,#1c0d02);--fade:color-mix(in srgb,var(--lv) 84%,#000)}
+.ip-stop:has(input:focus-visible){outline-offset:-4px}
+.ip-nm{position:relative;display:block;line-height:1;white-space:nowrap;color:transparent;transition:transform .4s var(--spring)}
+.ip-nm::before,.ip-nm::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;pointer-events:none}
+.ip-nm::before{color:transparent;text-shadow:-1px -1px 0 var(--deep),1px -1px 0 var(--deep),-1px 1px 0 var(--deep),1px 1px 0 var(--deep),0 2px 0 var(--deep),0 3px 0 var(--deep),0 5px 5px rgba(0,0,0,.28)}
+.ip-nm::after{color:color-mix(in srgb,var(--c) 82%,#fff);transition:filter .25s,color .25s}
+.ip-stop[data-n="1"] .ip-nm::after{filter:url(#ip-bv1)}.ip-stop[data-n="2"] .ip-nm::after{filter:url(#ip-bv2)}.ip-stop[data-n="3"] .ip-nm::after{filter:url(#ip-bv3)}
+.ip-fdefs{position:absolute;pointer-events:none}
+.ip-stop[data-n="1"]:hover .ip-nm::after{filter:url(#ip-bv1) brightness(1.15)}.ip-stop[data-n="2"]:hover .ip-nm::after{filter:url(#ip-bv2) brightness(1.15)}.ip-stop[data-n="3"]:hover .ip-nm::after{filter:url(#ip-bv3) brightness(1.15)}
+.ip-stop[data-n="1"] .ip-nm{font:600 1.1875rem/1 "Fredoka",var(--font-ui);letter-spacing:.01em}
+.ip-stop[data-n="2"] .ip-nm{font:800 .9rem/1 var(--font-display);letter-spacing:-.015em}
+.ip-stop[data-n="3"] .ip-nm{font:400 1.5rem/1 "Anton",var(--font-display);letter-spacing:.07em;text-transform:uppercase;transform:skewX(-9deg)}
+.ip-stop:has(input:checked) .ip-nm{transform:translateY(-3px)}
+.ip-stop[data-n="3"]:has(input:checked) .ip-nm{transform:translateY(-3px) skewX(-9deg)}
+.ip-stop:has(input:checked) .ip-nm::after{color:color-mix(in srgb,var(--lv) 24%,#fff)}
+
+/* the bolt: an extruded, faceted slab. dim and flat on the trough, lit and standing off the knob when chosen */
+.ip-bolts{display:inline-flex;align-items:flex-end;justify-content:center;height:34px;padding:0 3px}
+.ip-bolt{width:22px;height:31px;margin:0 -2px;overflow:visible;transition:transform .4s var(--spring),filter .3s}
+.ip-bolt .ip-bx{stroke-width:1;stroke-linejoin:round;fill:var(--deep);stroke:var(--deep)}
+.ip-bolt .ip-b1{fill:var(--deep);stroke:var(--deep)}.ip-bolt .ip-b2{fill:var(--deep);stroke:var(--deep)}.ip-bolt .ip-b3{fill:var(--deep);stroke:var(--deep)}.ip-bolt .ip-b4{fill:var(--deep);stroke:var(--deep)}
+.ip-bolt .ip-bf{fill:color-mix(in srgb,var(--c) 52%,#173528);stroke:var(--deep);stroke-width:.8;stroke-linejoin:round;transition:fill .3s,stroke .3s}
+.ip-bolt .ip-bh{fill:#fff;opacity:.22;transition:opacity .3s}
+.ip-bolt .ip-bs{fill:#000;opacity:.2;transition:opacity .3s}
+.ip-bolt .ip-bg{fill:none;stroke:#fff;stroke-width:.7;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.ip-stop[data-n="2"] .ip-bolt:first-child{transform:rotate(-7deg)}.ip-stop[data-n="2"] .ip-bolt:last-child{transform:rotate(7deg)}
+.ip-stop[data-n="3"] .ip-bolt:first-child{transform:rotate(-11deg) translateY(1px)}.ip-stop[data-n="3"] .ip-bolt:last-child{transform:rotate(11deg) translateY(1px)}
+.ip-stop[data-n="3"] .ip-bolt:nth-child(2){transform:scale(1.14) translateY(-1px);z-index:1}
+.ip-stop:hover .ip-bolt .ip-bf{fill:color-mix(in srgb,var(--c) 70%,#173528)}
+.ip-stop:has(input:checked) .ip-bolt{animation:ip-bolt-in .55s var(--spring) both;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--lv) 70%,transparent))}
+.ip-stop:has(input:checked) .ip-bolt .ip-bf{fill:#fff;stroke:var(--deep);stroke-width:1}
+.ip-stop:has(input:checked) .ip-bolt .ip-bh{fill:color-mix(in srgb,var(--lv) 30%,#fff);opacity:0}
+.ip-stop:has(input:checked) .ip-bolt .ip-bs{fill:var(--lv);opacity:.55}
+.ip-stop:has(input:checked) .ip-bolt .ip-bg{stroke:var(--lv);opacity:.7}
+.ip-stop:has(input:checked) .ip-bolt:nth-child(2){animation-delay:.07s}.ip-stop:has(input:checked) .ip-bolt:nth-child(3){animation-delay:.14s}
+@keyframes ip-bolt-in{0%{scale:.3;opacity:0;rotate:-16deg}55%{scale:1.35;opacity:1;rotate:4deg}100%{scale:1;opacity:1;rotate:0deg}}
+
+/* the change: arc between stops, spark burst, shine, ring flash */
+.ip-arc,.ip-burst{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
+.ip-arc{width:100%;height:100%}
+.ip-bz{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ip-bz .55s ease-out both}
+.ip-bz.glow{stroke:var(--lv);stroke-width:7;opacity:.55;filter:blur(3.5px)}
+.ip-bz.core{stroke:#fff;stroke-width:2.2;filter:drop-shadow(0 0 3px var(--lv))}
+@keyframes ip-bz{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.ip-sp{position:absolute;width:9px;height:3px;margin:-1.5px 0 0 -4.5px;border-radius:2px;background:#fff;box-shadow:0 0 8px 1px var(--lv);transform-origin:center;
+  animation:ip-sp .6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ip-sp{0%{transform:rotate(var(--a)) translateX(6px) scaleX(.5);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scaleX(1.2);opacity:0}}
+.ip-shock{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--lv);box-shadow:0 0 14px var(--lv),inset 0 0 12px var(--lv);animation:ip-shock .6s ease-out both}
+@keyframes ip-shock{0%{scale:.3;opacity:.9}100%{scale:2.6;opacity:0}}
+.ip.zap .ip-knob{animation:ip-jolt .5s var(--spring)}
+.ip.zap .ip-knob::after{animation:ip-sweep .7s ease-out}
+@keyframes ip-jolt{0%{scale:1}30%{scale:1.08 .94}60%{scale:.98 1.03}100%{scale:1}}
+@keyframes ip-sweep{0%{translate:-130% 0;opacity:1}100%{translate:130% 0;opacity:1}}
+
+/* the level word on its own (history rows): the same lettering as the picker, on a light or dark card */
+.ip-word{display:inline-block;vertical-align:middle;padding-bottom:.12em}
+.ip-word[data-n="1"]{--c:#5BD08A;--deep:#0C4A24;font:600 1.0625rem/1 "Fredoka",var(--font-ui);letter-spacing:.01em}
+.ip-word[data-n="2"]{--c:#FFC23D;--deep:#4D3500;font:800 .8125rem/1 var(--font-display);letter-spacing:-.015em}
+.ip-word[data-n="3"]{--c:#FF7F3F;--deep:#4F1C06;font:400 1.1875rem/1 "Anton",var(--font-display);letter-spacing:.07em;text-transform:uppercase;transform:skewX(-9deg)}
+.ip-word[data-n="1"]::after{filter:url(#ip-bv1)}
+.ip-word[data-n="2"]::after{filter:url(#ip-bv2)}
+.ip-word[data-n="3"]::after{filter:url(#ip-bv3)}
+.ip-word::before{text-shadow:-1px -1px 0 var(--deep),1px -1px 0 var(--deep),-1px 1px 0 var(--deep),1px 1px 0 var(--deep),0 2px 0 var(--deep),0 3px 0 var(--deep),0 4px 4px rgba(0,0,0,.22)}

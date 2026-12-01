@@ -13,6 +13,8 @@ import { Progress } from '@/components/ui/progress'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useAuthModal } from '@/stores/auth-modal'
+import { ActivityDemo } from './ActivityDemo'
+import { StickerSection } from './StickerSection'
 
 function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
@@ -110,6 +112,14 @@ export function Component() {
           <Button>Default</Button>
           <Button size="lg">Large</Button>
         </div>
+      </Section>
+
+      <Section title="Stickers" note="Drawn art for activity types and habits. Hover, focus or tap a tile to play its effect. A type with no drawing gets a monogram.">
+        <StickerSection />
+      </Section>
+
+      <Section title="Activities" note="The week lane, the type filter and the history. Real data replaces the fixtures on the Activities page.">
+        <ActivityDemo />
       </Section>
 
       <Section title="Habit ticks" note="The daily loop. Tap to complete; the ring follows.">

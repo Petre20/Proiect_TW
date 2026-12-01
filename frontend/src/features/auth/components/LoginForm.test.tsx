@@ -64,10 +64,10 @@ describe('LoginForm', () => {
   })
 
   it('shows the backend message for wrong credentials and re-enables the button', async () => {
-    server.use(http.post('*/api/auth/login', () => HttpResponse.json({ detail: 'Email sau parola incorecta.' }, { status: 401 })))
+    server.use(http.post('*/api/auth/login', () => HttpResponse.json({ detail: 'Wrong email or password.' }, { status: 401 })))
     renderLogin()
     await fillAndSubmit()
-    expect(await screen.findByText('Email sau parola incorecta.')).toBeInTheDocument()
+    expect(await screen.findByText('Wrong email or password.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Log in' })).toBeEnabled()
   })
 
@@ -75,7 +75,7 @@ describe('LoginForm', () => {
     let resendBody: unknown
     server.use(
       http.post('*/api/auth/login', () =>
-        HttpResponse.json({ detail: 'Verifica adresa de email inainte de autentificare.' }, { status: 403 })),
+        HttpResponse.json({ detail: 'Verify your email address before logging in.' }, { status: 403 })),
       http.post('*/api/auth/resend-verification', async ({ request }) => {
         resendBody = await request.json()
         return HttpResponse.json({ message: 'ok' }, { status: 202 })
@@ -89,10 +89,10 @@ describe('LoginForm', () => {
   })
 
   it('does not offer a resend for other 403 errors', async () => {
-    server.use(http.post('*/api/auth/login', () => HttpResponse.json({ detail: 'Contul nu este activ.' }, { status: 403 })))
+    server.use(http.post('*/api/auth/login', () => HttpResponse.json({ detail: 'The account is not active.' }, { status: 403 })))
     renderLogin()
     await fillAndSubmit()
-    expect(await screen.findByText('Contul nu este activ.')).toBeInTheDocument()
+    expect(await screen.findByText('The account is not active.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Resend verification email' })).not.toBeInTheDocument()
   })
 

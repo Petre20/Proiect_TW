@@ -20,7 +20,7 @@ import { ResendButton } from './ResendButton'
 type Props = { variant: 'page' | 'modal' }
 
 // the backend sends no error code for an unverified account, only this message
-const NOT_VERIFIED_PREFIX = 'Verifica adresa de email'
+const NOT_VERIFIED_PREFIX = 'Verify your email address'
 
 export function LoginForm({ variant }: Props) {
   const { setMode, close } = useAuthModal()

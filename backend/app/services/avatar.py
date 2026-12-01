@@ -27,12 +27,12 @@ class AvatarTooLargeError(InvalidAvatarError):
 
 def process_avatar(data: bytes) -> bytes:
     if len(data) > MAX_AVATAR_BYTES:
-        raise AvatarTooLargeError("Imaginea depaseste dimensiunea permisa.")
+        raise AvatarTooLargeError("The image exceeds the allowed size.")
     try:
         with Image.open(BytesIO(data), formats=ALLOWED_FORMATS) as image:
             width, height = image.size
             if width * height > MAX_AVATAR_PIXELS:
-                raise InvalidAvatarError("Imaginea are prea multi pixeli.")
+                raise InvalidAvatarError("The image has too many pixels.")
             image.load()
             image = ImageOps.exif_transpose(image)
             mode = "RGBA" if "A" in image.getbands() or "transparency" in image.info else "RGB"
@@ -40,7 +40,7 @@ def process_avatar(data: bytes) -> bytes:
     except InvalidAvatarError:
         raise
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError, Image.DecompressionBombError):
-        raise InvalidAvatarError("Fisierul nu este o imagine valida.") from None
+        raise InvalidAvatarError("The file is not a valid image.") from None
     square.info.clear()
     output = BytesIO()
     square.save(output, format="WEBP", quality=85)
@@ -59,7 +59,7 @@ def delete_quietly(key: str) -> None:
     try:
         delete_file(key)
     except StorageError:
-        logger.warning("Obiectul %s nu a putut fi sters din R2.", key)
+        logger.warning("Object %s could not be deleted from R2.", key)
 
 
 def replace_avatar(user: User, content: bytes, database: Session) -> None:

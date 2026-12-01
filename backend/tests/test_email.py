@@ -96,7 +96,7 @@ def test_brevo_sends_verification_link_with_expected_contract(monkeypatch):
     message = calls[0]
     assert message["sender"] == {"name": "WellTrack", "email": "sender@example.com"}
     assert message["to"] == [{"email": "recipient@example.com"}]
-    assert message["subject"] == "Verifica adresa de email - WellTrack"
+    assert message["subject"] == "Verify your email address - WellTrack"
     link = message["textContent"].splitlines()[1]
     assert urlsplit(link).path == "/auth/verify-email"
     assert parse_qs(urlsplit(link).query)["token"] == ["token+with&symbols"]
@@ -112,7 +112,7 @@ def test_brevo_errors_do_not_expose_provider_details(monkeypatch, failure):
     monkeypatch.setattr(httpx, "post", rejected_request)
     with pytest.raises(EmailDeliveryError) as exception:
         send_verification_email("recipient@example.com", "test-token", brevo_settings())
-    assert str(exception.value) == "Emailul nu a putut fi trimis."
+    assert str(exception.value) == "The email could not be sent."
 
 
 @pytest.mark.parametrize("overrides", [

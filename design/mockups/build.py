@@ -62,9 +62,10 @@ def shell(title, active, body, *, tabbar=True, head="", script="", lang_desc="We
 {SPRITE}
 <div class="app">
 <aside class="rail" aria-label="Sidebar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a>{rail}
+<a class="streak streak-rail" href="streak-history.html">{ico("flame")}13<span class="sr"> day streak</span><span aria-hidden="true">day streak</span></a>
 <a class="me" href="profile.html"><span class="avatar" aria-hidden="true">AP</span>Ana Popescu</a></aside>
 <div class="main">
-<header class="topbar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a><a class="avatar" href="more.html" aria-label="Ana Popescu, account">AP</a></header>
+<header class="topbar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a><span class="topright"><a class="streak" href="streak-history.html">{ico("flame")}13<span class="sr"> day streak</span></a><a class="avatar" href="more.html" aria-label="Ana Popescu, account">AP</a></span></header>
 {body}
 </div></div>{tb}
 <script src="app.js"></script>{script}</body></html>"""
@@ -213,64 +214,6 @@ def habits():
     return shell("Habits", "habits", body, head=css)
 
 
-def activities(empty=False):
-    chips = "".join(f'<button class="pillbtn" aria-pressed="{"true" if i == 0 else "false"}" style="flex:none">{t}</button>'
-                    for i, t in enumerate(["All", "Running", "Cycling", "Swimming", "Yoga", "Gym"]))
-    if empty:
-        body = f"""<main class="page" id="main"><div class="pagehead"><div><h1>Activities</h1><p>Everything you log shows up here.</p></div></div>
-<section class="card" style="text-align:center;padding:2rem 1.2rem">
-<svg width="220" height="96" viewBox="0 0 220 96" role="img" aria-label="Six empty hurdles on a track" style="margin:0 auto 1rem;display:block"><path d="M4 80h212" stroke="#0F3D2E" stroke-width="4" stroke-linecap="round"/>
-{"".join(f'<g transform="translate({14 + i * 34} 0)"><path d="M3 80V46M23 80V46M0 48h26" stroke="#97B424" stroke-width="5" stroke-linecap="round" fill="none"/></g>' for i in range(6))}</svg>
-<h2>Your first hurdle is waiting</h2><p class="muted" style="max-width:34ch;margin:.5rem auto 1.4rem">Log a workout in under a minute, or bring your history in from a CSV file.</p>
-<div style="display:grid;gap:.9rem;max-width:320px;margin:0 auto"><a class="btn" href="log.html">{ico("plus")}Log activity</a><a class="btn line" href="import.html">Import from CSV</a></div></section></main>"""
-        return shell("Activities", "activities", body)
-    rows_mob = (act_item("c-run", "Running", "Sat 28 Nov", "42 min · 6.2 km · Moderate") + act_item("c-swm", "Swimming", "Fri 27 Nov", "42 min · Hard")
-                + act_item("c-cyc", "Cycling", "Wed 25 Nov", "55 min · 12.2 km · Moderate") + act_item("c-yog", "Yoga", "Tue 24 Nov", "30 min · Light")
-                + act_item("c-gym", "Gym", "Mon 23 Nov", "45 min · Hard") + act_item("c-run", "Running", "Sat 21 Nov", "38 min · 5.4 km · Moderate"))
-    def tr(chip, kind, d, dur, dist, inten, notes):
-        return f'<tr><td class="num">{d}</td><td><span class="chip {chip}">{kind}</span></td><td class="num">{dur}</td><td class="num">{dist}</td><td>{inten}</td><td class="muted">{notes}</td><td><button class="btn ghost" aria-label="Edit {kind} on {d}">Edit</button></td></tr>'
-    table = ('<table class="table"><thead><tr><th>Date</th><th>Type</th><th>Duration</th><th>Distance</th><th>Intensity</th><th>Notes</th><th></th></tr></thead><tbody>'
-             + tr("c-run", "Running", "Sat 28 Nov", "42 min", "6.2 km", "Moderate", "Along the river") + tr("c-swm", "Swimming", "Fri 27 Nov", "42 min", "n/a", "Hard", "Intervals")
-             + tr("c-cyc", "Cycling", "Wed 25 Nov", "55 min", "12.2 km", "Moderate", "") + tr("c-yog", "Yoga", "Tue 24 Nov", "30 min", "n/a", "Light", "Morning flow")
-             + tr("c-gym", "Gym", "Mon 23 Nov", "45 min", "n/a", "Hard", "Legs") + tr("c-run", "Running", "Sat 21 Nov", "38 min", "5.4 km", "Moderate", "") + '</tbody></table>')
-    body = f"""<main class="page" id="main">
-<div class="pagehead"><div><h1>Activities</h1><p class="num">42 sessions logged</p></div>
-<div style="display:flex;gap:.6rem" class="only-desk"><a class="btn line sm" href="import.html">Import / Export</a><a class="btn sm" href="log.html">{ico("plus")}Log activity</a></div></div>
-<div class="cols sidepanel"><section class="card" aria-label="Activity list">
-<div style="display:grid;gap:.7rem;margin-bottom:.8rem"><div style="position:relative"><input class="input" placeholder="Search notes" aria-label="Search notes" style="padding-left:2.8rem"><span style="position:absolute;left:.9rem;top:15px;color:var(--muted-foreground)">{ico("search")}</span></div>
-<div class="pillrow" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;margin:0 -.2rem" role="group" aria-label="Filter by type">{chips}</div></div>
-<div class="only-mob">{rows_mob}</div><div class="only-desk">{table}</div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem"><button class="btn line sm" disabled>Previous</button><span class="muted small num">Page 1 of 5</span><button class="btn line sm">Next</button></div></section>
-<aside class="sheet only-desk" aria-labelledby="eh"><h2 id="eh">Edit activity</h2>{log_form(compact=True)}</aside></div></main>"""
-    return shell("Activities", "activities", body)
-
-
-def log_form(error=False, compact=False):
-    types = [("Running", "c-run"), ("Cycling", "c-cyc"), ("Swimming", "c-swm"), ("Yoga", "c-yog"), ("Gym", "c-gym"), ("Walking", "c-wlk")]
-    tiles = "".join(
-        f'<button class="pillbtn" aria-pressed="{"true" if i == 0 else "false"}" style="min-height:56px;display:grid;place-items:center">{t}</button>'
-        for i, (t, _) in enumerate(types))
-    dur_attr = ' aria-invalid="true" aria-describedby="de" value="900"' if error else ' value="42"'
-    dur_err = f'<span class="err" id="de">{ico("alert")}Enter a duration between 1 and 600 minutes.</span>' if error else ""
-    return f"""<form onsubmit="return false">
-<div class="field"><label id="tl">Type</label><div class="pillrow" style="display:grid;grid-template-columns:repeat(3,1fr)" role="group" aria-labelledby="tl">{tiles}</div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><div class="field"><label for="dt">Date</label><input class="input" id="dt" type="date" value="2026-11-29"></div>
-<div class="field"><label for="st">Start time <span class="muted small">optional</span></label><input class="input" id="st" type="time" value="18:30"></div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><div class="field"><label for="du">Duration (min)</label><input class="input num" id="du" inputmode="numeric"{dur_attr}>{dur_err}</div>
-<div class="field"><label for="di">Distance (km) <span class="muted small">optional</span></label><input class="input num" id="di" inputmode="decimal" value="6.2"></div></div>
-<div class="field"><label id="il">Intensity</label><div class="seg" role="group" aria-labelledby="il"><button type="button" aria-pressed="false">Light</button><button type="button" aria-pressed="true">Moderate</button><button type="button" aria-pressed="false">Hard</button></div></div>
-<div class="field"><label for="nt">Notes</label><textarea class="input" id="nt" rows="2" placeholder="How did it feel?"></textarea></div>
-<div style="display:grid;gap:.8rem"><button class="btn go block">Save activity</button>{'<button type="button" class="btn danger block">Delete activity</button>' if compact else ''}</div></form>"""
-
-
-def log_page():
-    body = f"""<main class="page" id="main" style="max-width:560px;margin:0 auto;padding-bottom:2rem">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:.3rem 0"><h1>Log activity</h1><a class="btn ghost" href="dashboard.html" aria-label="Close">{ico("x")}</a></div>
-<div class="banner bad" role="alert">{ico("alert")}<div>One thing to fix before saving: the duration is too long.</div></div>
-<div class="card">{log_form(error=True)}</div></main>"""
-    return shell("Log activity", "log", body, tabbar=False)
-
-
 def goals():
     def goal(title, a, b, unit, pct, status, reached=False):
         chip = (f'<span class="chip" style="background:var(--sun);color:var(--sun-foreground)">{ico("trophy").replace("class=\"i\"", "class=\"i\" style=\"width:15px;height:15px\"")}Reached</span>' if reached
@@ -417,7 +360,7 @@ def simple_stub(title, active, h, p):
 
 
 def index():
-    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("goals", "Goals"), ("statistics", "Statistics"), ("activities", "Activities"),
+    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
              ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("login", "Log in"), ("onboarding", "Onboarding")]
     ph = "".join(f'<figure><iframe src="{k}.html" title="{n} on phone" loading="lazy"></iframe><figcaption>{n}</figcaption></figure>' for k, n in shots)
     desk = "".join(f'<a class="btn line sm" href="{k}.html">{n}</a>' for k, n in shots)
@@ -433,15 +376,24 @@ figcaption{{font-weight:800}}.links{{display:flex;gap:.8rem;flex-wrap:wrap;margi
 <div class="phones">{ph}</div><h2>Open full size</h2><div class="links">{desk}</div></div></body></html>"""
 
 
+import activities_screen
+import log_screen
+import streaks
+from types import SimpleNamespace
+
 PAGES = {
-    "index": index(), "dashboard": dashboard(), "dashboard-comeback": dashboard(comeback=True), "habits": habits(), "activities": activities(),
-    "activities-empty": activities(empty=True), "log": log_page(), "goals": goals(), "statistics": statistics(), "more": more(),
+    "index": index(), "dashboard": dashboard(), "dashboard-comeback": dashboard(comeback=True), "habits": habits(),
+    "goals": goals(), "statistics": statistics(), "more": more(),
     "login": login(), "onboarding": onboarding(),
     "learn": simple_stub("Learn", "learn", "Learn", "Short articles matched to your interests."),
     "import": simple_stub("Import / Export", "import", "Import / Export", "Move your activities in and out as CSV."),
     "profile": simple_stub("Profile", "more", "Profile and settings", "Account, password and your data."),
 }
+PAGES.update(activities_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(log_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))
 for name, html in PAGES.items():
-    html = html.replace('<link rel="stylesheet" href="globals.css">', '<script src="theme.js"></script><link rel="stylesheet" href="globals.css">', 1)
+    if 'class="stage"' not in html:  # takeover pages are always the dark stage
+        html = html.replace('<link rel="stylesheet" href="globals.css">', '<script src="theme.js"></script><link rel="stylesheet" href="globals.css">', 1)
     (OUT / f"{name}.html").write_text(html, encoding="utf-8")
 print("wrote", len(PAGES), "pages")

@@ -18,11 +18,11 @@ def send_verification_email(email: str, token: str, settings: Settings) -> None:
     )
     message = {
         "to": [email],
-        "subject": "Verifica adresa de email - WellTrack",
+        "subject": "Verify your email address - WellTrack",
         "text": (
-            "Pentru verificarea contului WellTrack, acceseaza linkul:\n"
+            "To verify your WellTrack account, open this link:\n"
             f"{verification_url}\n\n"
-            f"Linkul expira in {settings.verification_ttl_minutes} minute."
+            f"The link expires in {settings.verification_ttl_minutes} minutes."
         ),
     }
     try:
@@ -55,4 +55,4 @@ def send_verification_email(email: str, token: str, settings: Settings) -> None:
             )
         response.raise_for_status()
     except (OSError, httpx.HTTPError):
-        raise EmailDeliveryError("Emailul nu a putut fi trimis.") from None
+        raise EmailDeliveryError("The email could not be sent.") from None

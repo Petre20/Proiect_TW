@@ -68,7 +68,7 @@ class ActivityCreate(BaseModel):
 
         if value > today:
             raise ValueError(
-                "Data activitatii nu poate fi in viitor."
+                "The activity date cannot be in the future."
             )
 
         return value
@@ -78,7 +78,7 @@ class ActivityCreate(BaseModel):
     def validate_start_time(cls, value: time | None) -> time | None:
         if value is not None and value.tzinfo is not None:
             raise ValueError(
-                "Ora activitatii trebuie trimisa fara fus orar."
+                "The activity start time must be sent without a time zone."
             )
 
         return value
@@ -139,7 +139,7 @@ class ActivityListQuery(BaseModel):
             and self.start_date > self.end_date
         ):
             raise ValueError(
-                "Data de inceput nu poate fi dupa data de sfarsit."
+                "The start date cannot be after the end date."
             )
 
         return self
@@ -165,7 +165,7 @@ class ActivityUpdate(ActivityCreate):
             for field_name in ("activity_type_id", "activity_date"):
                 if field_name in value and value[field_name] is None:
                     raise ValueError(
-                        f"Campul {field_name} nu poate fi null."
+                        f"The {field_name} field cannot be null."
                     )
 
         return value
