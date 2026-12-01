@@ -34,3 +34,12 @@ export type ActivityFilters = {
   startDate?: string
   endDate?: string
 }
+
+/** A session set for a later day. The backend cannot store these yet, so the page has none to show. */
+export type PlannedSession = {
+  id: number
+  activity_type_id: number
+  activity_date: string
+  start_time: string | null
+  duration_minutes: number | null
+}
