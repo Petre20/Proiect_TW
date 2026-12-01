@@ -4,6 +4,7 @@ import { fieldsFor } from './lib/type-fields'
 import type { ActivityInput, Intensity } from './types'
 
 export const DURATION_MAX = 600
+export const NOTES_MAX = 2000
 const DISTANCE_MAX = 9999.99
 
 export const activityFormSchema = z.object({
@@ -25,7 +26,7 @@ export const activityFormSchema = z.object({
       'Enter a distance above 0, with at most two decimals.',
     ),
   intensity: z.enum(['light', 'moderate', 'hard']).nullable(),
-  notes: z.string().max(2000, 'Notes can be up to 2000 characters.'),
+  notes: z.string().max(NOTES_MAX, `Notes can be up to ${NOTES_MAX} characters.`),
 })
 
 export type ActivityFormValues = z.input<typeof activityFormSchema>
