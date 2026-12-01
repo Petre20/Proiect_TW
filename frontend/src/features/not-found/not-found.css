@@ -1,0 +1,394 @@
+/* The 404 scene: a runner trips on a hurdle. The track is one button so a tap or key press replays the trip. */
+
+.nf-arena {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.8rem 0.6rem 2.2rem;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: inherit;
+  color: inherit;
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgb(61 168 118 / 0.5) 0%, rgb(61 168 118 / 0) 60%),
+    radial-gradient(60% 80% at 0% 100%, rgb(255 154 77 / 0.22) 0%, rgb(255 154 77 / 0) 65%),
+    linear-gradient(165deg, #145238 0%, #0b2e22 100%);
+  box-shadow:
+    0 5px 0 #06241a,
+    0 26px 36px -16px rgb(6 36 26 / 0.7);
+}
+@media (min-width: 431px) {
+  .nf-arena {
+    padding: 1.1rem 1rem 2.4rem;
+    border-radius: 30px;
+  }
+}
+.nf-arena:focus-visible {
+  outline: 3px solid var(--volt);
+  outline-offset: 4px;
+}
+
+.nf-lanes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 3px solid var(--on-brand);
+  border-bottom: 3px solid var(--on-brand);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(100% / 5 - 2px),
+    rgb(247 245 239 / 0.22) calc(100% / 5 - 2px),
+    rgb(247 245 239 / 0.22) calc(100% / 5)
+  );
+}
+
+.nf-cell {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  height: clamp(118px, 26vw, 168px);
+  padding-bottom: clamp(10px, 2.4vw, 18px);
+}
+.nf-cell > span {
+  display: block;
+  width: 84%;
+  max-width: 96px;
+}
+.nf-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.35));
+}
+
+.nf-wind {
+  fill: none;
+  stroke: var(--on-brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.nf-run {
+  z-index: 2;
+}
+.nf-runner {
+  position: relative;
+  translate: 0 -4%;
+  rotate: 11deg;
+  transform-origin: 50% 80%;
+}
+
+/* Dizzy stars circle above the shoe. Two sine-eased slides a quarter turn apart draw the ellipse, and each star starts a third of a turn later. */
+.nf-dizzy {
+  --r: clamp(15px, 3.8vw, 26px);
+  position: absolute;
+  left: 34%;
+  top: 12%;
+  width: 0;
+  height: 0;
+}
+.nf-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.nf-sx,
+.nf-sy {
+  display: block;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.nf-sx {
+  animation-name: nf-sx;
+  animation-delay: calc(var(--k) * -0.4667s);
+}
+.nf-sy {
+  animation-name: nf-sy;
+  animation-delay: calc(var(--k) * -0.4667s - 0.35s);
+}
+.nf-sy svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  overflow: visible;
+  fill: var(--sun);
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.3));
+}
+@keyframes nf-sx {
+  from {
+    translate: calc(var(--r) * -1) 0;
+  }
+  to {
+    translate: var(--r) 0;
+  }
+}
+@keyframes nf-sy {
+  from {
+    translate: 0 calc(var(--r) * -0.32);
+  }
+  to {
+    translate: 0 calc(var(--r) * 0.32);
+  }
+}
+.nf-down {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 92%;
+}
+.nf-pre {
+  position: absolute !important;
+  left: 50%;
+  bottom: clamp(10px, 2.4vw, 18px);
+  translate: -50% 0;
+  opacity: 0;
+}
+.nf-bonk {
+  position: absolute !important;
+  z-index: 3;
+  left: -26%;
+  top: 7%;
+  width: 62% !important;
+  rotate: -8deg;
+}
+.nf-dust {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  width: 100%;
+  height: auto;
+  fill: var(--on-brand);
+  opacity: 0.28;
+  overflow: visible;
+}
+.nf-ghost {
+  display: grid !important;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  border: 3px dashed #5e8d78;
+  color: #8fb5a1;
+  font: 800 clamp(1.4rem, 6vw, 2.1rem) var(--font-display);
+}
+
+/* The trip: the shoe runs in and jumps two hurdles, stumbles on the third, the hurdle goes over and the dust flies. */
+.nf-lanes.play .nf-runner {
+  animation:
+    nf-run 1.4s linear both,
+    nf-wobble 1.6s ease-in-out 1.4s infinite;
+}
+.nf-lanes.play .nf-dizzy {
+  animation: nf-appear 0.3s ease-out 1.3s both;
+}
+@keyframes nf-wobble {
+  0%,
+  100% {
+    rotate: 11deg;
+  }
+  25% {
+    rotate: 15deg;
+  }
+  75% {
+    rotate: 7deg;
+  }
+}
+@keyframes nf-appear {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.nf-lanes.play .nf-pre {
+  animation: nf-pre 0.84s linear both;
+}
+.nf-lanes.play .nf-down {
+  animation: nf-topple 0.85s var(--spring) 0.84s both;
+}
+.nf-lanes.play .nf-bonk {
+  animation: nf-bonk 0.55s var(--spring) 0.82s both;
+}
+.nf-lanes.play .nf-dust {
+  animation: nf-dust 1.1s ease-out 0.95s both;
+}
+.nf-lanes.play .nf-wind {
+  animation: nf-wind 1.4s ease-out both;
+}
+@keyframes nf-run {
+  0% {
+    translate: -420% 0;
+    rotate: 0deg;
+  }
+  18% {
+    translate: -290% 0;
+    rotate: 0deg;
+  }
+  23% {
+    translate: -254% -95%;
+    rotate: -10deg;
+  }
+  28% {
+    translate: -218% 0;
+    rotate: 0deg;
+  }
+  36% {
+    translate: -160% 0;
+    rotate: 0deg;
+  }
+  40% {
+    translate: -127% -95%;
+    rotate: -10deg;
+  }
+  45% {
+    translate: -92% 0;
+    rotate: 0deg;
+  }
+  60% {
+    translate: 0 0;
+    rotate: -3deg;
+  }
+  76% {
+    translate: 5% -22%;
+    rotate: 18deg;
+  }
+  100% {
+    translate: 0 -4%;
+    rotate: 11deg;
+  }
+}
+@keyframes nf-pre {
+  0%,
+  98% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes nf-topple {
+  0% {
+    rotate: 76deg;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    rotate: 0deg;
+    opacity: 1;
+  }
+}
+@keyframes nf-bonk {
+  0% {
+    scale: 0;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.25;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes nf-dust {
+  0% {
+    transform: translateY(8px) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-6px) scale(1.15);
+    opacity: 0.28;
+  }
+}
+@keyframes nf-wind {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-lanes * {
+    animation: none !important;
+  }
+  .nf-star:nth-child(1) {
+    translate: calc(var(--r) * -0.9) 0;
+  }
+  .nf-star:nth-child(2) {
+    translate: calc(var(--r) * 0.5) calc(var(--r) * 0.27);
+  }
+  .nf-star:nth-child(3) {
+    translate: calc(var(--r) * 0.4) calc(var(--r) * -0.27);
+  }
+}
+
+/* The race bib hangs on the lower edge of the track. */
+.nf-bib {
+  position: relative;
+  z-index: 2;
+  margin-top: -1.9rem;
+  min-width: 168px;
+  padding: 0.45rem 1.6rem 0.25rem;
+  border-radius: 18px;
+  border: 2px solid #e6e1d6;
+  background: #fff;
+  color: var(--brand-ink);
+  transform: rotate(-2.5deg);
+  box-shadow:
+    0 6px 0 #a9a596,
+    0 18px 26px -10px rgb(6 36 26 / 0.45);
+}
+.nf-bib::before,
+.nf-bib::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b9b5a4;
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.25);
+}
+.nf-bib::before {
+  left: 11px;
+}
+.nf-bib::after {
+  right: 11px;
+}
+.nf-brandline {
+  display: block;
+  padding-top: 0.1rem;
+  font: 800 0.625rem/1 var(--font-display);
+  letter-spacing: 0.16em;
+  color: #6b7a72;
+}
+.nf-digits {
+  display: block;
+  font: 800 clamp(3.2rem, 12vw, 4.6rem) / 1.05 var(--font-display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
