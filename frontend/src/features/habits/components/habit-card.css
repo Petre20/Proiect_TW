@@ -1,0 +1,89 @@
+/* Plays when today's tick is added: the card pops, a ring ripples out, light sweeps across it, the sticker hops and the check draws in. */
+.habit-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 3px solid var(--go);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.habit-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.habit-sheen::after {
+  content: '';
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 48%;
+  opacity: 0;
+  translate: -140% 0;
+  transform: skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0,
+    color-mix(in srgb, var(--volt) 65%, transparent) 38%,
+    color-mix(in srgb, #fff 75%, transparent) 52%,
+    color-mix(in srgb, var(--volt) 45%, transparent) 64%,
+    transparent 100%
+  );
+}
+
+.habit-card[data-play] {
+  animation: hc-pop 0.7s var(--ease) both;
+}
+.habit-card[data-play]::before {
+  animation: hc-ring 0.9s 0.06s ease-out both;
+}
+.habit-card[data-play] .habit-sheen::after {
+  animation: hc-sheen 0.85s 0.12s var(--ease) both;
+}
+.habit-card[data-play] .habit-art {
+  animation: hc-hop 0.75s 0.05s var(--ease) both;
+}
+.habit-card[data-play] [data-today] path {
+  animation: hc-draw 0.35s 0.05s ease-out both;
+}
+
+@keyframes hc-pop {
+  0% { scale: 1; rotate: 0deg; }
+  16% { scale: 0.968 0.952; rotate: 0deg; }
+  46% { scale: 1.04 1.055; rotate: -0.7deg; }
+  72% { scale: 0.995; rotate: 0.25deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+@keyframes hc-ring {
+  0% { opacity: 0.75; scale: 1; }
+  100% { opacity: 0; scale: 1.07; }
+}
+@keyframes hc-sheen {
+  0% { opacity: 0; translate: -140% 0; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; translate: 290% 0; }
+}
+@keyframes hc-hop {
+  0% { translate: 0 0; rotate: 0deg; scale: 1; }
+  32% { translate: 0 -8px; rotate: 8deg; scale: 1.1; }
+  62% { translate: 0 1px; rotate: -3deg; scale: 0.97; }
+  100% { translate: 0 0; rotate: 0deg; scale: 1; }
+}
+@keyframes hc-draw {
+  from { stroke-dasharray: 23; stroke-dashoffset: 23; }
+  to { stroke-dasharray: 23; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habit-card::before,
+  .habit-sheen::after {
+    animation: none !important;
+  }
+}

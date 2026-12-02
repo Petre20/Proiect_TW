@@ -42,6 +42,7 @@ export function DayTick({ state, letter, isToday, label, disabled, onToggle }: P
         <Tick
           aria-pressed={state === 'done'}
           aria-label={label}
+          data-today={isToday ? '' : undefined}
           disabled={disabled}
           onClick={onToggle}
           className="aspect-square size-auto w-full max-w-12"
