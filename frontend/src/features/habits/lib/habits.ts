@@ -18,7 +18,7 @@ export function draftHabit(input: HabitInput, id: number): Habit {
     frequency: input.frequency,
     start_date: input.start_date,
     is_active: input.is_active ?? true,
-    weekdays: input.frequency === 'daily' ? [] : [...input.weekdays].sort((a, b) => a - b),
+    weekdays: input.frequency === 'daily' ? [] : [...(input.weekdays ?? [])].sort((a, b) => a - b),
     created_at: new Date().toISOString(),
   }
 }

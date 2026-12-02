@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import { usePlayEffect } from '@/components/stickers/use-play-effect'
+import { BURST } from '../lib/burst'
 import type { SourceOption } from '../lib/draft'
 import { SourceArt } from './SourceArt'
 import './goal-created.css'
@@ -41,38 +42,6 @@ function pick<T>(items: T[], list: keyof typeof lastPick): T {
   lastPick[list] = next
   return items[next]
 }
-
-const PIECES = [
-  ['#D8F45A', 'sq'],
-  ['#FFC23D', 'dot'],
-  ['#FF9A4D', 'pl'],
-  ['#F7F5EF', 'st'],
-  ['#D8F45A', 'bar'],
-  ['#FFC23D', 'st'],
-  ['#FF9A4D', 'sq'],
-  ['#F7F5EF', 'dot'],
-  ['#D8F45A', 'pl'],
-  ['#FFC23D', 'bar'],
-  ['#FF9A4D', 'st'],
-  ['#F7F5EF', 'sq'],
-]
-
-const BURST = Array.from({ length: PIECES.length * 2 }, (_, k) => {
-  const [color, shape] = PIECES[k % PIECES.length]
-  const angle = ((-90 + (k * 360) / (PIECES.length * 2) + (k % 2 ? 6 : -5)) * Math.PI) / 180
-  const radius = [125, 175, 230][k % 3]
-  return {
-    shape,
-    style: {
-      '--c': color,
-      '--w': `${[20, 14, 17, 12][k % 4]}px`,
-      '--x': `${Math.round(radius * Math.cos(angle))}px`,
-      '--y': `${Math.round(radius * Math.sin(angle))}px`,
-      '--rot': `${(k % 2 ? -1 : 1) * (60 + k * 17)}deg`,
-      '--d': `${(k % 6) * 0.03}s`,
-    } as CSSProperties,
-  }
-})
 
 type Props = {
   source: SourceOption

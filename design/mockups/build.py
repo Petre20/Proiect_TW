@@ -104,15 +104,6 @@ def streak(n):
     return f'<span class="streak">{ico("flame")}{n}<span class="sr"> day streak</span></span>'
 
 
-def lane(done, total, title, sub, pct, foot=True):
-    hs = "".join(f'<div class="hurdle {"c" if i < done else "n"}"><i>{i + 1}</i></div>' for i in range(total))
-    f = (f'<div class="lane-foot"><span><b class="num">214</b> active min</span><span><b class="num">18.4</b> km</span>'
-         f'<span>{ico("flame")}<b class="num">12</b> day streak</span></div>') if foot else ""
-    return (f'<section class="lane on-ink" aria-label="Weekly goal"><h2>{title}</h2><p>{sub}</p>'
-            f'<div class="bib num" aria-label="{pct} percent">{pct}%</div>'
-            f'<div class="track" style="--n:{total}">{hs}</div>{f}</section>')
-
-
 def minutes_chart(prev=True):
     cur = [45, 30, 55, 0, 42, 42, 0]
     old = [30, 0, 40, 35, 0, 25, 38]
@@ -126,56 +117,7 @@ def minutes_chart(prev=True):
     return f'<div class="bars" role="img" aria-label="Active minutes per day this week: 45, 30, 55, 0, 42, 42, 0">{cols}</div><div class="days">{labs}</div>'
 
 
-def act_item(chip_cls, kind, when, meta):
-    return (f'<div class="act"><div class="top"><span class="chip {chip_cls}">{kind}</span><span class="muted small">{when}</span></div>'
-            f'<div class="meta num">{meta}</div></div>')
-
-
 # ------------------------------------------------------------------ pages
-def dashboard(comeback=False):
-    habits_today = [("Drink 8 glasses", "x", 12), ("10-minute stretch", "x", 9), ("Read 20 pages", "x", 5),
-                    ("Meal prep", "o", 4), ("Sleep by 23:30", "o", 3)]
-    if comeback:
-        habits_today = [("Drink 8 glasses", "o", 0), ("10-minute stretch", "o", 0), ("Sleep by 23:30", "o", 0)]
-    hrows = "".join(
-        f'<div>{tick(s, n)}<div class="grow"><div class="t">{n}</div></div>{streak(k) if k else ""}</div>'
-        for n, s, k in habits_today)
-    done = sum(1 for _, s, _ in habits_today if s == "x")
-    if comeback:
-        top = ('<section class="lane on-ink" aria-label="Comeback"><h2>A short one counts too</h2>'
-               '<p>3 days since your last workout. Your week is still open.</p>'
-               '<div class="track" style="--n:6">' + "".join('<div class="hurdle n"><i>' + str(i + 1) + '</i></div>' for i in range(6)) + '</div>'
-               '<div class="pillrow" style="margin-top:1rem"><a class="btn sm" href="log.html">Log a short one</a>'
-               '<button class="btn sm line" style="--fg:var(--foreground)">10-min walk</button><button class="btn sm line">5-min stretch</button></div></section>')
-        sub = "Tuesday 2 December. No pressure."
-    else:
-        top = lane(5, 6, "5 of 6 workouts", "One more session finishes the week.", 83)
-        sub = "Sunday 29 November. 3 of 5 habits done today."
-    recent = (act_item("c-run", "Running", "Saturday", "42 min · 6.2 km") + act_item("c-swm", "Swimming", "Friday", "42 min")
-              + act_item("c-cyc", "Cycling", "Wednesday", "55 min · 12.2 km"))
-    body = f"""<main class="page" id="main">
-<div class="pagehead"><div><h1>Good evening, Ana</h1><p>{sub}</p></div>
-<a class="btn only-desk" href="log.html">{ico("plus")}Log activity</a></div>
-{top}
-<div class="cols two">
- <div style="display:grid;gap:1rem;align-content:start">
-  <section class="card" aria-labelledby="th"><div class="hd"><h2 id="th">Today's habits</h2><span class="muted small num" data-count="{done}/{len(habits_today)}">{done} of {len(habits_today)} done</span></div>
-   <div class="rows">{hrows}</div></section>
-  <section class="card" aria-labelledby="ra"><div class="hd"><h2 id="ra">Recent</h2><a href="activities.html">See all</a></div>{recent}</section>
- </div>
- <div style="display:grid;gap:1rem;align-content:start">
-  <section class="card" aria-labelledby="mm"><div class="hd"><h2 id="mm">Active minutes</h2><span class="small muted">vs last week</span></div>{minutes_chart()}</section>
-  <section class="card" aria-labelledby="gg"><div class="hd"><h2 id="gg">Goals</h2><a href="goals.html">Manage</a></div>
-   <div class="rows">
-    <div style="display:grid;gap:.45rem;align-items:stretch"><div style="display:flex;justify-content:space-between;gap:.5rem"><span class="t">Run 30 km in November</span><span class="num muted small">15.1 / 30 km</span></div><div class="bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><i style="width:50%"></i></div></div>
-    <div style="display:grid;gap:.45rem;align-items:stretch"><div style="display:flex;justify-content:space-between;gap:.5rem"><span class="t">Yoga 8 times</span><span class="num muted small">5 / 8</span></div><div class="bar"><i style="width:62%"></i></div></div>
-    <div style="display:grid;gap:.45rem;align-items:stretch"><div style="display:flex;justify-content:space-between;gap:.5rem"><span class="t">Active 150 min a week</span><span class="chip" style="background:var(--sun);color:var(--sun-foreground)">Reached</span></div><div class="bar volt"><i style="width:100%"></i></div></div>
-   </div></section>
- </div>
-</div></main>"""
-    return shell("Dashboard", "dashboard", body)
-
-
 def habits():
     head_days = "".join(f"<span>{d}</span>" for d in DAYS)
     rows = ""
@@ -338,7 +280,7 @@ def simple_stub(title, active, h, p):
 
 
 def index():
-    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("goals-empty", "Goals: empty"), ("goal-new", "New goal"), ("goal-created", "Goal created"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
+    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("goals-empty", "Goals: empty"), ("goal-new", "New goal"), ("goal-created", "Goal created"), ("goal-reached", "Goals reached"), ("goal-reached-one", "Goal reached: one"), ("goal-reached-many", "Goals reached: many"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
              ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("login", "Log in"), ("onboarding", "Onboarding")]
     ph = "".join(f'<figure><iframe src="{k}.html" title="{n} on phone" loading="lazy"></iframe><figcaption>{n}</figcaption></figure>' for k, n in shots)
     desk = "".join(f'<a class="btn line sm" href="{k}.html">{n}</a>' for k, n in shots)
@@ -355,7 +297,9 @@ figcaption{{font-weight:800}}.links{{display:flex;gap:.8rem;flex-wrap:wrap;margi
 
 
 import activities_screen
+import dashboard_screen
 import goals_page
+import goals_reached
 import goals_screen
 import habits_screen
 import log_screen
@@ -364,7 +308,7 @@ import streaks
 from types import SimpleNamespace
 
 PAGES = {
-    "index": index(), "dashboard": dashboard(), "dashboard-comeback": dashboard(comeback=True), "habits": habits(),
+    "index": index(), "habits": habits(),
     "statistics": statistics(), "more": more(),
     "login": login(), "onboarding": onboarding(),
     "learn": simple_stub("Learn", "learn", "Learn", "Short articles matched to your interests."),
@@ -372,10 +316,12 @@ PAGES = {
     "profile": simple_stub("Profile", "more", "Profile and settings", "Account, password and your data."),
 }
 PAGES.update(activities_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(dashboard_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(log_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(habits_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(goals_page.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(goals_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(goals_reached.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(pickers_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))
 for name, html in PAGES.items():
