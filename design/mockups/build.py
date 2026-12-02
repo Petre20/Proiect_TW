@@ -228,7 +228,7 @@ def goals():
 <div class="field"><label id="gp">Period</label><div class="seg" role="group" aria-labelledby="gp"><button aria-pressed="false">Weekly</button><button aria-pressed="true">Monthly</button><button aria-pressed="false">Custom</button></div></div>
 <button class="btn go block" style="margin-top:.4rem">Create goal</button></aside>"""
     body = f"""<main class="page" id="main">
-<div class="pagehead"><div><h1>Goals</h1><p>1 reached this week. Two in progress.</p></div><a class="btn sm" href="#ng">{ico("plus")}New goal</a></div>
+<div class="pagehead"><div><h1>Goals</h1><p>1 reached this week. Two in progress.</p></div><a class="btn sm" href="goal-new.html">{ico("plus")}New goal</a></div>
 <div class="seg" role="tablist" aria-label="Filter goals" style="max-width:420px"><button role="tab" aria-selected="true">Active</button><button role="tab" aria-selected="false">Completed</button><button role="tab" aria-selected="false">All</button></div>
 <div class="cols sidepanel"><div style="display:grid;gap:1rem">
 {goal("Active 150 min a week", "214", "150", "min", 100, "", True)}{goal("Run 30 km in November", "15.1", "30", "km", 50, "Behind: 2 runs to catch up")}{goal("Yoga 8 times", "5", "8", "sessions", 62, "On pace")}
@@ -360,7 +360,7 @@ def simple_stub(title, active, h, p):
 
 
 def index():
-    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
+    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("goal-new", "New goal"), ("goal-created", "Goal created"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
              ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("login", "Log in"), ("onboarding", "Onboarding")]
     ph = "".join(f'<figure><iframe src="{k}.html" title="{n} on phone" loading="lazy"></iframe><figcaption>{n}</figcaption></figure>' for k, n in shots)
     desk = "".join(f'<a class="btn line sm" href="{k}.html">{n}</a>' for k, n in shots)
@@ -377,6 +377,7 @@ figcaption{{font-weight:800}}.links{{display:flex;gap:.8rem;flex-wrap:wrap;margi
 
 
 import activities_screen
+import goals_screen
 import habits_screen
 import log_screen
 import pickers_screen
@@ -394,6 +395,7 @@ PAGES = {
 PAGES.update(activities_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(log_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(habits_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(goals_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(pickers_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))
 for name, html in PAGES.items():

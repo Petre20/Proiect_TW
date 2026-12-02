@@ -2,14 +2,13 @@ import { useState } from 'react'
 import { useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router'
 import type { StickerKey } from '@/components/stickers/sticker-data'
-import { TextField } from '@/components/form/TextField'
 import { Button } from '@/components/ui/button'
 import { SUGGESTED_NAMES } from '../lib/pictures'
 import { startLabel } from '../lib/start'
 import { ALL_WEEKDAYS } from '../lib/weekdays'
 import { formatDay } from '@/lib/dates'
 import { useArchiveHabit, useCreateHabit, useUpdateHabit } from '../mutations'
-import { NAME_MAX, toInput, toPatch } from '../schemas'
+import { toInput, toPatch } from '../schemas'
 import type { Habit } from '../types'
 import { useHabitForm } from '../use-habit-form'
 import { ArchivePanel } from './ArchivePanel'
@@ -44,6 +43,15 @@ export function HabitForm({ habit, sticker }: Props) {
     if (!habit && !dirtyFields.name) form.setValue('name', SUGGESTED_NAMES[key])
   }
 
+  async function commitName() {
+    if (!habit) return
+    const valid = await form.trigger('name')
+    const trimmed = name.trim()
+    if (!valid || trimmed === habit.name) return
+    update.mutate({ id: habit.id, patch: { name: trimmed } })
+    form.resetField('name', { defaultValue: trimmed })
+  }
+
   const save = form.handleSubmit((values) => {
     if (habit) update.mutate({ id: habit.id, patch: toPatch(values), sticker: values.sticker })
     else create.mutate({ input: toInput(values, today), sticker: values.sticker })
@@ -69,6 +77,9 @@ export function HabitForm({ habit, sticker }: Props) {
         startText={
           habit ? `Started ${formatDay(habit.start_date)}` : startLabel(startInDays, today)
         }
+        nameError={form.formState.errors.name?.message}
+        onNameChange={(value) => form.setValue('name', value, { shouldDirty: true })}
+        onNameCommit={commitName}
         className="lg:col-start-2 lg:row-start-1"
       />
 
@@ -80,13 +91,6 @@ export function HabitForm({ habit, sticker }: Props) {
         aria-label="Details"
         className="grid gap-5 rounded-3xl border-2 border-border bg-card p-4 sm:p-6 lg:col-start-2 lg:row-start-2"
       >
-        <TextField
-          control={form.control}
-          name="name"
-          label="Name"
-          maxLength={NAME_MAX}
-          autoComplete="off"
-        />
         <ScheduleFields form={form} />
         <StartField
           value={startInDays}

@@ -36,7 +36,7 @@ export function ArchivedSection({ tracks, stickerOf, onReactivate }: Props) {
             >
               <HabitArt stickerKey={stickerOf(habit)} name={habit.name} size="sm" muted />
               <div className="min-w-0 flex-1">
-                <p className="font-display text-lg font-extrabold tracking-tight text-pretty">
+                <p className="line-clamp-2 font-display text-lg font-extrabold tracking-tight text-pretty wrap-anywhere">
                   {habit.name}
                 </p>
                 <p className="text-sm font-semibold text-muted-foreground">
