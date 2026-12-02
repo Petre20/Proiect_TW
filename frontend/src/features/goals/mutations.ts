@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import { optimistic } from '@/lib/optimistic'
 import { goalsApi } from './api'
 import { errorMessage } from './lib/error-message'
 import { goalKeys } from './queries'
@@ -21,29 +22,18 @@ function draftGoal(input: GoalInput, id: number): Goal {
   }
 }
 
-/** Shows the change in the list at once and hands back what to put there if the server says no. */
-async function changeList(queryClient: QueryClient, update: (goals: Goal[]) => Goal[]) {
-  await queryClient.cancelQueries({ queryKey: goalKeys.list() })
-  const previous = queryClient.getQueryData<Goal[]>(goalKeys.list())
-  queryClient.setQueryData<Goal[]>(goalKeys.list(), (list = []) => update(list))
-  return previous
-}
+const changeList = (queryClient: QueryClient, update: (goals: Goal[]) => Goal[]) =>
+  optimistic<Goal[]>(queryClient, goalKeys.list(), (list = []) => update(list))
 
 export function useCreateGoal() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (input: GoalInput) => goalsApi.create(input),
-    onMutate: async (input) => {
-      await queryClient.cancelQueries({ queryKey: goalKeys.list() })
-      const previous = queryClient.getQueryData<Goal[]>(goalKeys.list())
-      // a list nobody opened yet is fetched fresh, so there is nothing to patch
-      if (previous) {
-        queryClient.setQueryData<Goal[]>(goalKeys.list(), [draftGoal(input, -Date.now()), ...previous])
-      }
-      return { previous }
-    },
-    onError: (error, _input, context) => {
-      if (context?.previous) queryClient.setQueryData(goalKeys.list(), context.previous)
+    // a list nobody opened yet is fetched fresh, so there is nothing to patch
+    onMutate: (input) =>
+      optimistic<Goal[]>(queryClient, goalKeys.list(), (list) => list && [draftGoal(input, -Date.now()), ...list]),
+    onError: (error, _input, rollback) => {
+      rollback?.()
       toast.error(`Could not create the goal. ${errorMessage(error)}`)
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: goalKeys.list() }),
@@ -56,8 +46,8 @@ function useSetActive() {
     mutationFn: ({ id, active }: { id: number; active: boolean }) => goalsApi.update(id, { is_active: active }),
     onMutate: ({ id, active }) =>
       changeList(queryClient, (list) => list.map((goal) => (goal.id === id ? { ...goal, is_active: active } : goal))),
-    onError: (error, _variables, previous) => {
-      if (previous) queryClient.setQueryData(goalKeys.list(), previous)
+    onError: (error, _variables, rollback) => {
+      rollback?.()
       toast.error(`Could not change the goal. ${errorMessage(error)}`)
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: goalKeys.list() }),
@@ -92,8 +82,8 @@ export function useDeleteGoal() {
       queryClient.removeQueries({ queryKey: goalKeys.progress(goal.id) })
       toast.success(`${goal.name} deleted.`)
     },
-    onError: (error, _goal, previous) => {
-      if (previous) queryClient.setQueryData(goalKeys.list(), previous)
+    onError: (error, _goal, rollback) => {
+      rollback?.()
       toast.error(`Could not delete the goal. ${errorMessage(error)}`)
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: goalKeys.list() }),

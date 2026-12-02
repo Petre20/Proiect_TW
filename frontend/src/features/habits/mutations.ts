@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import type { StickerKey } from '@/components/stickers/sticker-data'
+import { optimistic } from '@/lib/optimistic'
 import { useHabitStickers } from '@/stores/habit-stickers'
 import { habitsApi } from './api'
 import { errorMessage } from './lib/error-message'
@@ -10,13 +11,8 @@ import type { Habit, HabitCompletion, HabitInput, HabitPatch } from './types'
 
 const stickers = () => useHabitStickers.getState()
 
-/** Shows the change in the list at once and hands back what to put there if the server says no. */
-async function changeList(queryClient: QueryClient, update: (habits: Habit[]) => Habit[]) {
-  await queryClient.cancelQueries({ queryKey: habitKeys.list() })
-  const previous = queryClient.getQueryData<Habit[]>(habitKeys.list())
-  queryClient.setQueryData<Habit[]>(habitKeys.list(), (list = []) => update(list))
-  return previous
-}
+const changeList = (queryClient: QueryClient, update: (habits: Habit[]) => Habit[]) =>
+  optimistic<Habit[]>(queryClient, habitKeys.list(), (list = []) => update(list))
 
 const refreshList = (queryClient: QueryClient) =>
   queryClient.invalidateQueries({ queryKey: habitKeys.list() })
@@ -30,14 +26,14 @@ export function useCreateHabit() {
     onMutate: async ({ input, sticker }) => {
       const tempId = -Date.now()
       stickers().choose(tempId, sticker)
-      const previous = await changeList(queryClient, (list) =>
+      const rollback = await changeList(queryClient, (list) =>
         sortHabits([...list, draftHabit(input, tempId)]),
       )
-      return { tempId, previous }
+      return { tempId, rollback }
     },
     onSuccess: (habit, { sticker }) => stickers().choose(habit.id, sticker),
     onError: (error, _variables, context) => {
-      if (context) queryClient.setQueryData(habitKeys.list(), context.previous)
+      context?.rollback()
       toast.error(`Could not create the habit. ${errorMessage(error)}`)
     },
     onSettled: async (_habit, _error, _variables, context) => {
@@ -61,14 +57,14 @@ export function useUpdateHabit() {
     onMutate: async ({ id, patch, sticker }) => {
       const previousSticker = stickers().byHabit[id] ?? null
       if (sticker !== undefined) stickers().choose(id, sticker)
-      const previous = await changeList(queryClient, (list) =>
+      const rollback = await changeList(queryClient, (list) =>
         sortHabits(list.map((habit) => (habit.id === id ? { ...habit, ...patch } : habit))),
       )
-      return { previous, previousSticker }
+      return { rollback, previousSticker }
     },
     onError: (error, { id, sticker }, context) => {
       if (context) {
-        queryClient.setQueryData(habitKeys.list(), context.previous)
+        context.rollback()
         if (sticker !== undefined) stickers().choose(id, context.previousSticker)
       }
       toast.error(`Could not save the habit. ${errorMessage(error)}`)
@@ -107,19 +103,14 @@ export function useToggleCompletion() {
   return useMutation({
     mutationFn: ({ habitId, date, done }: Toggle) =>
       done ? habitsApi.complete(habitId, date) : habitsApi.uncomplete(habitId, date),
-    onMutate: async ({ habitId, date, done }) => {
-      const key = habitKeys.completions(habitId)
-      await queryClient.cancelQueries({ queryKey: key })
-      const previous = queryClient.getQueryData<HabitCompletion[]>(key)
-      queryClient.setQueryData<HabitCompletion[]>(key, (list = []) =>
+    onMutate: ({ habitId, date, done }) =>
+      optimistic<HabitCompletion[]>(queryClient, habitKeys.completions(habitId), (list = []) =>
         done
           ? [...list, { id: -1, habit_id: habitId, completion_date: date, created_at: '' }]
           : list.filter((completion) => completion.completion_date !== date),
-      )
-      return { key, previous }
-    },
-    onError: (error, _toggle, context) => {
-      if (context) queryClient.setQueryData(context.key, context.previous)
+      ),
+    onError: (error, _toggle, rollback) => {
+      rollback?.()
       toast.error(errorMessage(error))
     },
     onSettled: (_completion, _error, { habitId }) =>
