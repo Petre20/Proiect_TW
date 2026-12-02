@@ -46,7 +46,7 @@ export function StickerTile({ name, value, checked, onSelect, label, art, soft, 
         className="absolute inset-0 m-0 size-full cursor-pointer opacity-0"
       />
       {art}
-      <span>{label}</span>
+      <span className="max-w-full text-center leading-tight wrap-anywhere">{label}</span>
     </label>
   )
 }

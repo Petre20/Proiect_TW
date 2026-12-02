@@ -37,9 +37,9 @@ export function HabitCard({ track, stickerKey, days, todayIso, onToggle, onArchi
         <HabitArt {...fxProps} stickerKey={stickerKey} name={habit.name} />
         <div className="min-w-0 flex-1">
           {unsaved ? (
-            <h2 className="text-xl text-pretty">{habit.name}</h2>
+            <h2 className="line-clamp-2 text-xl text-pretty wrap-anywhere">{habit.name}</h2>
           ) : (
-            <h2 className="text-xl text-pretty">
+            <h2 className="line-clamp-2 text-xl text-pretty wrap-anywhere">
               <Link
                 to={`/habits/${habit.id}/edit`}
                 className="hover:underline hover:decoration-2 hover:underline-offset-4"
