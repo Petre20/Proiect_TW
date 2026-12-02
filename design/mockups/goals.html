@@ -172,6 +172,15 @@
 @keyframes fling{0%{opacity:0;transform:translate(30px,-30px)}25%{opacity:1}55%{transform:translate(-3px,3px)}70%{transform:translate(1px,-1px)}100%{opacity:1;transform:none}}
 @keyframes thunk{0%,45%{transform:none}55%{transform:rotate(-4deg) scale(.97)}75%{transform:rotate(2deg)}100%{transform:none}}
 
+.t-sad{--fx:#29B6F6}
+.t-sad .body{transform-origin:46px 50px}
+.tear{transform-box:fill-box;transform-origin:center;opacity:0;fill:#7FD3FF;stroke:var(--fx);stroke-width:1.6}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .body{animation:sob 1s ease-in-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear{animation:cry 1s ease-in both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear.k2{animation-delay:.12s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear.k3{animation-delay:.45s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear.k4{animation-delay:.57s}
+@keyframes sob{0%,100%{transform:none}20%{transform:translateY(2px) scale(1.02,.96)}40%{transform:translateY(-1px)}60%{transform:translateY(2px) scale(1.02,.96)}80%{transform:translateY(-1px)}}
+@keyframes cry{0%{opacity:0;translate:0 -4px;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;translate:0 24px}}
+
 @media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart{animation:none!important}}
 
 main.page{grid-template-columns:minmax(0,1fr)}

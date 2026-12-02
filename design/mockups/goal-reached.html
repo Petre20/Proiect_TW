@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2E22"><title>2 goals cleared · WellTrack</title>
+<script>var d=document.documentElement;d.dataset.theme="light";if(location.hash==="#still")d.classList.add("still");else if(!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("seq")</script>
+<link rel="stylesheet" href="globals.css"><link rel="stylesheet" href="stage.css"><style>
+.stage{overflow:clip;
+  background:radial-gradient(70% 36% at 50% 22%,rgba(255,194,61,.26) 0%,rgba(255,194,61,0) 70%) fixed,radial-gradient(90% 50% at 100% 0%,rgba(61,168,118,.4) 0%,rgba(61,168,118,0) 60%) fixed,
+    linear-gradient(180deg,#145238 0%,#0B2E22 55%,#071E16 100%) fixed}
+.col{width:min(100%,480px);position:relative}
+.top{gap:1rem}
+
+.gr-rays{position:absolute;left:50%;top:210px;width:190vmax;height:190vmax;translate:-50% -50%;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,194,61,.2) 0 6deg,transparent 6deg 12deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 8%,transparent 21%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.55) 8%,transparent 21%);
+  animation:gr-rays .9s var(--ease) .25s both,gr-spin 40s linear .25s infinite}
+.gr-flash{position:absolute;left:0;right:0;top:0;height:460px;z-index:5;pointer-events:none;opacity:0;
+  background:radial-gradient(60% 42% at 50% 210px,rgba(255,244,200,.85),rgba(255,194,61,.35) 50%,transparent 80%);animation:gr-flash .55s ease-out .32s both}
+
+.gr-hero{display:grid;justify-items:center;margin-top:.4rem;text-align:center}
+.gr-medal{position:relative;width:min(36vw,140px);aspect-ratio:1;display:grid;place-items:center}
+.gr-glow{position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(255,194,61,.5),rgba(255,194,61,0) 66%)}
+.gr-pulse{position:absolute;inset:6%;border-radius:50%;border:3px solid var(--sun);opacity:0;animation:gr-pulse 1.1s ease-out .4s both}
+.gr-pulse+.gr-pulse{animation-delay:.62s}
+.gr-trophy{position:relative;width:100%;height:100%;rotate:-5deg;animation:gr-trophy .8s var(--spring) .08s both}
+.gr-trophy .stk{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3)) drop-shadow(0 22px 20px rgba(0,0,0,.35))}
+
+.gr-cf{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.gr-cf i{position:absolute;left:calc(var(--w)/-2);top:calc(var(--w)/-2);width:var(--w);height:var(--w);background:var(--c);translate:var(--x) var(--y);rotate:var(--rot);
+  animation:gr-burst 1.7s cubic-bezier(.15,.7,.3,1) calc(.36s + var(--d)) both}
+.gr-cf .sq{border-radius:3px}.gr-cf .dot{border-radius:50%}
+.gr-cf .bar{height:calc(var(--w)*.38);top:calc(var(--w)*-.19);border-radius:99px}
+.gr-cf .pl{clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.gr-cf .st{clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+
+h1.gr-say{margin:1.2rem 0 0;display:grid;justify-items:center;font:800 clamp(2rem,11.2vw,3.25rem)/.98 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;position:relative;z-index:2;animation:gr-slam .75s cubic-bezier(.16,1,.3,1) .4s both}
+.gr-say .w{display:block}
+.gr-say .w:not(.go){text-shadow:0 .06em 0 rgba(0,0,0,.28)}
+.gr-say .w.go{font-size:1.1em;color:var(--sun);rotate:-4deg;margin-top:.04em;text-shadow:0 .06em 0 var(--sun-edge),0 .14em .3em rgba(0,0,0,.35)}
+.gr-say .l{display:inline-block}
+.gr-lede{margin:1rem 0 0;max-width:28ch;color:var(--on-brand-muted);font-size:1.0625rem;line-height:1.45;text-wrap:balance;animation:gr-fade .6s var(--ease) 1s both}
+.gr-lede>b{display:block;margin-bottom:.2rem;animation:gr-slam-s .65s cubic-bezier(.16,1,.3,1) .95s both;font:800 1.25rem/1.2 var(--font-display);letter-spacing:-.02em;color:var(--on-brand)}
+.gr-lede span b{color:var(--on-brand);font-weight:700}
+
+.gr-list{list-style:none;margin:0;padding:1.25rem 0 .5rem;display:grid;gap:.85rem;flex:1;align-content:start}
+.gr-tk{--r:-1.2deg;position:relative;rotate:var(--r);scroll-margin-bottom:9rem;
+  filter:drop-shadow(0 5px 0 #A9A596) drop-shadow(0 14px 12px rgba(0,0,0,.22));
+  animation:gr-ticket .55s var(--spring) both}
+.gr-tk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 3px var(--sun),0 0 34px 8px rgba(255,194,61,.8);animation:gr-place 1.5s ease-out .28s both}
+.seq .gr-tk:not(.on){display:none}
+.gr-tk:nth-child(even){--r:1deg}
+.gr-in{display:grid;grid-template-columns:5.25rem minmax(0,1fr);align-items:center;background:var(--on-brand);color:var(--brand-ink);border-radius:20px;
+  -webkit-mask:radial-gradient(circle 8px at 5.25rem 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 5.25rem 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 8px at 5.25rem 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 5.25rem 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.gr-art{position:relative;justify-self:center;width:62px;height:62px;display:grid;place-items:center;margin:.85rem 0}
+.gr-art>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.gr-art circle{fill:none;stroke-width:8;stroke-linecap:round}
+.gr-art .rt{stroke:var(--border)}
+.gr-art .rf{stroke:var(--go);stroke-dasharray:100 100;animation:gr-ring .5s var(--ease) .3s both}
+.gr-stk{width:62%;height:62%;display:grid;place-items:center}
+.gr-stk .stk{display:block;width:100%;height:100%;overflow:visible;rotate:-4deg;filter:drop-shadow(0 2px 0 rgba(15,61,46,.26))}
+.gr-ok{position:absolute;right:-7px;bottom:-5px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--sun-foreground);
+  box-shadow:0 2px 0 var(--sun-edge),0 0 0 2.5px var(--on-brand);animation:gr-stamp .4s var(--spring) .55s both}
+.gr-ok .i{width:15px;height:15px;stroke-width:3.4}
+.gr-ok path{stroke-dasharray:1;stroke-dashoffset:0;animation:gr-draw .3s cubic-bezier(.4,0,.2,1) .8s both}
+.gr-main{min-width:0;padding:.85rem 1rem .85rem 1rem;border-left:2.5px dashed #D1CCBC;align-self:stretch;display:grid;align-content:center;gap:.2rem}
+.gr-main h3{margin:0;font:800 1rem/1.2 var(--font-display);letter-spacing:-.015em;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.gr-res{margin:0;font-weight:600;color:#4F5F57;overflow-wrap:anywhere}
+.gr-res b{font:800 1.25rem var(--font-display);letter-spacing:-.02em;color:var(--brand-ink)}
+.gr-next{margin:0;font-weight:700;font-size:.8125rem;color:var(--muted-foreground)}
+
+.gr-actions{position:sticky;bottom:0;z-index:6;margin:auto -1.25rem 0;padding:1.4rem 1.25rem max(1.25rem,env(safe-area-inset-bottom));
+  animation:gr-fade .6s var(--ease) 1.2s both}
+.gr-actions::before{content:"";position:absolute;inset:0 -48px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(7,30,22,0),#071E16 34%);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.gr-actions .btn{min-height:52px}
+.gr-actions .btn.share{min-height:48px}
+
+@keyframes gr-trophy{from{opacity:0;translate:0 -70px;scale:.45;rotate:-22deg}}
+@keyframes gr-rays{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@keyframes gr-spin{to{rotate:360deg}}
+@keyframes gr-flash{0%{opacity:0}18%{opacity:.7}100%{opacity:0}}
+@keyframes gr-pulse{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.9}}
+@keyframes gr-burst{0%{opacity:0;translate:0 0;scale:.3;rotate:0deg}10%{opacity:1}
+  55%{opacity:1;translate:var(--x) var(--y);scale:1;rotate:var(--rot)}
+  100%{opacity:0;translate:var(--x) calc(var(--y) + 44px);scale:.8;rotate:calc(var(--rot)*1.5)}}
+@keyframes gr-ticket{from{opacity:0;translate:0 -46px;rotate:-9deg;scale:.92}}
+@keyframes gr-place{0%{opacity:0;scale:.97}18%{opacity:1;scale:1.01}100%{opacity:0;scale:1.05}}
+@keyframes gr-ring{from{stroke-dasharray:var(--from) 100}}
+@keyframes gr-slam{from{opacity:0;scale:3.6}30%{opacity:1}}
+@keyframes gr-slam-s{from{opacity:0;scale:2.4}30%{opacity:1}}
+@keyframes gr-stamp{0%{opacity:0;scale:2.2}55%{opacity:1;scale:.88}100%{scale:1}}
+@keyframes gr-draw{from{stroke-dashoffset:1}}
+@keyframes gr-fade{from{opacity:0;translate:0 8px}}
+
+@media (min-width:760px){.gr-rays{top:230px}.gr-medal{width:148px}}
+@media (max-height:700px){.gr-medal{width:120px}h1.gr-say{margin-top:1rem}.gr-list{padding-top:1rem}}
+@media (prefers-reduced-motion:reduce){
+  .gr-rays,.gr-flash,.gr-pulse,.gr-cf,.gr-trophy,.gr-say,.gr-lede,.gr-lede>b,.gr-tk,.gr-tk::before,.gr-art .rf,.gr-ok,.gr-ok path,.gr-actions{animation:none!important}
+  .gr-cf,.gr-flash{display:none}
+}
+.still .gr-rays,.still .gr-flash,.still .gr-pulse,.still .gr-cf,.still .gr-trophy,.still .gr-say,.still .gr-lede,.still .gr-lede>b,.still .gr-tk,.still .gr-tk::before,.still .gr-art .rf,.still .gr-ok,.still .gr-ok path,.still .gr-actions{animation:none!important}
+.still .gr-cf,.still .gr-flash{display:none}
+</style></head><body>
+<main class="stage"><div class="gr-rays" aria-hidden="true"></div><div class="gr-flash" aria-hidden="true"></div><div class="col">
+<header class="top"><span class="date">Sunday 29 November</span><a class="close" href="goals.html" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a></header>
+<section class="gr-hero" aria-labelledby="t">
+<div class="gr-medal" aria-hidden="true"><div class="gr-glow"></div><div class="gr-pulse"></div><div class="gr-pulse"></div>
+<div class="gr-trophy"><svg class="stk t-trophy" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M28 26H22Q16 26 16 33Q16 46 31 50" fill="none" stroke="#fff" stroke-width="18.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 26H74Q80 26 80 33Q80 46 65 50" fill="none" stroke="#fff" stroke-width="18.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 60H54V73H42Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M30 72H66Q70 72 70 76V81Q70 85 66 85H30Q26 85 26 81V76Q26 72 30 72Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M25 16H71V40Q71 62 48 62Q25 62 25 40Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M22 11H74Q77 11 77 14V18Q77 21 74 21H22Q19 21 19 18V14Q19 11 22 11Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M52 25Q54.16 34.84 64 37Q54.16 39.16 52 49Q49.84 39.16 40 37Q49.84 34.84 52 25Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M28 26H22Q16 26 16 33Q16 46 31 50" fill="none" stroke="#0F3D2E" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 26H22Q16 26 16 33Q16 46 31 50" fill="none" stroke="#E39A12" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 26H74Q80 26 80 33Q80 46 65 50" fill="none" stroke="#0F3D2E" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 26H74Q80 26 80 33Q80 46 65 50" fill="none" stroke="#E39A12" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 60H54V73H42Z" fill="#E39A12" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 72H66Q70 72 70 76V81Q70 85 66 85H30Q26 85 26 81V76Q26 72 30 72Z" fill="#15803D" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 78.5H58" fill="none" stroke="#FFF4DE" stroke-width="2.8" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 16H71V40Q71 62 48 62Q25 62 25 40Z" fill="#FFC23D" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 11H74Q77 11 77 14V18Q77 21 74 21H22Q19 21 19 18V14Q19 11 22 11Z" fill="#FFD35E" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 27Q31 38 36 48" fill="none" stroke="#fff" stroke-width="3.4" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 25Q54.16 34.84 64 37Q54.16 39.16 52 49Q49.84 39.16 40 37Q49.84 34.84 52 25Z" fill="#D8F45A" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/></g></svg></div><div class="gr-cf"><i class="sq" style="--c:#D8F45A;--w:20px;--x:-11px;--y:-125px;--rot:60deg;--d:0.000s"></i><i class="dot" style="--c:#FFC23D;--w:14px;--x:63px;--y:-163px;--rot:-77deg;--d:0.030s"></i><i class="pl" style="--c:#FF9A4D;--w:17px;--x:97px;--y:-208px;--rot:94deg;--d:0.060s"></i><i class="st" style="--c:#F7F5EF;--w:12px;--x:97px;--y:-79px;--rot:-111deg;--d:0.090s"></i><i class="bar" style="--c:#D8F45A;--w:20px;--x:143px;--y:-100px;--rot:128deg;--d:0.120s"></i><i class="st" style="--c:#FFC23D;--w:14px;--x:227px;--y:-36px;--rot:-145deg;--d:0.150s"></i><i class="sq" style="--c:#FF9A4D;--w:17px;--x:125px;--y:-11px;--rot:162deg;--d:0.000s"></i><i class="dot" style="--c:#F7F5EF;--w:12px;--x:163px;--y:63px;--rot:-179deg;--d:0.030s"></i><i class="pl" style="--c:#D8F45A;--w:20px;--x:208px;--y:97px;--rot:196deg;--d:0.060s"></i><i class="bar" style="--c:#FFC23D;--w:14px;--x:79px;--y:97px;--rot:-213deg;--d:0.090s"></i><i class="st" style="--c:#FF9A4D;--w:17px;--x:100px;--y:143px;--rot:230deg;--d:0.120s"></i><i class="sq" style="--c:#F7F5EF;--w:12px;--x:36px;--y:227px;--rot:-247deg;--d:0.150s"></i><i class="sq" style="--c:#D8F45A;--w:20px;--x:11px;--y:125px;--rot:264deg;--d:0.000s"></i><i class="dot" style="--c:#FFC23D;--w:14px;--x:-63px;--y:163px;--rot:-281deg;--d:0.030s"></i><i class="pl" style="--c:#FF9A4D;--w:17px;--x:-97px;--y:208px;--rot:298deg;--d:0.060s"></i><i class="st" style="--c:#F7F5EF;--w:12px;--x:-97px;--y:79px;--rot:-315deg;--d:0.090s"></i><i class="bar" style="--c:#D8F45A;--w:20px;--x:-143px;--y:100px;--rot:332deg;--d:0.120s"></i><i class="st" style="--c:#FFC23D;--w:14px;--x:-227px;--y:36px;--rot:-349deg;--d:0.150s"></i><i class="sq" style="--c:#FF9A4D;--w:17px;--x:-125px;--y:11px;--rot:366deg;--d:0.000s"></i><i class="dot" style="--c:#F7F5EF;--w:12px;--x:-163px;--y:-63px;--rot:-383deg;--d:0.030s"></i><i class="pl" style="--c:#D8F45A;--w:20px;--x:-208px;--y:-97px;--rot:400deg;--d:0.060s"></i><i class="bar" style="--c:#FFC23D;--w:14px;--x:-79px;--y:-97px;--rot:-417deg;--d:0.090s"></i><i class="st" style="--c:#FF9A4D;--w:17px;--x:-100px;--y:-143px;--rot:434deg;--d:0.120s"></i><i class="sq" style="--c:#F7F5EF;--w:12px;--x:-36px;--y:-227px;--rot:-451deg;--d:0.150s"></i></div></div>
+<h1 class="gr-say" id="t" aria-label="2 goals cleared"><span aria-hidden="true" style="display:contents"><span class="w"><span class="l" style="--k:0">2</span><span class="l" style="--k:1">&nbsp;</span><span class="l" style="--k:2">g</span><span class="l" style="--k:3">o</span><span class="l" style="--k:4">a</span><span class="l" style="--k:5">l</span><span class="l" style="--k:6">s</span></span><span class="w go"><span class="l" style="--k:7">c</span><span class="l" style="--k:8">l</span><span class="l" style="--k:9">e</span><span class="l" style="--k:10">a</span><span class="l" style="--k:11">r</span><span class="l" style="--k:12">e</span><span class="l" style="--k:13">d</span><span class="l" style="--k:14">!</span></span></span></h1>
+<p class="gr-lede"><b id="cheer">You rocked it.</b><span id="said">Your <b>5.1 km run</b> took both over the line.</span></p></section>
+<ol class="gr-list" aria-label="Goals reached"><li class="gr-tk" style="--from:76"><div class="gr-in"><div class="gr-art"><svg viewBox="0 0 88 88" aria-hidden="true" focusable="false"><circle class="rt" cx="44" cy="44" r="40" pathLength="100"/><circle class="rf" cx="44" cy="44" r="40" pathLength="100"/></svg><span class="gr-stk"><svg style="--tilt:0deg" class="stk t-run" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="fxb"><g class="wind"><path d="M-18 45H4q6 0 6-5.5q0-4.5-4.5-4.5"/><path d="M-27 57H-3"/><path d="M-14 69H6q5 0 5 4.6q0 4-4 4"/></g></g><g class="body"><path d="M29 36Q28 27 34 25.5Q41 24.5 44 30L45 42Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M11 66V42Q11 30 21 29Q27 29.5 32 34Q35 37.5 40 38.5L57 45Q71 47 80 55Q89 60 89 66Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M76 53Q87 58 89 66H70Q77 61 76 53Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M18 60C36 62 52 57 66 48" fill="none" stroke="#fff" stroke-width="18.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 66H88Q91 66 91 69Q91 76 82 76H19Q9 76 9 69Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M29 36Q28 27 34 25.5Q41 24.5 44 30L45 42Z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M11 66V42Q11 30 21 29Q27 29.5 32 34Q35 37.5 40 38.5L57 45Q71 47 80 55Q89 60 89 66Z" fill="#FF6B3D" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 53Q87 58 89 66H70Q77 61 76 53Z" fill="#E24A1B" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 60C36 62 52 57 66 48" fill="none" stroke="#0F3D2E" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 60C36 62 52 57 66 48" fill="none" stroke="#D8F45A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.5 39.2L41.7 46.8" fill="none" stroke="#0F3D2E" stroke-width="2.8" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M50.9 41.3L47.1 48.9" fill="none" stroke="#0F3D2E" stroke-width="2.8" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.3 43.4L52.5 51.0" fill="none" stroke="#0F3D2E" stroke-width="2.8" opacity="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 44Q15 35 21 33.5" fill="none" stroke="#fff" stroke-width="3" opacity="0.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 66H88Q91 66 91 69Q91 76 82 76H19Q9 76 9 69Z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 71.2H82" fill="none" stroke="#0F3D2E" stroke-width="2.2" opacity="0.3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><i class="gr-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></i></div><div class="gr-main"><h3>Run 20 km in November</h3><p class="gr-res"><b class="num">20.2</b> of 20 km</p><p class="gr-next">Done for good</p></div></div></li><li class="gr-tk" style="--from:85"><div class="gr-in"><div class="gr-art"><svg viewBox="0 0 88 88" aria-hidden="true" focusable="false"><circle class="rt" cx="44" cy="44" r="40" pathLength="100"/><circle class="rf" cx="44" cy="44" r="40" pathLength="100"/></svg><span class="gr-stk"><svg style="--tilt:0deg" class="stk t-any" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M57 8 22 55h21L37 88 76 38H55Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M57 8 22 55h21L37 88 76 38H55Z" fill="#D8F45A" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M53 24 38 46" fill="none" stroke="#fff" stroke-width="3" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><i class="gr-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" pathLength="1"/></svg></i></div><div class="gr-main"><h3>Move 300 minutes a week</h3><p class="gr-res"><b class="num">305</b> of 300 min</p><p class="gr-next">Starts over Monday</p></div></div></li></ol>
+<div class="gr-actions"><a class="btn block" id="go" href="goals.html">See my goals</a><a class="btn share block" href="goal-new.html">Set a new goal</a></div>
+<p class="sr" role="status">2 goals cleared: Run 20 km in November, Move 300 minutes a week</p>
+</div></main>
+<script>
+(function(){
+var L=[["You rocked it.","Your <b>5.1 km run</b> took both over the line."],["Double trouble.","One <b>5.1 km run</b>, two goals gone."],["Two for one.","That <b>5.1 km run</b> cleared both."]],m=new URLSearchParams(location.search).get('m'),i=m!==null?+m%L.length:Math.floor(Math.random()*L.length);
+document.getElementById('cheer').textContent=L[i][0];document.getElementById('said').innerHTML=L[i][1];
+document.getElementById('go').focus({preventScroll:true});
+var tk=[].slice.call(document.querySelectorAll('.gr-tk')),k=0;
+function next(){
+ if(k>=tk.length)return;
+ var t=tk[k++],ok=t.querySelector('.gr-ok path'),moved=false;
+ function go(){if(moved)return;moved=true;setTimeout(next,350)}
+ t.classList.add('on');t.scrollIntoView({block:'nearest',behavior:'smooth'});
+ ok.addEventListener('animationend',go,{once:true});setTimeout(go,1800)}
+if(d.classList.contains('seq'))setTimeout(next,1100);
+})();
+</script></body></html>

@@ -481,7 +481,7 @@ def page_created(name="Run 20 km a week", target="20", unit="km", period="Every 
 <div class="hs" id="stk">{HS.art(art, True)}</div><div class="burst">{burst()}</div></div>
 <h1 class="say" id="t" aria-label="{label}"><span aria-hidden="true" style="display:contents">{words}</span></h1>
 <div class="ticket" role="group" aria-label="New goal"><h2 class="gname">{esc}</h2>
-<div class="gmeta"><span><b>0</b> of {target} {unit}</span><span>{period}</span></div></div>
+<div class="gmeta"><span><b>{target}</b> {unit}</span><span>{period}</span></div></div>
 <p class="more"><b id="cheer">The hardest step is done.</b><span id="rest">You started something. From here it is one session at a time.</span></p></div>
 <div class="timer" aria-hidden="true"><i></i></div>
 <p class="sr" role="status">Goal created: {esc}</p>
