@@ -1,5 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/src/assets/brand/logo-mark-dark.png">
+    <img src="frontend/src/assets/brand/logo-mark.png" alt="WellTrack" width="160">
+  </picture>
+</p>
 
-# WellTrack
+<h1 align="center">WellTrack</h1>
 
 WellTrack este o aplicatie web destinata monitorizarii activitatilor fizice si a obiceiurilor sanatoase. Platforma permite utilizatorilor sa isi organizeze activitatile, sa stabileasca obiective personale si sa urmareasca progresul in timp.
 
@@ -52,11 +58,11 @@ Sistemul include doua roluri:
 
 | Componenta | Tehnologii |
 |---|---|
-| Frontend | React, JavaScript, HTML5, CSS3 |
-| Backend | Python, FastAPI |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, React Router, TanStack Query, Zustand |
+| Backend | Python, FastAPI, SQLAlchemy, Alembic |
 | Baza de date | PostgreSQL |
 | API | REST |
-| Autentificare | Session-based authentication |
+| Autentificare | Session-based authentication (cookie), Google OAuth |
 | Versionare | Git, GitHub |
 | Design UI/UX | Figma |
 
@@ -70,7 +76,34 @@ Aplicatia utilizeaza o arhitectura client-server:
 
 Comunicarea dintre frontend si backend se realizeaza prin cereri HTTP, folosind formatul JSON.
 
-## 6. Echipa proiectului
+### Structura repository-ului
+
+| Director | Continut |
+|---|---|
+| `frontend/` | aplicatia React, vezi [frontend/README.md](frontend/README.md) |
+| `backend/` | API-ul FastAPI, migrarile si testele, vezi [backend/README.md](backend/README.md) |
+| `design/mockups/` | machete HTML statice pentru directia vizuala a ecranelor |
+| `docs/` | cerinte, cazuri de utilizare, model de date, arhitectura si planul de implementare |
+
+## 6. Rularea proiectului
+
+Backend-ul necesita Python 3.11+ si un PostgreSQL pornit. Pasii completi (mediu Python, `.env`, migrari) sunt in [backend/README.md](backend/README.md).
+
+```sh
+cd backend
+alembic upgrade head
+uvicorn app.main:app --reload        # http://localhost:8000
+```
+
+Frontend-ul ruleaza pe portul 5173 si trimite cererile `/api` catre backend:
+
+```sh
+cd frontend
+npm install
+npm run dev                          # http://localhost:5173
+```
+
+## 7. Echipa proiectului
 
 
 ### Student 1 – Hotea Emanuel
