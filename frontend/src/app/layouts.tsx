@@ -73,9 +73,8 @@ export function AppLayout() {
       </aside>
 
       <div className="pb-28 lg:pb-0">
-        <header className="flex items-center justify-between px-4 pt-3 lg:hidden">
+        <header className="flex items-center justify-between px-4 pt-4 pb-4 lg:hidden">
           <Logo />
-          <ThemeToggle />
         </header>
         <Outlet />
       </div>
