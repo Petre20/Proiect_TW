@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
-import { useNavigate } from 'react-router'
 import { stickerKeyFor } from '@/components/stickers/lookup'
 import { Button } from '@/components/ui/button'
 import type { ActivityType } from '@/features/activities/types'
@@ -28,6 +27,7 @@ import {
   type SourceOption,
 } from '../lib/draft'
 import { useCreateGoal } from '../mutations'
+import { GoalCreated } from './GoalCreated'
 import { GoalPreview } from './GoalPreview'
 import { NameStep } from './NameStep'
 import { PeriodStep } from './PeriodStep'
@@ -45,7 +45,6 @@ const STEPS = [
 type Props = { types: ActivityType[]; habits: Habit[] }
 
 export function GoalForm({ types, habits }: Props) {
-  const navigate = useNavigate()
   const create = useCreateGoal()
   const stickerOf = useHabitSticker()
   const today = new Date()
@@ -89,13 +88,6 @@ export function GoalForm({ types, habits }: Props) {
     else heading.current?.focus({ preventScroll: true })
   }, [step])
 
-  useEffect(() => {
-    if (!saved) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const timer = window.setTimeout(() => navigate('/goals'), reduced ? 500 : 1600)
-    return () => window.clearTimeout(timer)
-  }, [saved, navigate])
-
   function change(patch: Partial<Draft>) {
     setDraft((current) => ({ ...current, ...patch }))
   }
@@ -122,7 +114,7 @@ export function GoalForm({ types, habits }: Props) {
     if (saved || problem) return
     if (step === 4 && targetProblem) return goTo(3)
     if (step < 4) return goTo(step + 1)
-    create.mutate(toInput({ ...draft, name }, source, today))
+    create.mutate(toInput({ ...draft, name }, source, today), { onError: () => setSaved(false) })
     setSaved(true)
   }
 
@@ -210,6 +202,8 @@ export function GoalForm({ types, habits }: Props) {
           Step {step} of {STEPS.length}: {current.title}
         </p>
       </section>
+
+      {saved && <GoalCreated source={source} name={name} amount={amount} period={periodText(draft, today)} />}
     </form>
   )
 }
