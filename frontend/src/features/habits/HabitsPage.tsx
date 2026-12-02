@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { ErrorPanel } from '@/components/ErrorPanel'
 import { Skeleton } from '@/components/Skeleton'
+import { PageSticker } from '@/components/stickers/PageSticker'
 import { Button } from '@/components/ui/button'
 import { formatRange, parseDate, startOfWeek, toIso } from '@/lib/dates'
 import { ArchivedSection } from './components/ArchivedSection'
@@ -88,9 +89,12 @@ export function Component() {
   return (
     <main className="mx-auto grid max-w-3xl content-start gap-5 px-gutter py-6 lg:py-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-title">Habits</h1>
-          <p className="mt-1 text-muted-foreground">Tap a day to tick it off.</p>
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <PageSticker name="habits" />
+          <div className="min-w-0">
+            <h1 className="text-title">Habits</h1>
+            <p className="mt-1 text-muted-foreground">Tap a day to tick it off.</p>
+          </div>
         </div>
         <Button asChild size="lg">
           <Link to="/habits/new">

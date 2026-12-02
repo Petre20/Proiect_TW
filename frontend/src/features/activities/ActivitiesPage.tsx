@@ -2,6 +2,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ErrorPanel } from '@/components/ErrorPanel'
+import { PageSticker } from '@/components/stickers/PageSticker'
 import { Button } from '@/components/ui/button'
 import { addDays, startOfWeek, toIso } from '@/lib/dates'
 import { EditSheet } from './components/EditSheet'
@@ -78,9 +79,12 @@ export function Component() {
   return (
     <main className="mx-auto grid max-w-page content-start gap-5 px-gutter py-6 lg:py-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-title">Activities</h1>
-          <p className="mt-1 text-muted-foreground">Your week on the track, and everything you have logged.</p>
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <PageSticker name="activities" />
+          <div className="min-w-0">
+            <h1 className="text-title">Activities</h1>
+            <p className="mt-1 text-muted-foreground">Your week on the track, and everything you have logged.</p>
+          </div>
         </div>
         <Button asChild size="lg">
           <Link to="/activities/log">Log activity</Link>
