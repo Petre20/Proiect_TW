@@ -2,6 +2,8 @@ import { Check } from 'lucide-react'
 import type { StickerKey } from '@/components/stickers/sticker-data'
 import { StickerStage } from '@/components/stickers/StickerStage'
 import { cn } from '@/lib/utils'
+import { NAME_MAX } from '../schemas'
+import { EditableName } from './EditableName'
 import {
   ALL_WEEKDAYS,
   frequencyLabel,
@@ -17,11 +19,14 @@ type Props = {
   weekdays: readonly number[]
   /** "Starts today", or "Started Mon 15 Jun". */
   startText: string
+  nameError?: string
+  onNameChange: (name: string) => void
+  onNameCommit: () => void
   className?: string
 }
 
 /** The habit as it is being made: its sticker, name, schedule and the days it shows up. */
-export function HabitPreview({ stickerKey, name, weekdays, startText, className }: Props) {
+export function HabitPreview({ stickerKey, name, weekdays, startText, nameError, onNameChange, onNameCommit, className }: Props) {
   const title = name.trim() || 'Your habit'
   return (
     <section
@@ -38,10 +43,21 @@ export function HabitPreview({ stickerKey, name, weekdays, startText, className 
         className="w-[min(60vw,224px)]"
       />
 
-      <div className="grid min-w-0 justify-items-center gap-2.5">
-        <h2 aria-live="polite" className="text-[1.375rem] text-pretty text-white">
-          {title}
+      <div className="grid w-full min-w-0 justify-items-center gap-2.5">
+        <h2 className="w-full text-[1.375rem] text-pretty text-white">
+          <EditableName
+            value={name}
+            placeholder="Your habit"
+            maxLength={NAME_MAX}
+            onChange={onNameChange}
+            onCommit={onNameCommit}
+          />
         </h2>
+        {nameError && (
+          <p role="alert" className="text-sm font-semibold text-[#FFB3A7]">
+            {nameError}
+          </p>
+        )}
         <div className="flex flex-wrap justify-center gap-1.5 font-semibold text-[#DDEBE2]">
           <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 backdrop-blur-md">
             {frequencyLabel(weekdays)}
