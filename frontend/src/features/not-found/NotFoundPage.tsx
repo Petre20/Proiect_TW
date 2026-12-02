@@ -1,5 +1,5 @@
-import { PagePlaceholder } from '@/components/PagePlaceholder'
+import { NotFound } from './NotFound'
 
 export function Component() {
-  return <PagePlaceholder title='Page not found' note='That address does not exist.' />
+  return <NotFound />
 }
