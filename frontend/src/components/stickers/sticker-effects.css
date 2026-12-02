@@ -1340,6 +1340,355 @@
   }
 }
 
+/* ---- page stickers: Activities, Habits, Goals ---- */
+.st-t-act {
+  --fx: #ff7a3d;
+}
+.st-t-hab {
+  --fx: #1fa37e;
+}
+.st-t-goal {
+  --fx: #f0463c;
+}
+.st-shand {
+  transform-box: view-box;
+  transform-origin: 48px 58px;
+}
+.st-crown,
+.st-chk,
+.st-dart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.st-t-act .st-body {
+  transform-origin: 48px 58px;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-act
+  .st-crown {
+  animation: press 0.4s ease-out both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-act
+  .st-shand {
+  animation: sweepfull 1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-act
+  .st-body {
+  animation: pop 0.5s var(--ease) 1s both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-act
+  .st-spark {
+  animation-delay: 1s;
+}
+@keyframes press {
+  0% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(5px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes sweepfull {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.st-chk {
+  opacity: 1;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-hab
+  .st-chk {
+  animation: stamp 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-hab
+  .st-body {
+  animation: thud 0.5s ease-out 0.22s both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-hab
+  .st-spark {
+  animation-delay: 0.3s;
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes thud {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(2px) scale(1.02, 0.98);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.st-t-goal .st-body {
+  transform-origin: 46px 54px;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-goal
+  .st-dart {
+  animation: fling 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-goal
+  .st-body {
+  animation: thunk 0.9s ease-out both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-goal
+  .st-ring {
+  animation-delay: 0.42s;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-goal
+  .st-spark.st-s1 {
+  animation-delay: 0.45s;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-goal
+  .st-spark.st-s2 {
+  animation-delay: 0.55s;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-goal
+  .st-spark.st-s3 {
+  animation-delay: 0.65s;
+}
+@keyframes fling {
+  0% {
+    opacity: 0;
+    transform: translate(30px, -30px);
+  }
+  25% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(-3px, 3px);
+  }
+  70% {
+    transform: translate(1px, -1px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes thunk {
+  0%,
+  45% {
+    transform: none;
+  }
+  55% {
+    transform: rotate(-4deg) scale(0.97);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.st-t-sad {
+  --fx: #29b6f6;
+}
+.st-t-sad .st-body {
+  transform-origin: 46px 50px;
+}
+.st-tear {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  fill: #7fd3ff;
+  stroke: var(--fx);
+  stroke-width: 1.6;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-sad
+  .st-body {
+  animation: sob 1s ease-in-out both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-sad
+  .st-tear {
+  animation: cry 1s ease-in both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-sad
+  .st-tear.st-k2 {
+  animation-delay: 0.12s;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-sad
+  .st-tear.st-k3 {
+  animation-delay: 0.45s;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-sad
+  .st-tear.st-k4 {
+  animation-delay: 0.57s;
+}
+@keyframes sob {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateY(2px) scale(1.02, 0.96);
+  }
+  40% {
+    transform: translateY(-1px);
+  }
+  60% {
+    transform: translateY(2px) scale(1.02, 0.96);
+  }
+  80% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes cry {
+  0% {
+    opacity: 0;
+    translate: 0 -4px;
+    scale: 0.5;
+  }
+  20% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sticker {
     transition: none !important;
@@ -1365,7 +1714,11 @@
   .st-hand,
   .st-slash,
   .st-sun,
-  .st-pwr {
+  .st-pwr,
+  .st-shand,
+  .st-crown,
+  .st-chk,
+  .st-dart {
     animation: none !important;
   }
 }

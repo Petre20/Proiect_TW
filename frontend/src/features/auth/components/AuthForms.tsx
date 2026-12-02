@@ -1,13 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { queryClient } from '@/app/query-client'
 import { FormError } from '@/components/form/FormError'
 import { PasswordField } from '@/components/form/PasswordField'
 import { TextField } from '@/components/form/TextField'
 import { Button } from '@/components/ui/button'
 import { FieldGroup } from '@/components/ui/field'
+import { useQueryParams } from '@/hooks/use-query-params'
 import { ApiError } from '@/lib/http'
 import { applyServerErrors } from '@/lib/forms'
 import { useAuthModal } from '@/stores/auth-modal'
@@ -25,7 +26,7 @@ const NOT_VERIFIED_PREFIX = 'Verify your email address'
 export function LoginForm({ variant }: Props) {
   const { setMode, close } = useAuthModal()
   const navigate = useNavigate()
-  const [params] = useSearchParams()
+  const { get } = useQueryParams()
   const location = useLocation()
   const login = useLogin()
   const [formError, setFormError] = useState<string | null>(null)
@@ -51,7 +52,7 @@ export function LoginForm({ variant }: Props) {
       close()
       await queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'auth' })
     } else {
-      navigate(safeNext(params.get('next')), { replace: true })
+      navigate(safeNext(get('next')), { replace: true })
     }
   }
 
@@ -62,7 +63,7 @@ export function LoginForm({ variant }: Props) {
       </FormError>
       <GoogleSection
         label="Continue with Google"
-        next={variant === 'modal' ? location.pathname + location.search : params.get('next')}
+        next={variant === 'modal' ? location.pathname + location.search : get('next')}
       />
       <FieldGroup>
         <TextField control={form.control} name="email" label="Email" type="email" autoComplete="email" />

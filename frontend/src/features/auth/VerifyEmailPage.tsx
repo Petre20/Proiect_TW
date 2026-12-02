@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { useQueryParams } from '@/hooks/use-query-params'
 import { authApi } from './api'
 import { ResendForm } from './components/ResendForm'
 
 export function Component() {
-  const token = useSearchParams()[0].get('token') ?? ''
+  const token = useQueryParams().get('token') ?? ''
 
   // a query rather than a mutation: the token is single-use and a query is deduplicated under StrictMode
   const verify = useQuery({

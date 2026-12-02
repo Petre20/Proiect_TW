@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router'
 import { FormError } from '@/components/form/FormError'
+import { useQueryParams } from '@/hooks/use-query-params'
 import { LoginForm, RegisterForm } from './components/AuthForms'
 
 const GOOGLE_ERRORS: Record<string, string> = {
@@ -14,20 +14,16 @@ const COPY = {
 } as const
 
 export function Component() {
-  const [params, setParams] = useSearchParams()
-  const mode = params.get('mode') === 'register' ? 'register' : 'login'
+  const { get, update } = useQueryParams()
+  const mode = get('mode') === 'register' ? 'register' : 'login'
   const copy = COPY[mode]
   const [sent, setSent] = useState(false)
-  const googleError = GOOGLE_ERRORS[params.get('error') ?? '']
+  const googleError = GOOGLE_ERRORS[get('error') ?? '']
   const checkInbox = sent && mode === 'register'
 
   function switchMode() {
     setSent(false)
-    const next = new URLSearchParams(params)
-    if (mode === 'login') next.set('mode', 'register')
-    else next.delete('mode')
-    next.delete('error')
-    setParams(next)
+    update({ mode: mode === 'login' ? 'register' : null, error: null })
   }
 
   return (
