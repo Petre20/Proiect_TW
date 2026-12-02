@@ -1,5 +1,5 @@
 """Sticker sheet spike: activity-type art drawn as SVG. Run: python3 stickers.py  ->  stickers.html"""
-from math import hypot, sqrt
+from math import cos, hypot, pi, sin, sqrt
 from pathlib import Path
 
 INK = "#0F3D2E"
@@ -535,17 +535,42 @@ def art_sadgoal(c="#F0463C"):
     ]
 
 
+def gear(cx, cy, r_out, r_in, teeth):
+    step = 2 * pi / teeth
+    base, tip = step * .3, step * .17
+    pt = lambda r, a: f"{cx + r * cos(a):.1f} {cy + r * sin(a):.1f}"
+    d = f"M{pt(r_in, -base)}"
+    for i in range(teeth):
+        a = i * step
+        d += f"L{pt(r_out, a - tip)}L{pt(r_out, a + tip)}L{pt(r_in, a + base)}"
+        d += f"A{r_in} {r_in} 0 0 1 {pt(r_in, a + step - base)}"
+    return d + "z"
+
+
+def art_set(c="#7C6CFF"):
+    return [
+        group(None,
+              fill(gear(48, 52, 34, 26, 8), c),
+              detail("M22 40Q26 31 35 26", "#fff", 3.4, .6),
+              cls="cog"),
+        fill(circ(48, 52, 14), CREAM, 2.6),
+        fill(circ(48, 52, 5.5), VOLT, 2.4),
+    ]
+
+
 PAGES = [
     ("act", "Activities", art_act, "#FF7A3D", "#FFE6D6", "#7A3008", "the hand sweeps, the crown clicks"),
     ("hab", "Habits", art_hab, "#34D3A3", "#D5F7EA", "#0B5B43", "the check stamps down"),
     ("goal", "Goals", art_goal, "#F0463C", "#FFE0DE", "#7A1D17", "a dart thunks into the bullseye"),
     ("sad", "Sad goal", art_sadgoal, "#F0463C", "#FFE0DE", "#7A1D17", "it sobs, tears roll down"),
+    ("set", "Settings", art_set, "#7C6CFF", "#E6E3FF", "#2E2480", "the gear clicks one notch"),
 ]
 FX.update({
     "act": ("", sparks([(12, 34, 5.5), (86, 28, 5), (89, 66, 4)])),
     "hab": ("", sparks([(9, 52, 4.5), (88, 12, 5), (91, 54, 4)])),
     "goal": ('<circle class="ring r1" cx="46" cy="54" r="26"/>', sparks([(10, 24, 5), (88, 66, 4.5), (14, 86, 4)])),
     "sad": ("", "".join(f'<circle class="tear k{i + 1}" cx="{x}" cy="{y}" r="2.6"/>' for i, (x, y) in enumerate([(34, 62), (58, 62), (34, 66), (58, 66)]))),
+    "set": ("", sparks([(9, 22, 5), (89, 30, 4.5), (87, 84, 4)])),
 })
 
 CSS = """
@@ -775,7 +800,13 @@ body{padding:0}
 @keyframes sob{0%,100%{transform:none}20%{transform:translateY(2px) scale(1.02,.96)}40%{transform:translateY(-1px)}60%{transform:translateY(2px) scale(1.02,.96)}80%{transform:translateY(-1px)}}
 @keyframes cry{0%{opacity:0;translate:0 -4px;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;translate:0 24px}}
 
-@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart{animation:none!important}}
+.t-set{--fx:#7C6CFF}
+.cog{transform-box:fill-box;transform-origin:center}
+@GO .t-set .cog{animation:cogturn .8s cubic-bezier(.3,.8,.3,1) both}
+@GO .t-set .spark{animation-delay:.5s}
+@keyframes cogturn{0%{transform:none}55%{transform:rotate(52deg)}78%{transform:rotate(42deg)}100%{transform:rotate(45deg)}}
+
+@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart,.cog{animation:none!important}}
 """.replace("@GO", ":is(.tile:hover,.tile.go,.pk[aria-pressed=true])")
 
 JS = """<script>
@@ -814,7 +845,8 @@ def picker(selected=0):
     return f'<div class="picker" role="group" aria-label="Type">{out}</div>'
 
 
-SUBS = {"act": "Every session you have logged.", "hab": "Tap a day to tick it off.", "goal": "What you are aiming for."}
+SUBS = {"act": "Every session you have logged.", "hab": "Tap a day to tick it off.", "goal": "What you are aiming for.",
+        "sad": "Nothing reached yet.", "set": "Make WellTrack yours."}
 
 
 def heads(small=False):

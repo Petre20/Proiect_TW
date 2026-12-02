@@ -183,7 +183,13 @@
 @keyframes sob{0%,100%{transform:none}20%{transform:translateY(2px) scale(1.02,.96)}40%{transform:translateY(-1px)}60%{transform:translateY(2px) scale(1.02,.96)}80%{transform:translateY(-1px)}}
 @keyframes cry{0%{opacity:0;translate:0 -4px;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;translate:0 24px}}
 
-@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart{animation:none!important}}
+.t-set{--fx:#7C6CFF}
+.cog{transform-box:fill-box;transform-origin:center}
+:is(.hs.go) .t-set .cog{animation:cogturn .8s cubic-bezier(.3,.8,.3,1) both}
+:is(.hs.go) .t-set .spark{animation-delay:.5s}
+@keyframes cogturn{0%{transform:none}55%{transform:rotate(52deg)}78%{transform:rotate(42deg)}100%{transform:rotate(45deg)}}
+
+@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart,.cog{animation:none!important}}
 
 html,body{height:100%;overflow:hidden}
 .behind{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--background)}

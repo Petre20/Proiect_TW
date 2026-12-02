@@ -181,7 +181,13 @@
 @keyframes sob{0%,100%{transform:none}20%{transform:translateY(2px) scale(1.02,.96)}40%{transform:translateY(-1px)}60%{transform:translateY(2px) scale(1.02,.96)}80%{transform:translateY(-1px)}}
 @keyframes cry{0%{opacity:0;translate:0 -4px;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;translate:0 24px}}
 
-@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart{animation:none!important}}
+.t-set{--fx:#7C6CFF}
+.cog{transform-box:fill-box;transform-origin:center}
+:is(.fx:hover,.fx.go) .t-set .cog{animation:cogturn .8s cubic-bezier(.3,.8,.3,1) both}
+:is(.fx:hover,.fx.go) .t-set .spark{animation-delay:.5s}
+@keyframes cogturn{0%{transform:none}55%{transform:rotate(52deg)}78%{transform:rotate(42deg)}100%{transform:rotate(45deg)}}
+
+@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart,.cog{animation:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
@@ -208,7 +214,7 @@
 <div class="app">
 <aside class="rail" aria-label="Sidebar"><a class="brand" href="dashboard.html"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#D8F45A"/><path d="M9 24V11M23 24V11M7 12.5h18M7 18.5h18" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round"/></svg>WellTrack</a><a class="nav" href="dashboard.html"><svg class="i" aria-hidden="true"><use href="#home"/></svg>Dashboard</a><a class="nav" href="activities.html"><svg class="i" aria-hidden="true"><use href="#activity"/></svg>Activities</a><a class="nav" href="habits.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#habit"/></svg>Habits</a><a class="nav" href="goals.html"><svg class="i" aria-hidden="true"><use href="#goal"/></svg>Goals</a><a class="nav" href="statistics.html"><svg class="i" aria-hidden="true"><use href="#stats"/></svg>Statistics</a><a class="nav" href="learn.html"><svg class="i" aria-hidden="true"><use href="#learn"/></svg>Learn</a><a class="nav" href="import.html"><svg class="i" aria-hidden="true"><use href="#transfer"/></svg>Import / Export</a>
 <a class="streak streak-rail" href="streak-history.html"><svg class="i" aria-hidden="true"><use href="#flame"/></svg>13<span class="sr"> day streak</span><span aria-hidden="true">day streak</span></a>
-<a class="me" href="profile.html"><span class="avatar" aria-hidden="true">AP</span>Ana Popescu</a></aside>
+<a class="me" href="settings.html"><span class="avatar" aria-hidden="true">AP</span>Ana Popescu</a></aside>
 <div class="main">
 <header class="topbar"><a class="brand" href="dashboard.html"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#D8F45A"/><path d="M9 24V11M23 24V11M7 12.5h18M7 18.5h18" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round"/></svg>WellTrack</a><span class="topright"><a class="streak" href="streak-history.html"><svg class="i" aria-hidden="true"><use href="#flame"/></svg>13<span class="sr"> day streak</span></a><a class="avatar" href="more.html" aria-label="Ana Popescu, account">AP</a></span></header>
 <main class="page" id="main"><div class="hb-wrap">
