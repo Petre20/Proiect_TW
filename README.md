@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="frontend/src/assets/brand/logo-mark-dark.png">
-    <img src="frontend/src/assets/brand/logo-mark.png" alt="WellTrack" width="160">
-  </picture>
+  <img src="frontend/src/assets/brand/logo-mark-dark.png" alt="WellTrack" width="160">
 </p>
 
 <h1 align="center">WellTrack</h1>
