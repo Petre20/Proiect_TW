@@ -321,5 +321,174 @@ def page_new(h):
     return h.shell("New goal", "goals", body, tabbar=False, head=head_html, script=js)
 
 
+CREATED_CSS = """
+html,body{height:100%;overflow:hidden}
+.behind{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--background)}
+.stage{position:fixed;inset:0;z-index:10;min-height:0;
+  transition:opacity .5s var(--ease),scale .5s var(--ease),filter .5s var(--ease),visibility 0s .5s}
+.stage.out{opacity:0;scale:1.05;filter:blur(8px);visibility:hidden;pointer-events:none}
+.top{justify-content:flex-end}
+.skip{appearance:none;min-height:48px;padding:0 1.1rem;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  color:var(--on-brand);font:700 .9375rem var(--font-ui);cursor:pointer;transition:background .2s var(--ease)}
+.skip:hover{background:rgba(255,255,255,.16)}
+.skip:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+
+.mid{margin:auto 0;display:grid;justify-items:center;padding-bottom:2rem}
+.medal{position:relative;width:min(50vw,190px);aspect-ratio:1;display:grid;place-items:center}
+.plate{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#EDFC9A,var(--volt) 58%);
+  box-shadow:0 8px 0 var(--volt-edge),0 30px 40px -14px rgba(0,0,0,.55)}
+.pulse{position:absolute;inset:0;border-radius:50%;border:3px solid var(--volt);opacity:0}
+.hs{position:relative;width:72%;aspect-ratio:1;rotate:-6deg}
+.hs .stk{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 0 rgba(15,61,46,.3))}
+
+.burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:calc(var(--w)/-2);top:calc(var(--w)/-2);width:var(--w);height:var(--w);background:var(--c);
+  translate:var(--x) var(--y);rotate:var(--rot)}
+.burst .sq{border-radius:3px}.burst .dot{border-radius:50%}
+.burst .bar{height:calc(var(--w)*.38);top:calc(var(--w)*-.19);border-radius:99px}
+.burst .pl{clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.burst .st{clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+
+h1.say{margin:1.6rem 0 0;display:grid;justify-items:center;font:800 clamp(2.25rem,12.2vw,3.6rem)/.95 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;position:relative;z-index:2}
+.say .w{display:block}
+.say .w.go{font-size:1.1em;color:var(--volt);rotate:-4deg;margin-top:.02em;text-shadow:0 .06em 0 var(--volt-edge),0 .14em .3em rgba(0,0,0,.35)}
+.say .l{display:inline-block}
+.say .w:not(.go){text-shadow:0 .06em 0 rgba(0,0,0,.28)}
+.say .o{transform-origin:50% 80%}
+
+.ticket{position:relative;margin-top:1.6rem;width:min(100%,320px);padding:1.1rem 1.4rem 0;border-radius:20px;background:var(--on-brand);color:var(--brand-ink);
+  rotate:-2deg;box-shadow:0 6px 0 #A9A596,0 26px 34px -10px rgba(0,0,0,.55)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:11px;width:9px;height:9px;border-radius:50%;background:#B9B5A4;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.ticket::before{left:12px}.ticket::after{right:12px}
+.gname{margin:.35rem 0 0;font:800 1.25rem/1.2 var(--font-display);letter-spacing:-.02em;text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.gmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem .9rem;margin:.9rem -1.4rem 0;padding:.7rem 1.4rem .8rem;border-top:3px dashed #D1CCBC;
+  font-weight:700;font-size:.9375rem;color:#4F5F57}
+.gmeta b{font:800 .9375rem var(--font-display);color:var(--brand-ink)}
+.more{margin:1.3rem 0 0;max-width:27ch;text-align:center;color:var(--on-brand-muted);font-size:1.0625rem;line-height:1.45;text-wrap:balance}
+.more b{display:block;margin-bottom:.15rem;font:800 1.25rem/1.2 var(--font-display);letter-spacing:-.02em;color:var(--on-brand)}
+.rays{position:absolute;left:50%;top:34%;width:190vmax;height:190vmax;translate:-50% -50%;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(rgba(216,244,90,.2) 0 6deg,transparent 6deg 12deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 9%,transparent 24%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 9%,transparent 24%)}
+.flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(60% 40% at 50% 34%,rgba(246,255,200,.9),rgba(216,244,90,.4) 50%,transparent 80%)}
+
+.timer{margin:auto 0 0;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.timer i{display:block;height:100%;border-radius:inherit;background:var(--volt);transform-origin:left;scale:.62 1}
+
+.replay{position:fixed;left:50%;bottom:1.25rem;z-index:20;translate:-50% 0}
+.replay[hidden]{display:none}
+
+.run .plate{animation:c-pop .6s var(--spring) .05s both}
+.run .hs{animation:c-stk .75s var(--spring) .12s both}
+.run .rays{animation:c-rays .9s var(--ease) .3s both,c-spin 28s linear .3s infinite}
+.run .flash{animation:c-flash .5s ease-out .36s both}
+.run .col{animation:c-shake .5s linear .36s both}
+.run .pulse{animation:c-pulse 1.1s ease-out .4s both}
+.run .pulse+.pulse{animation-delay:.62s}
+.run .burst i{animation:c-burst 1.7s cubic-bezier(.15,.7,.3,1) calc(.36s + var(--d)) both}
+.run .say .l{animation:c-letter .55s var(--spring) calc(.45s + var(--k)*.055s) both}
+.run .say .o{animation:c-letter .55s var(--spring) calc(.45s + var(--k)*.055s) both,c-wob 1s ease-in-out calc(1.3s + var(--k)*.09s) infinite}
+.run .ticket{animation:c-ticket .75s var(--spring) 1.25s both}
+.run .more{animation:c-fade .6s var(--ease) 1.7s both}
+.run .timer i{animation:c-drain var(--dur) linear both}
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes c-pop{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+@keyframes c-stk{from{translate:-190% 0;scale:1.25 .8;rotate:-24deg;opacity:0}60%{opacity:1}to{translate:0 0;scale:1;rotate:-6deg;opacity:1}}
+@keyframes c-rays{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@keyframes c-spin{to{rotate:360deg}}
+@keyframes c-flash{0%{opacity:0}18%{opacity:.7}100%{opacity:0}}
+@keyframes c-shake{0%,100%{translate:0 0}12%{translate:-7px 4px}27%{translate:6px -5px}42%{translate:-5px -3px}57%{translate:4px 4px}72%{translate:-2px 2px}87%{translate:1px -1px}}
+@keyframes c-wob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.16) translateY(-.03em)}}
+@keyframes c-pulse{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.85}}
+@keyframes c-burst{0%{opacity:0;translate:0 0;scale:.3;rotate:0deg}10%{opacity:1}
+  55%{opacity:1;translate:var(--x) var(--y);scale:1;rotate:var(--rot)}
+  100%{opacity:0;translate:var(--x) calc(var(--y) + 44px);scale:.8;rotate:calc(var(--rot)*1.5)}}
+@keyframes c-letter{from{opacity:0;translate:0 .7em;scale:.3;rotate:-14deg}}
+@keyframes c-ticket{from{opacity:0;translate:0 -44px;rotate:-9deg;scale:.92}}
+@keyframes c-fade{from{opacity:0;translate:0 8px}}
+@keyframes c-drain{from{scale:1 1}to{scale:0 1}}
+
+@media (prefers-reduced-motion:reduce){
+  .run *{animation:none!important}
+  .burst,.rays,.flash{display:none}
+  .stage{transition:opacity .3s linear,visibility 0s .3s}
+  .stage.out{scale:1;filter:none}
+}
+@media (max-height:700px){.medal{width:150px}h1.say{margin-top:1rem}.ticket{margin-top:1rem}.more{margin-top:.9rem}}
+"""
+
+CREATED_JS = """<script>
+(function(){
+var st=document.getElementById('stage'),rp=document.getElementById('replay'),skip=document.getElementById('skip'),stk=document.getElementById('stk'),
+  still=/still/.test(location.hash+location.search),DUR=3800,t1,t2,n=0,cheer=document.getElementById('cheer'),rest=document.getElementById('rest'),
+  LINES=[['The hardest step is done.','You started something. From here it is one session at a time.'],['Starting is the hard part.','You just did it. Keep that feeling going.'],['You showed up for yourself.','A goal on paper is already a step ahead of yesterday.']];
+st.style.setProperty('--dur',DUR+'ms');
+function end(){clearTimeout(t1);clearTimeout(t2);st.classList.add('out');rp.hidden=false}
+function play(){
+  clearTimeout(t1);clearTimeout(t2);
+  var m=LINES[n++%LINES.length];cheer.textContent=m[0];rest.textContent=m[1];
+  rp.hidden=true;stk.classList.remove('go');st.classList.remove('out','run');void st.offsetWidth;st.classList.add('run');
+  t2=setTimeout(function(){stk.classList.add('go')},700);
+  t1=setTimeout(end,DUR);skip.focus({preventScroll:true})}
+st.addEventListener('click',end);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')end()});
+rp.addEventListener('click',play);
+if(still){stk.classList.add('go')}else{play()}
+})();
+</script>"""
+
+BURST = [("#D8F45A", "sq"), ("#FFC23D", "dot"), ("#FF9A4D", "pl"), ("#F7F5EF", "st"), ("#D8F45A", "bar"), ("#FFC23D", "st"),
+         ("#FF9A4D", "sq"), ("#F7F5EF", "dot"), ("#D8F45A", "pl"), ("#FFC23D", "bar"), ("#FF9A4D", "st"), ("#F7F5EF", "sq")]
+
+
+def burst():
+    import math
+    out = []
+    n = len(BURST) * 2
+    for k in range(n):
+        colour, shape = BURST[k % len(BURST)]
+        a = math.radians(-90 + k * 360 / n + (6 if k % 2 else -5))
+        r = (125, 175, 230)[k % 3]
+        w = (20, 14, 17, 12)[k % 4]
+        out.append(f'<i class="{shape}" style="--c:{colour};--w:{w}px;--x:{r * math.cos(a):.0f}px;--y:{r * math.sin(a):.0f}px;'
+                   f'--rot:{(-1) ** k * (60 + k * 17)}deg;--d:{k % 6 * .03:.3f}s"></i>')
+    return "".join(out)
+
+
+def page_created(name="Run 20 km a week", target="20", unit="km", period="Every week", art="run"):
+    esc = name.replace("&", "&amp;").replace("<", "&lt;")
+    k = 0
+    words = ""
+    for w, cls in (("Let's", ""), ("Gooooo!", " go")):
+        letters = ""
+        for ch in w:
+            letters += f'<span class="l{" o" if ch == "o" else ""}" style="--k:{k}">{ch}</span>'
+            k += 1
+        words += f'<span class="w{cls}">{letters}</span>'
+    label = "Let's go!"
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2E22"><title>Goal created · WellTrack</title>
+<script>document.documentElement.dataset.theme="light"</script>
+<link rel="stylesheet" href="globals.css"><link rel="stylesheet" href="stage.css">
+<style>{L.FX_CSS}{CREATED_CSS}</style></head><body>
+<iframe class="behind" src="goals.html" title="Goals" tabindex="-1" aria-hidden="true"></iframe>
+<main class="stage" id="stage"><div class="rays" aria-hidden="true"></div><div class="flash" aria-hidden="true"></div><div class="col">
+<header class="top"><button type="button" class="skip" id="skip">Skip</button></header>
+<div class="mid">
+<div class="medal" aria-hidden="true"><div class="plate"></div><div class="pulse"></div><div class="pulse"></div>
+<div class="hs" id="stk">{HS.art(art, True)}</div><div class="burst">{burst()}</div></div>
+<h1 class="say" id="t" aria-label="{label}"><span aria-hidden="true" style="display:contents">{words}</span></h1>
+<div class="ticket" role="group" aria-label="New goal"><h2 class="gname">{esc}</h2>
+<div class="gmeta"><span><b>0</b> of {target} {unit}</span><span>{period}</span></div></div>
+<p class="more"><b id="cheer">The hardest step is done.</b><span id="rest">You started something. From here it is one session at a time.</span></p></div>
+<div class="timer" aria-hidden="true"><i></i></div>
+<p class="sr" role="status">Goal created: {esc}</p>
+</div></main>
+<button type="button" class="btn sm replay" id="replay" hidden>Replay</button>
+{CREATED_JS}</body></html>"""
+
+
 def make_pages(h):
-    return {"goal-new": page_new(h)}
+    return {"goal-new": page_new(h), "goal-created": page_created()}
