@@ -18,6 +18,7 @@ from app.routers.activities import router as activities_router
 from app.routers.users import router as users_router
 from app.routers.habits import router as habits_router
 from app.routers.goals import router as goals_router
+from app.routers.streaks import router as streaks_router
 
 
 async def validation_error(request: Request, exception: RequestValidationError) -> JSONResponse:
@@ -60,6 +61,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(users_router)
     application.include_router(habits_router)
     application.include_router(goals_router)
+    application.include_router(streaks_router)
     application.add_exception_handler(RequestValidationError, validation_error)
     application.add_api_route("/api/health", health, methods=["GET"], tags=["Health"])
     return application

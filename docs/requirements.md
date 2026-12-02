@@ -72,3 +72,13 @@ Cerintele nefunctionale descriu calitatea aplicatiei si conditiile in care aceas
 - Starea obiectivului si starea obiceiului raman independente. Dezactivarea nu ingheata progresul si nu sterge istoricul. Dashboard-ul va selecta obiective active si aflate in intervalul lor de valabilitate.
 - Toata configuratia poate fi modificata, cu recalculare dupa noile reguli, fara versiuni istorice. Realizarile vechi ale unui obicei se numara dupa data lor, chiar daca programul sau starea s-a schimbat.
 - Mai multe obiective pot urmari aceeasi sursa. Stergerea unui obiectiv nu sterge datele sursa. Un tip de activitate utilizat de activitati sau obiective, inclusiv inactive, nu poate fi sters (`409`).
+
+## 8. Reguli stabilite pentru streak-ul general
+
+- O zi calendaristica este activa daca exista cel putin o activitate proprie efectuata in acea zi sau o bifare a unui obicei propriu pentru acea zi. Se folosesc `activity_date` si `completion_date`, nu `created_at`.
+- Mai multe activitati/bifari in aceeasi zi conteaza o singura data. Nu este necesara completarea tuturor obiceiurilor; o activitate fara durata sau distanta conteaza si ea.
+- Seria curenta reprezinta zile calendaristice consecutive active, terminate astazi sau ieri. Astazi poate fi inca necompletata. Daca ultima zi activa este anterioara zilei de ieri, seria curenta este zero.
+- Recordul reprezinta cea mai lunga serie de zile consecutive active din istoricul disponibil. Fara date, ambele valori sunt zero. Datele viitoare sunt excluse.
+- Calculul foloseste data curenta in `Europe/Bucharest` si se reface la cerere. Introducerea retroactiva, modificarea, stergerea sau debifarea datelor poate schimba atat seria curenta, cat si recordul; acesta nu este un premiu pastrat separat.
+- Bifarile istorice ale obiceiurilor inactive raman eligibile, inclusiv dupa modificarea programarii sau a datei de inceput. Nu se calculeaza streak-uri individuale pe obicei in aceasta etapa.
+- Valorile vor putea fi incluse in Dashboard prin refolosirea serviciului de calcul. Nu se adauga tabele sau migratii.

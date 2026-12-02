@@ -537,6 +537,10 @@ Perioadele folosesc `Europe/Bucharest`: ziua calendaristica, saptamana luni-dumi
 
 ### 2.7.5. Dashboard si statistici
 
+**Streak general implementat:** `GET /api/streaks`, disponibil numai utilizatorului autentificat, returneaza `current_days`, `longest_days` si `as_of_date` (data evaluarii in `Europe/Bucharest`). Nu primeste un ID de utilizator; proprietarul este determinat din sesiune. Raspunde `200` inclusiv pentru istoricul gol (valorile sunt zero) si `401` fara sesiune valida. Raspunsul foloseste `Cache-Control: no-store`.
+
+O zi conteaza o singura data daca are cel putin o activitate sau o bifare proprie, dupa data efectuarii. Se pastreaza seria curenta daca ultima zi activa este ieri; o zi trecuta fara date intrerupe seria. Recordul este cea mai lunga serie din istoricul disponibil. Datele viitoare sunt excluse; istoricul obiceiurilor inactive ramane inclus. Rezultatele se recalculeaza dupa modificari sau stergeri. Calculul este reutilizabil pentru viitorul endpoint de Dashboard, fara tabela separata. Regulile complete sunt in `requirements.md`, sectiunea 8.
+
 | Metoda | Endpoint | Descriere | Acces |
 |---|---|---|---|
 | `GET` | `/dashboard` | Returneaza un rezumat cu activitatile recente, obiceiurile programate pentru ziua curenta si progresul obiectivelor active. | Utilizator autentificat |

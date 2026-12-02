@@ -101,6 +101,10 @@ Implementarea include modelul `Goal`, migratia `0008` dupa `0007`, schemele de c
 
 Perioadele calendaristice, unitatile, modificarea configuratiei si starile independente sunt descrise in `requirements.md`, sectiunea 7. Testele folosesc o baza SQLite izolata pentru API, integritate si agregari, plus cazuri pentru limite de saptamana/luna/an si ani bisecti. SQL-ul migratiei este verificat offline pentru PostgreSQL; aplicarea pe Neon ramane un pas manual, urmat de `alembic current`, `alembic check` si verificare in Swagger.
 
+### 4.3. Streak general, inaintea Dashboard-ului
+
+Serviciul calculeaza seria curenta si recordul din reuniunea zilelor activitatilor si bifarilor proprii. `GET /api/streaks` expune rezultatele pentru integrarea cu frontend-ul. Dashboard-ul va refolosi acelasi serviciu, cu aceeasi data de evaluare. Nu exista migratie sau persistenta separata a recordului. Testele izolate verifica sursele combinate, duplicatele, zilele lipsa, completarile retroactive, istoricul obiceiurilor inactive, izolarea intre conturi si limitele calendaristice.
+
 ## 5. Prioritizarea activităților
 
 Prioritățile urmează clasificarea din `requirements.md`.
