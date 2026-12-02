@@ -1,21 +1,14 @@
-import { Play, Plus, Trophy } from 'lucide-react'
+import { Play, Plus } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
 import { usePlayEffect } from '@/components/stickers/use-play-effect'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { ctaFor, type CardState, type GoalCard } from '../lib/cards'
+import { ctaFor, type GoalCard } from '../lib/cards'
 import { formatNumber, UNITS } from '../lib/draft'
+import { GoalChip } from './GoalChip'
 import { GoalMenu } from './GoalMenu'
 import { GoalRing } from './GoalRing'
-
-const CHIP: Record<CardState, string> = {
-  going: 'bg-muted text-muted-foreground',
-  risk: 'bg-warm-soft text-warm-soft-text',
-  soon: 'bg-muted text-muted-foreground',
-  ended: 'bg-muted text-muted-foreground',
-  done: 'bg-sun text-sun-foreground',
-}
 
 type Props = {
   card: GoalCard
@@ -62,12 +55,7 @@ export function GoalCardView({ card, onToggle, onDelete }: Props) {
             {' / '}
             {formatNumber(card.target)} {UNITS[goal.target_unit].short}
           </p>
-          {!paused && (
-            <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-bold wrap-anywhere', CHIP[state])}>
-              {state === 'done' && <Trophy aria-hidden="true" className="size-4 shrink-0" />}
-              {card.chip}
-            </span>
-          )}
+          {!paused && <GoalChip card={card} />}
           <p className="text-sm font-semibold text-muted-foreground wrap-anywhere">
             {paused ? 'Paused · off your dashboard' : card.when}
           </p>

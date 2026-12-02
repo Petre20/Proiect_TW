@@ -6,8 +6,11 @@ import { Link, useNavigate } from 'react-router'
 import { ErrorPanel } from '@/components/ErrorPanel'
 import { FormError } from '@/components/form/FormError'
 import { Button } from '@/components/ui/button'
+import type { ReachedState } from '@/features/goals/lib/reached'
+import { useReachedGoals } from '@/features/goals/use-reached-goals'
 import { useQueryParams } from '@/hooks/use-query-params'
 import { addDays, startOfWeek, toIso } from '@/lib/dates'
+import { formatMinutes } from '@/lib/format'
 import { ActivityFields } from './components/ActivityFields'
 import { LogStage } from './components/LogStage'
 import { TypePicker } from './components/TypePicker'
@@ -23,6 +26,7 @@ import { useActivityForm } from './use-activity-form'
 function LogForm({ types, week, today }: { types: ActivityType[]; week: Activity[]; today: Date }) {
   const navigate = useNavigate()
   const create = useCreateActivity()
+  const { watch, reached } = useReachedGoals()
   const [error, setError] = useState<string | null>(null)
   const { getInt } = useQueryParams()
   const asked = types.find((t) => t.id === getInt('type'))
@@ -38,8 +42,17 @@ function LogForm({ types, week, today }: { types: ActivityType[]; week: Activity
   const save = form.handleSubmit(async (values) => {
     setError(null)
     try {
-      await create.mutateAsync(toInput(values, typeName))
-      navigate('/activities')
+      const input = toInput(values, typeName)
+      const watched = await watch(input.activity_type_id)
+      await create.mutateAsync(input)
+      const goals = await reached(watched, types)
+      if (goals.length === 0) {
+        navigate('/activities')
+        return
+      }
+      const amount = input.distance_km ? `${input.distance_km} km` : formatMinutes(input.duration_minutes ?? 0)
+      const state: ReachedState = { goals, what: `${amount} ${typeName.toLowerCase()} session` }
+      navigate('/goals/reached', { replace: true, state })
     } catch (e) {
       setError(errorMessage(e))
     }
