@@ -8,6 +8,7 @@ import { ThemeToggle } from '@/components/brand/ThemeToggle'
 import { AuthModal } from '@/features/auth/components/AuthModal'
 import { LogoutButton } from '@/features/auth/components/LogoutButton'
 import { meQuery } from '@/features/auth/queries'
+import { useHideOnScroll } from '@/hooks/use-hide-on-scroll'
 import { cn } from '@/lib/utils'
 
 export function RootLayout() {
@@ -49,6 +50,7 @@ const railLink = ({ isActive }: { isActive: boolean }) =>
 
 export function AppLayout() {
   const { data: user } = useQuery(meQuery)
+  const hideNav = useHideOnScroll()
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-1 bg-brand-ink p-4 text-on-brand lg:flex" aria-label="Sidebar">
@@ -81,7 +83,10 @@ export function AppLayout() {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-2.5 bottom-2.5 z-20 grid grid-cols-5 items-center rounded-[30px] border border-white/15 bg-brand-ink/80 px-1 backdrop-blur-xl lg:hidden"
+        className={cn(
+          'fixed inset-x-2.5 bottom-2.5 z-20 grid grid-cols-5 items-center rounded-[30px] border border-white/15 bg-brand-ink/80 px-1 backdrop-blur-xl transition-transform duration-300 motion-reduce:transition-none lg:hidden',
+          hideNav && 'translate-y-[calc(100%+4rem)]',
+        )}
       >
         {TABS.map((t, i) =>
           t ? (
