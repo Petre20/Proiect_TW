@@ -467,6 +467,87 @@ FX.update({
     "screen": ("", '<circle class="pls" cx="48" cy="48" r="12"/><g transform="rotate(-6 48 48)"><path class="flash" d="M29 18H67V78H29Z"/></g>'),
 })
 
+# ---------------------------------------------------------------- page stickers, for beside a screen's heading
+
+def art_act(c="#FF7A3D"):
+    return [
+        group(None, fill("M39 7H57Q60 7 60 10V16H36V10Q36 7 39 7Z", CREAM, 2.8), cls="crown"),
+        fill("M43 16H53V25H43Z", "#CBD5D1", 2.6),
+        fill(circ(48, 58, 31), c),
+        fill(circ(48, 58, 23), "#FFF8E4", 2.6),
+        flat("M48 58V38A20 20 0 0 1 65.3 48Z", VOLT, .95),
+        detail("M48 38V42M48 74V78M28 58H32M64 58H68", INK, 2.4, .55),
+        group(None, line("M48 58L63 49", "#FF4B3A", 3.2), cls="shand"),
+        fill(circ(48, 58, 3.6), "#FF4B3A", 2.2),
+        detail("M23 50Q25 42 32 36", "#fff", 3.4, .6),
+    ]
+
+
+def art_hab(c="#34D3A3"):
+    cells = []
+    for y, done in ((47, 4), (60, 2), (73, 0)):
+        for i, x in enumerate((28, 41, 55, 68)):
+            if y == 73 and i > 1:
+                continue
+            cells.append(fill(circ(x, y, 4.4), c, 2) if i < done else detail(circ(x, y, 4.2), INK, 2, .35))
+    return [
+        fill("M20 20H76Q82 20 82 26V78Q82 84 76 84H20Q14 84 14 78V26Q14 20 20 20Z", "#FFF8E4"),
+        fill("M14 26Q14 20 20 20H76Q82 20 82 26V37H14Z", c),
+        detail("M20 31H44", "#fff", 3, .6),
+        line("M31 11V26", "#fff", 5), line("M65 11V26", "#fff", 5),
+        *cells,
+        group(None, fill(circ(66, 71, 15.5), VOLT, 3), detail("M58.5 71.5L64.5 77.5L75 64.5", INK, 5), cls="chk"),
+    ]
+
+
+def art_goal(c="#F0463C"):
+    return [
+        fill(circ(46, 54, 32), c),
+        fill(circ(46, 54, 23), CREAM, 2.6),
+        fill(circ(46, 54, 14.5), c, 2.6),
+        fill(circ(46, 54, 6.5), VOLT, 2.6),
+        detail("M22 40Q26 31 35 26", "#fff", 3.4, .6),
+        group("translate(46 54) rotate(-45)",
+              group(None, line("M0 0H36", "#CBD5D1", 4.2),
+                    fill("M27 0L35 -9.5H49L42 0L49 9.5H35Z", "#FFC23D", 2.6),
+                    detail("M36 -5.2H44", "#fff", 2.2, .7), cls="dart")),
+    ]
+
+
+def art_sadgoal(c="#F0463C"):
+    tear = "#7FD3FF"
+    return [
+        fill(circ(46, 50, 34), c),
+        fill(circ(46, 50, 25), CREAM, 2.6),
+        detail("M20 36Q24 26 34 21", "#fff", 3.4, .6),
+        fill(ell(37, 47, 3.4, 4.6), INK, 1),
+        fill(ell(55, 47, 3.4, 4.6), INK, 1),
+        flat(circ(38.3, 45.4, 1.3), "#fff"),
+        flat(circ(56.3, 45.4, 1.3), "#fff"),
+        detail("M30.5 41.5L42 37.5", INK, 3),
+        detail("M61.5 41.5L50 37.5", INK, 3),
+        fill("M34 54Q30 60.5 34 64Q38 60.5 34 54Z", tear, 2),
+        fill("M58 54Q54 60.5 58 64Q62 60.5 58 54Z", tear, 2),
+        detail("M38 67Q46 60 54 67", INK, 3.4),
+        group("translate(80 22) rotate(62)",
+              line("M0 0H-17", "#CBD5D1", 4.2),
+              fill("M-17 0L-25 -9H-38L-32 0L-38 9H-25Z", "#FFC23D", 2.6)),
+    ]
+
+
+PAGES = [
+    ("act", "Activities", art_act, "#FF7A3D", "#FFE6D6", "#7A3008", "the hand sweeps, the crown clicks"),
+    ("hab", "Habits", art_hab, "#34D3A3", "#D5F7EA", "#0B5B43", "the check stamps down"),
+    ("goal", "Goals", art_goal, "#F0463C", "#FFE0DE", "#7A1D17", "a dart thunks into the bullseye"),
+    ("sad", "Sad goal", art_sadgoal, "#F0463C", "#FFE0DE", "#7A1D17", "it sobs, tears roll down"),
+]
+FX.update({
+    "act": ("", sparks([(12, 34, 5.5), (86, 28, 5), (89, 66, 4)])),
+    "hab": ("", sparks([(9, 52, 4.5), (88, 12, 5), (91, 54, 4)])),
+    "goal": ('<circle class="ring r1" cx="46" cy="54" r="26"/>', sparks([(10, 24, 5), (88, 66, 4.5), (14, 86, 4)])),
+    "sad": ("", "".join(f'<circle class="tear k{i + 1}" cx="{x}" cy="{y}" r="2.6"/>' for i, (x, y) in enumerate([(34, 62), (58, 62), (34, 66), (58, 66)]))),
+})
+
 CSS = """
 body{padding:0}
 :root{--spring:cubic-bezier(.34,1.56,.64,1)}
@@ -502,6 +583,18 @@ body{padding:0}
 .pk[aria-pressed=true] .stk{scale:1.1;rotate:-6deg}
 .small-row{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}
 .small-row .stk{width:40px;height:40px}.small-row .stk.s28{width:28px;height:28px}
+
+/* ---- the stickers beside a heading ---- */
+.heads{display:grid;gap:1.4rem}
+.ph{display:flex;align-items:center;gap:1.1rem;padding:.6rem .8rem;border-radius:var(--r-lg);cursor:pointer;width:fit-content;max-width:100%}
+.ph .stk{width:76px;height:76px;flex:none;--tilt:-6deg}
+.ph:hover .stk,.ph.go .stk{rotate:0deg;scale:1.08}
+.ph h1{font:800 2.25rem/1.05 var(--font-display);letter-spacing:-.02em}
+.ph p{color:var(--muted-foreground);margin-top:.3rem}
+.ph.sm{gap:.75rem;padding:.4rem .5rem}
+.ph.sm .stk{width:48px;height:48px}
+.ph.sm h1{font-size:1.625rem}.ph.sm p{font-size:.9375rem;margin-top:.15rem}
+.phone{width:min(100%,360px);padding:.8rem;background:var(--card);border:2px solid var(--border);border-radius:var(--r-lg);display:grid;gap:.4rem}
 
 /* ---- select effects: art layers are .fxb (behind) and .fxf (in front); .body is the sticker itself ---- */
 .fxb,.fxf{pointer-events:none}
@@ -645,13 +738,50 @@ body{padding:0}
 @keyframes flash{0%{opacity:.9}100%{opacity:0}}
 @keyframes pwr{0%{transform:none}40%{transform:scale(1.35)}100%{transform:none}}
 
-@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr{animation:none!important}}
+/* ---- page stickers: Activities, Habits, Goals ---- */
+.t-act{--fx:#FF7A3D}.t-hab{--fx:#1FA37E}.t-goal{--fx:#F0463C}
+.shand{transform-box:view-box;transform-origin:48px 58px}
+.crown,.chk,.dart{transform-box:fill-box;transform-origin:center}
+.t-act .body{transform-origin:48px 58px}
+@GO .t-act .crown{animation:press .4s ease-out both}
+@GO .t-act .shand{animation:sweepfull 1s cubic-bezier(.3,.7,.2,1) .15s both}
+@GO .t-act .body{animation:pop .5s var(--ease) 1s both}
+@GO .t-act .spark{animation-delay:1s}
+@keyframes press{0%{transform:none}45%{transform:translateY(5px)}100%{transform:none}}
+@keyframes sweepfull{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:none}40%{transform:scale(1.07)}100%{transform:none}}
+
+.chk{opacity:1}
+@GO .t-hab .chk{animation:stamp .6s cubic-bezier(.3,1.4,.5,1) both}
+@GO .t-hab .body{animation:thud .5s ease-out .22s both}
+@GO .t-hab .spark{animation-delay:.3s}
+@keyframes stamp{0%{opacity:0;transform:scale(2.1) rotate(-14deg)}55%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:none}}
+@keyframes thud{0%{transform:none}35%{transform:translateY(2px) scale(1.02,.98)}100%{transform:none}}
+
+.t-goal .body{transform-origin:46px 54px}
+@GO .t-goal .dart{animation:fling .75s cubic-bezier(.2,.8,.3,1) both}
+@GO .t-goal .body{animation:thunk .9s ease-out both}
+@GO .t-goal .ring{animation-delay:.42s}
+@GO .t-goal .spark.s1{animation-delay:.45s}@GO .t-goal .spark.s2{animation-delay:.55s}@GO .t-goal .spark.s3{animation-delay:.65s}
+@keyframes fling{0%{opacity:0;transform:translate(30px,-30px)}25%{opacity:1}55%{transform:translate(-3px,3px)}70%{transform:translate(1px,-1px)}100%{opacity:1;transform:none}}
+@keyframes thunk{0%,45%{transform:none}55%{transform:rotate(-4deg) scale(.97)}75%{transform:rotate(2deg)}100%{transform:none}}
+
+.t-sad{--fx:#29B6F6}
+.t-sad .body{transform-origin:46px 50px}
+.tear{transform-box:fill-box;transform-origin:center;opacity:0;fill:#7FD3FF;stroke:var(--fx);stroke-width:1.6}
+@GO .t-sad .body{animation:sob 1s ease-in-out both}
+@GO .t-sad .tear{animation:cry 1s ease-in both}
+@GO .t-sad .tear.k2{animation-delay:.12s}@GO .t-sad .tear.k3{animation-delay:.45s}@GO .t-sad .tear.k4{animation-delay:.57s}
+@keyframes sob{0%,100%{transform:none}20%{transform:translateY(2px) scale(1.02,.96)}40%{transform:translateY(-1px)}60%{transform:translateY(2px) scale(1.02,.96)}80%{transform:translateY(-1px)}}
+@keyframes cry{0%{opacity:0;translate:0 -4px;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;translate:0 24px}}
+
+@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart{animation:none!important}}
 """.replace("@GO", ":is(.tile:hover,.tile.go,.pk[aria-pressed=true])")
 
 JS = """<script>
 (function(){
 function replay(t){t.classList.remove('go');void t.offsetWidth;t.classList.add('go');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('go')},1600)}
-var tiles=document.querySelectorAll('.tile');
+var tiles=document.querySelectorAll('.tile,.ph');
 tiles.forEach(function(t){t.addEventListener('click',function(){replay(t)})});
 var all=document.getElementById('playall');if(all)all.addEventListener('click',function(){tiles.forEach(replay)});
 document.querySelectorAll('.picker').forEach(function(p){p.addEventListener('click',function(e){
@@ -684,6 +814,15 @@ def picker(selected=0):
     return f'<div class="picker" role="group" aria-label="Type">{out}</div>'
 
 
+SUBS = {"act": "Every session you have logged.", "hab": "Tap a day to tick it off.", "goal": "What you are aiming for."}
+
+
+def heads(small=False):
+    return "".join(
+        f'<div class="ph{" sm" if small else ""}" role="group" aria-label="{t[1]}">{art_of(t)}<div><h1>{t[1]}</h1><p>{SUBS[t[0]]}</p></div></div>'
+        for t in PAGES)
+
+
 def sheet():
     big = "".join(tile(t) for t in TYPES)
     habits = "".join(tile(t) for t in HABITS)
@@ -693,12 +832,14 @@ def sheet():
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F3D2E"><title>Stickers · WellTrack</title>
-<script src="theme.js"></script><link rel="stylesheet" href="globals.css"><style>{CSS}</style></head><body>
+<script src="theme.js"></script><link rel="stylesheet" href="globals.css"><style>{CSS.replace(":is(.tile:hover,.tile.go,.pk[aria-pressed=true])", ":is(.tile:hover,.tile.go,.pk[aria-pressed=true],.ph:hover,.ph.go)")}</style></head><body>
 <main class="sheet">
 <header><div class="head-row"><div><span class="tag">Sticker set</span><h1>Stickers</h1></div><button class="btn sm" id="playall" type="button">Play all effects</button></div>
 <p>Die-cut objects drawn as SVG: six activity types and thirteen habits. Each has its own select effect: hover or click a tile, or press a picker button. Flip the theme to check dark mode.</p></header>
 <section class="sec big" aria-labelledby="a"><h2 id="a">Activity types</h2><p>Chunky ink outline, flat fill in each type's colour, white cut border, hard shadow, a slight tilt. The effect plays once on select and stays out of the way.</p><div class="grid">{big}</div></section>
 <section class="sec big" aria-labelledby="h"><h2 id="h">Habits</h2><p>Same drawing system, so a habit row and an activity row look like one product. Effects would play when the habit is ticked.</p><div class="grid">{habits}</div></section>
+<section class="sec" aria-labelledby="p"><h2 id="p">Page stickers</h2><p>One per screen, beside the title: Activities, Habits, Goals. Same ink outline, die-cut border and hard shadow as the rest. Hover or click a heading to play it.</p>
+<div class="row"><div class="heads">{heads()}</div><div class="phone">{heads(True)}</div></div></section>
 <section class="sec" aria-labelledby="c"><h2 id="c">In the type picker, at phone width</h2><p>Press a tile: it lifts, its sticker swells and its effect plays.</p>
 <div class="row"><div class="col">{picker()}</div></div></section>
 <section class="sec" aria-labelledby="d"><h2 id="d">Even smaller</h2><p>List rows, habit rows and the dashboard recent list would use 40 and 28 px.</p>
@@ -712,6 +853,6 @@ if __name__ == "__main__":
     here = Path(__file__).parent
     (here / "stickers.html").write_text(sheet(), encoding="utf-8")
     ASSETS.mkdir(parents=True, exist_ok=True)
-    for t in TYPES + HABITS:
+    for t in TYPES + HABITS + PAGES:
         (ASSETS / f"{t[1].lower().replace(' ', '-')}.svg").write_text(standalone(t), encoding="utf-8")
-    print("wrote stickers.html and", len(TYPES + HABITS), "svgs to", ASSETS)
+    print("wrote stickers.html and", len(TYPES + HABITS + PAGES), "svgs to", ASSETS)

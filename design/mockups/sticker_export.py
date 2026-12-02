@@ -44,6 +44,7 @@ def art_entry(t):
 def data_file():
     groups = [("ACTIVITY_STICKER_KEYS", S.TYPES), ("HABIT_STICKER_KEYS", S.HABITS)]
     entries = "\n".join(art_entry(t) for _, ts in groups for t in ts)
+    pages = "\n".join(art_entry(t) for t in S.PAGES)
     keys = "\n".join(
         f"export const {const} = [{', '.join(ts_string(slug(t[1])) for t in ts)}] as const" for const, ts in groups)
     return (
@@ -52,7 +53,9 @@ def data_file():
         "  back: string\n  body: string\n  front: string\n}\n\n"
         f"export const STICKER_ART = {{\n{entries}\n}} as const satisfies Record<string, StickerArt>\n\n"
         "export type StickerKey = keyof typeof STICKER_ART\n"
-        f"{keys}\n"
+        f"{keys}\n\n"
+        f"export const PAGE_STICKER_ART = {{\n{pages}\n}} as const satisfies Record<string, StickerArt>\n\n"
+        "export type PageStickerKey = keyof typeof PAGE_STICKER_ART\n"
     )
 
 
@@ -63,9 +66,10 @@ def effects_file():
     css = css.replace(hook[0], ":is([data-fx]:hover,[data-fx]:has(:focus-visible),[data-fx][data-go],[data-fx][aria-pressed=true])")
     assert ".stk,.pk{transition:none}" in css, "the reduced-motion rule changed in stickers.py"
     css = css.replace(".stk,.pk{transition:none}", ".sticker{transition:none!important}")
-    raw = "".join("".join(S.FX[t[0]]) + S.cut_pass(t[2](t[3])) + S.front_pass(t[2](t[3])) for t in S.TYPES + S.HABITS)
+    every = S.TYPES + S.HABITS + S.PAGES
+    raw = "".join("".join(S.FX[t[0]]) + S.cut_pass(t[2](t[3])) + S.front_pass(t[2](t[3])) for t in every)
     names = {c for cls in re.findall(r'class="([^"]*)"', raw) for c in cls.split()}
-    names |= {"fxb", "fxf", "body"} | {f"t-{t[0]}" for t in S.TYPES + S.HABITS}
+    names |= {"fxb", "fxf", "body"} | {f"t-{t[0]}" for t in every}
     for n in sorted(names, key=len, reverse=True):
         css = re.sub(r"\." + re.escape(n) + r"(?![\w-])", "." + PREFIX + n, css)
     stray = [m for m in re.findall(r"\.([a-z][\w-]*)", css) if not m.startswith(PREFIX) and m != "sticker"]

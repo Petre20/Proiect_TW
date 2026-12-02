@@ -214,28 +214,6 @@ def habits():
     return shell("Habits", "habits", body, head=css)
 
 
-def goals():
-    def goal(title, a, b, unit, pct, status, reached=False):
-        chip = (f'<span class="chip" style="background:var(--sun);color:var(--sun-foreground)">{ico("trophy").replace("class=\"i\"", "class=\"i\" style=\"width:15px;height:15px\"")}Reached</span>' if reached
-                else f'<span class="chip c-wlk">{status}</span>')
-        return (f'<article class="card" style="display:grid;gap:.7rem"><div style="display:flex;justify-content:space-between;gap:.6rem;align-items:start"><h3>{title}</h3>{chip}</div>'
-                f'<div><span class="num" style="font:800 1.75rem var(--font-display)">{a}</span><span class="muted num"> / {b} {unit}</span></div>'
-                f'<div class="bar {"volt" if reached else ""}" role="progressbar" aria-valuenow="{pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:{pct}%"></i></div></article>')
-    form = f"""<aside class="sheet" aria-labelledby="gh"><h2 id="gh">New goal</h2>
-<div class="field"><label for="gn">Name</label><input class="input" id="gn" value="Swim 4 hours in December"></div>
-<div class="field"><label for="ga">Counts</label><select class="input" id="ga"><option>Swimming</option><option>Running</option><option>Any activity</option></select></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><div class="field"><label for="gt">Target</label><input class="input num" id="gt" value="4"></div><div class="field"><label for="gu">Unit</label><select class="input" id="gu"><option>hours</option><option>km</option><option>sessions</option></select></div></div>
-<div class="field"><label id="gp">Period</label><div class="seg" role="group" aria-labelledby="gp"><button aria-pressed="false">Weekly</button><button aria-pressed="true">Monthly</button><button aria-pressed="false">Custom</button></div></div>
-<button class="btn go block" style="margin-top:.4rem">Create goal</button></aside>"""
-    body = f"""<main class="page" id="main">
-<div class="pagehead"><div><h1>Goals</h1><p>1 reached this week. Two in progress.</p></div><a class="btn sm" href="goal-new.html">{ico("plus")}New goal</a></div>
-<div class="seg" role="tablist" aria-label="Filter goals" style="max-width:420px"><button role="tab" aria-selected="true">Active</button><button role="tab" aria-selected="false">Completed</button><button role="tab" aria-selected="false">All</button></div>
-<div class="cols sidepanel"><div style="display:grid;gap:1rem">
-{goal("Active 150 min a week", "214", "150", "min", 100, "", True)}{goal("Run 30 km in November", "15.1", "30", "km", 50, "Behind: 2 runs to catch up")}{goal("Yoga 8 times", "5", "8", "sessions", 62, "On pace")}
-</div><div id="ng">{form}</div></div></main>"""
-    return shell("Goals", "goals", body)
-
-
 def statistics():
     kinds = [("Running", "c-run", 38, "3 h 20 min"), ("Cycling", "c-cyc", 26, "2 h 15 min"), ("Gym", "c-gym", 20, "1 h 45 min"), ("Swimming", "c-swm", 10, "50 min"), ("Yoga", "c-yog", 6, "30 min")]
     krows = "".join(f'<div style="display:grid;gap:.35rem"><div style="display:flex;justify-content:space-between"><span class="chip {c}">{k}</span><span class="num muted small">{t}</span></div><div class="bar"><i style="width:{p * 2}%"></i></div></div>' for k, c, p, t in kinds)
@@ -360,7 +338,7 @@ def simple_stub(title, active, h, p):
 
 
 def index():
-    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("goal-new", "New goal"), ("goal-created", "Goal created"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
+    shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("goals-empty", "Goals: empty"), ("goal-new", "New goal"), ("goal-created", "Goal created"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
              ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("login", "Log in"), ("onboarding", "Onboarding")]
     ph = "".join(f'<figure><iframe src="{k}.html" title="{n} on phone" loading="lazy"></iframe><figcaption>{n}</figcaption></figure>' for k, n in shots)
     desk = "".join(f'<a class="btn line sm" href="{k}.html">{n}</a>' for k, n in shots)
@@ -377,6 +355,7 @@ figcaption{{font-weight:800}}.links{{display:flex;gap:.8rem;flex-wrap:wrap;margi
 
 
 import activities_screen
+import goals_page
 import goals_screen
 import habits_screen
 import log_screen
@@ -386,7 +365,7 @@ from types import SimpleNamespace
 
 PAGES = {
     "index": index(), "dashboard": dashboard(), "dashboard-comeback": dashboard(comeback=True), "habits": habits(),
-    "goals": goals(), "statistics": statistics(), "more": more(),
+    "statistics": statistics(), "more": more(),
     "login": login(), "onboarding": onboarding(),
     "learn": simple_stub("Learn", "learn", "Learn", "Short articles matched to your interests."),
     "import": simple_stub("Import / Export", "import", "Import / Export", "Move your activities in and out as CSV."),
@@ -395,6 +374,7 @@ PAGES = {
 PAGES.update(activities_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(log_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(habits_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(goals_page.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(goals_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(pickers_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))

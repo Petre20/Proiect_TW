@@ -146,7 +146,35 @@
 @keyframes flash{0%{opacity:.9}100%{opacity:0}}
 @keyframes pwr{0%{transform:none}40%{transform:scale(1.35)}100%{transform:none}}
 
-@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr{animation:none!important}}
+/* ---- page stickers: Activities, Habits, Goals ---- */
+.t-act{--fx:#FF7A3D}.t-hab{--fx:#1FA37E}.t-goal{--fx:#F0463C}
+.shand{transform-box:view-box;transform-origin:48px 58px}
+.crown,.chk,.dart{transform-box:fill-box;transform-origin:center}
+.t-act .body{transform-origin:48px 58px}
+:is(.hs.go) .t-act .crown{animation:press .4s ease-out both}
+:is(.hs.go) .t-act .shand{animation:sweepfull 1s cubic-bezier(.3,.7,.2,1) .15s both}
+:is(.hs.go) .t-act .body{animation:pop .5s var(--ease) 1s both}
+:is(.hs.go) .t-act .spark{animation-delay:1s}
+@keyframes press{0%{transform:none}45%{transform:translateY(5px)}100%{transform:none}}
+@keyframes sweepfull{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:none}40%{transform:scale(1.07)}100%{transform:none}}
+
+.chk{opacity:1}
+:is(.hs.go) .t-hab .chk{animation:stamp .6s cubic-bezier(.3,1.4,.5,1) both}
+:is(.hs.go) .t-hab .body{animation:thud .5s ease-out .22s both}
+:is(.hs.go) .t-hab .spark{animation-delay:.3s}
+@keyframes stamp{0%{opacity:0;transform:scale(2.1) rotate(-14deg)}55%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:none}}
+@keyframes thud{0%{transform:none}35%{transform:translateY(2px) scale(1.02,.98)}100%{transform:none}}
+
+.t-goal .body{transform-origin:46px 54px}
+:is(.hs.go) .t-goal .dart{animation:fling .75s cubic-bezier(.2,.8,.3,1) both}
+:is(.hs.go) .t-goal .body{animation:thunk .9s ease-out both}
+:is(.hs.go) .t-goal .ring{animation-delay:.42s}
+:is(.hs.go) .t-goal .spark.s1{animation-delay:.45s}:is(.hs.go) .t-goal .spark.s2{animation-delay:.55s}:is(.hs.go) .t-goal .spark.s3{animation-delay:.65s}
+@keyframes fling{0%{opacity:0;transform:translate(30px,-30px)}25%{opacity:1}55%{transform:translate(-3px,3px)}70%{transform:translate(1px,-1px)}100%{opacity:1;transform:none}}
+@keyframes thunk{0%,45%{transform:none}55%{transform:rotate(-4deg) scale(.97)}75%{transform:rotate(2deg)}100%{transform:none}}
+
+@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart{animation:none!important}}
 
 html,body{height:100%;overflow:hidden}
 .behind{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--background)}
