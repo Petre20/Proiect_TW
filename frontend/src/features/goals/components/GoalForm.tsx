@@ -141,6 +141,8 @@ export function GoalForm({ types, habits }: Props) {
         period={periodText(draft, today)}
         start={startText(draft, today)}
         caption={countsText(draft, source)}
+        step={step}
+        steps={STEPS.length}
         saved={saved}
       />
 

@@ -10,10 +10,12 @@ type Props = {
   period: string
   start: string
   caption: string
+  step: number
+  steps: number
   saved: boolean
 }
 
-export function GoalPreview({ source, name, amount, period, start, caption, saved }: Props) {
+export function GoalPreview({ source, name, amount, period, start, caption, step, steps, saved }: Props) {
   const { play, fxProps } = usePlayEffect()
   const first = useRef(true)
   useEffect(() => {
@@ -28,7 +30,7 @@ export function GoalPreview({ source, name, amount, period, start, caption, save
       aria-label="Preview"
       className="ink-panel relative isolate grid justify-items-center gap-3 overflow-hidden rounded-lg p-5 text-center before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(52%_40%_at_50%_30%,color-mix(in_srgb,var(--volt)_34%,transparent),transparent_72%)]"
     >
-      <div className="relative aspect-square w-[min(48vw,200px)]" style={{ '--arc': saved ? 100 : 66 } as CSSProperties}>
+      <div className="relative aspect-square w-[min(48vw,200px)]" style={{ '--arc': saved ? 100 : Math.round((step / (steps + 1)) * 100) } as CSSProperties}>
         <svg viewBox="0 0 220 220" aria-hidden="true" focusable="false" className="absolute inset-0 size-full overflow-visible">
           <circle cx="110" cy="110" r="101" pathLength="100" className="fill-none stroke-white/15" strokeWidth="8" />
           <circle
