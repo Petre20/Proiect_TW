@@ -1,0 +1,14 @@
+.goal-ring-fill {
+  stroke-dasharray: var(--v) 100;
+  animation: goal-ring-in 0.9s var(--ease) both;
+}
+
+@keyframes goal-ring-in {
+  from { stroke-dasharray: 0 100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-ring-fill {
+    animation: none;
+  }
+}

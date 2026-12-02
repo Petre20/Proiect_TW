@@ -16,6 +16,18 @@ export type Goal = {
   created_at: string
 }
 
+export type GoalProgress = {
+  goal_id: number
+  period_start: string
+  period_end: string
+  // decimals, so the API sends them as strings
+  current_value: string
+  target_value: string
+  target_unit: GoalUnit
+  progress_percent: string
+  is_completed: boolean
+}
+
 export type GoalInput = {
   name: string
   activity_type_id?: number | null

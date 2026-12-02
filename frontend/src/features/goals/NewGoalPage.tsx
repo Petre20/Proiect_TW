@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useQueryParams } from '@/hooks/use-query-params'
 import { ErrorPanel } from '@/components/ErrorPanel'
 import { Skeleton } from '@/components/Skeleton'
 import { typesQuery } from '@/features/activities/queries'
@@ -9,6 +10,7 @@ import { GoalForm } from './components/GoalForm'
 export function Component() {
   const types = useQuery(typesQuery)
   const habits = useQuery(habitsQuery)
+  const preset = useQueryParams().getInt('preset')
 
   function renderForm() {
     if (types.isError || habits.isError) {
@@ -23,7 +25,7 @@ export function Component() {
       )
     }
     if (!types.data || !habits.data) return <Skeleton className="mt-4 h-96 rounded-3xl" />
-    return <GoalForm types={types.data} habits={habits.data} />
+    return <GoalForm types={types.data} habits={habits.data} preset={preset} />
   }
 
   return (

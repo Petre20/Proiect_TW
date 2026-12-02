@@ -9,7 +9,6 @@ import { isUnsaved } from '@/features/habits/lib/habits'
 import {
   countsText,
   formatAmount,
-  initialDraft,
   maxTarget,
   nameError,
   nameText,
@@ -26,6 +25,7 @@ import {
   type Draft,
   type SourceOption,
 } from '../lib/draft'
+import { startingDraft } from '../lib/presets'
 import { useCreateGoal } from '../mutations'
 import { GoalCreated } from './GoalCreated'
 import { GoalPreview } from './GoalPreview'
@@ -42,13 +42,13 @@ const STEPS = [
   { label: 'Name', title: 'Name it and check', hint: 'Last look before it goes on your Goals screen.' },
 ]
 
-type Props = { types: ActivityType[]; habits: Habit[] }
+type Props = { types: ActivityType[]; habits: Habit[]; preset?: number }
 
-export function GoalForm({ types, habits }: Props) {
+export function GoalForm({ types, habits, preset }: Props) {
   const create = useCreateGoal()
   const stickerOf = useHabitSticker()
   const today = new Date()
-  const [draft, setDraft] = useState<Draft>(initialDraft)
+  const [draft, setDraft] = useState<Draft>(() => startingDraft(preset, types))
   const [step, setStep] = useState(1)
   const [reached, setReached] = useState(1)
   const [goingBack, setGoingBack] = useState(false)
