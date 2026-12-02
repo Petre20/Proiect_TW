@@ -546,7 +546,32 @@ O zi conteaza o singura data daca are cel putin o activitate sau o bifare propri
 | `GET` | `/dashboard` | Returneaza un rezumat cu activitatile recente, obiceiurile programate pentru ziua curenta si progresul obiectivelor active. | Utilizator autentificat |
 | `GET` | `/statistics` | Returneaza numarul de activitati, minutele active, distanta totala si numarul de realizari ale obiceiurilor, cu agregari pentru grafice. | Utilizator autentificat |
 
-Pentru statistici, parametrii propusi sunt `start_date`, `end_date`, `group_by` (`day`, `week`, `month`) si, optional, `activity_type_id` pentru filtrarea indicatorilor de activitate.
+**Contract implementat pentru Dashboard (`GET /api/dashboard`):** raspunde `200` cu:
+
+| Camp | Continut |
+|---|---|
+| `date`, `week_start`, `week_end` | Data evaluarii si saptamana calendaristica luni-duminica, in `Europe/Bucharest`. |
+| `weekly_summary` | `activity_count`, `duration_minutes`, `distance_km`, `habit_completion_count`, de luni pana astazi. |
+| `weekly_series` | Sapte obiecte cu `date` si aceiasi indicatori, inclusiv zilele fara date cu zero. Zilele viitoare au zero. |
+| `streak` | Contractul existent: `current_days`, `longest_days`, `as_of_date`. |
+| `today_habits` | Campurile `HabitOutput` plus `is_completed`. Numai obiceiuri active, cu `start_date <= date`, zilnice sau programate in ziua curenta; ordonate dupa nume si ID. |
+| `recent_activities` | Ultimele 5 activitati efectuate pana astazi, cu campurile `ActivityOutput` plus `activity_type_name`. Ordine: data descrescator, ora descrescator (ora absenta la urma), ID descrescator. |
+| `active_goals` | Lista de obiecte `{goal, progress}`, folosind contractele `GoalOutput` si `GoalProgress`. Numai obiective active incepute deja si neexpirate, inclusiv cele cu tinta atinsa. |
+
+Nu exista un obiectiv principal si nu se combina procentele obiectivelor intr-un procent general. In lipsa datelor, listele sunt goale si indicatorii sunt zero. Toate calculele folosesc aceeasi data de evaluare. Bifarea si modificarile se fac prin endpoint-urile existente; frontend-ul trebuie apoi sa reinvalideze query-urile Dashboard/Statistics/Streaks afectate. Numele utilizatorului ramane disponibil prin `/auth/me`.
+
+**Contract implementat pentru Statistics (`GET /api/statistics`):** `start_date` si `end_date` sunt optionale impreuna; daca lipsesc, intervalul este saptamana curenta luni-duminica. Daca sunt trimise, ambele sunt obligatorii, strict `YYYY-MM-DD`, cu `start_date <= end_date`, maximum 366 de zile inclusiv. `group_by` accepta `day` (implicit), `week` sau `month`. `activity_type_id` este optional si trebuie sa identifice un tip propriu (`404` pentru tip inexistent sau al altui cont). Filtrul afecteaza numai activitatile; bifarile obiceiurilor raman independente. Campurile de query necunoscute si valorile invalide produc `422`.
+
+Raspunsul contine `start_date`, `end_date`, `group_by`, `activity_type_id` si:
+
+- `summary`: `activity_count`, `duration_minutes`, `distance_km`, `habit_completion_count` pentru intregul interval.
+- `daily`: cate un obiect cu `date` si aceiasi indicatori pentru fiecare zi din interval, in ordine crescatoare, inclusiv zero pentru zilele fara date. Poate alimenta graficul zilnic sau calendarul colorat.
+- `series`: indicatorii agregati dupa `group_by`, cu `period_start` si `period_end` inclusive. Saptamanile sunt luni-duminica si lunile calendaristice; primul si ultimul grup sunt limitate de intervalul solicitat. Include si grupurile goale.
+- `by_activity_type`: tipurile cu activitati in interval, fiecare cu `activity_type_id`, `activity_type_name`, `activity_count`, `duration_minutes`, `distance_km`, ordonate dupa minute descrescator, apoi ID.
+
+Agregarea foloseste datele efectuarii, nu `created_at`. Durata/distanta absenta contribuie cu zero, dar activitatea conteaza ca sesiune. Fiecare bifare contribuie separat la `habit_completion_count`, inclusiv bifari in aceeasi zi pentru obiceiuri diferite. Istoricul obiceiurilor inactive ramane inclus, independent de programarea curenta. Datele viitoare nu contribuie la indicatori, dar raman ca pozitii cu zero in seriile solicitate. Valorile `distance_km` sunt siruri Decimal; celelalte contoare sunt numere intregi.
+
+Ambele endpoint-uri necesita autentificare, selecteaza exclusiv datele contului curent si raspund cu `Cache-Control: no-store`; fara sesiune valida raspund `401`. Nu necesita migratii. Comparatiile intre perioade si istoricul obiectivelor atinse nu sunt incluse in aceasta etapa.
 
 ### 2.7.6. Import si export CSV
 

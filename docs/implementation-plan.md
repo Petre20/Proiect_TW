@@ -105,6 +105,12 @@ Perioadele calendaristice, unitatile, modificarea configuratiei si starile indep
 
 Serviciul calculeaza seria curenta si recordul din reuniunea zilelor activitatilor si bifarilor proprii. `GET /api/streaks` expune rezultatele pentru integrarea cu frontend-ul. Dashboard-ul va refolosi acelasi serviciu, cu aceeasi data de evaluare. Nu exista migratie sau persistenta separata a recordului. Testele izolate verifica sursele combinate, duplicatele, zilele lipsa, completarile retroactive, istoricul obiceiurilor inactive, izolarea intre conturi si limitele calendaristice.
 
+### 4.4. Dashboard si Statistics
+
+Frontend-ul a fost verificat inaintea implementarii: paginile sunt placeholder, query-urile Statistics sunt goale, iar ProgressRing/StreakFlame/WeekLane sunt componente reutilizabile. Contractele implementate sunt descrise in `data-model.md`, sectiunea 2.7.5. Nu se modifica frontend-ul.
+
+Backend-ul ofera `GET /api/dashboard` si `GET /api/statistics`, fara tabele noi. Agregarile zilnice sunt facute in SQL, iar gruparea calendaristica si completarea zilelor goale sunt comune ambelor module. Dashboard-ul refoloseste serviciile Goals si Streaks cu aceeasi data de evaluare. Testele folosesc o baza SQLite izolata pentru filtre, totaluri, programarea obiceiurilor, selectia obiectivelor, istoricul gol, limite calendaristice si izolarea conturilor. Urmeaza verificarea manuala in Swagger si integrarea frontend pe baza contractului documentat.
+
 ## 5. Prioritizarea activităților
 
 Prioritățile urmează clasificarea din `requirements.md`.

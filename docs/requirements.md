@@ -82,3 +82,11 @@ Cerintele nefunctionale descriu calitatea aplicatiei si conditiile in care aceas
 - Calculul foloseste data curenta in `Europe/Bucharest` si se reface la cerere. Introducerea retroactiva, modificarea, stergerea sau debifarea datelor poate schimba atat seria curenta, cat si recordul; acesta nu este un premiu pastrat separat.
 - Bifarile istorice ale obiceiurilor inactive raman eligibile, inclusiv dupa modificarea programarii sau a datei de inceput. Nu se calculeaza streak-uri individuale pe obicei in aceasta etapa.
 - Valorile vor putea fi incluse in Dashboard prin refolosirea serviciului de calcul. Nu se adauga tabele sau migratii.
+
+## 9. Reguli stabilite pentru Dashboard si Statistics
+
+- Dashboard-ul reuneste totalurile si graficul saptamanii, streak-ul general, obiceiurile de astazi cu starea bifarii, ultimele 5 activitati si obiectivele active incepute si neexpirate, cu progresul lor. Nu exista un obiectiv principal sau un procent agregat intre obiective.
+- Saptamana este luni-duminica si data curenta foloseste `Europe/Bucharest`. Indicatorii includ exclusiv datele efectuarii pana astazi; zilele fara date si cele viitoare din interval sunt reprezentate prin zero.
+- Statistics include totaluri, serii pe zi/saptamana/luna, date zilnice pentru calendar si distributia activitatilor pe tipuri. Comparatiile intre perioade si obiectivele atinse in perioade istorice sunt amanate.
+- Intervalul este inclusiv, implicit saptamana curenta. Un interval explicit necesita ambele limite, strict `YYYY-MM-DD`, maximum 366 de zile. Filtrul dupa tip afecteaza numai activitatile, nu bifarile obiceiurilor.
+- Lipsa datelor produce indicatori zero si liste goale unde nu exista elemente. Modificarile si stergerile se reflecta la urmatoarea cerere. Toate datele sunt limitate la contul autentificat.
