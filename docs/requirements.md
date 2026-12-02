@@ -51,9 +51,7 @@ Cerintele nefunctionale descriu calitatea aplicatiei si conditiile in care aceas
 
 ## 5. Reguli de clarificat inainte de implementare
 
-1. **Perioadele obiectivelor:** stabilirea intervalelor pentru obiectivele zilnice, saptamanale, lunare si personalizate, inclusiv momentul resetarii progresului.
-2. **Stergerea tipurilor de activitati:** stabilirea comportamentului atunci cand un tip este utilizat de activitati sau obiective existente.
-3. **Importul CSV:** definirea coloanelor, formatelor acceptate, tratarii duplicatelor si comportamentului in cazul fisierelor care contin randuri invalide.
+1. **Importul CSV:** definirea coloanelor, formatelor acceptate, tratarii duplicatelor si comportamentului in cazul fisierelor care contin randuri invalide.
 
 ## 6. Reguli stabilite pentru Habits
 
@@ -62,3 +60,15 @@ Cerintele nefunctionale descriu calitatea aplicatiei si conditiile in care aceas
 - Debifarea unei realizari existente este permisa si cand obiceiul este inactiv, pentru corectarea istoricului.
 - Programarea si `start_date` pot fi modificate si dupa inregistrarea realizarilor. Realizarile existente sunt pastrate, chiar daca nu mai corespund noului program; realizarile noi folosesc regulile actualizate.
 - Dezactivarea si reactivarea nu adauga si nu elimina automat realizari. Istoricul ramane vizibil indiferent de starea curenta.
+
+## 7. Reguli stabilite pentru Goals
+
+- Un obiectiv urmareste un tip propriu de activitate, toate activitatile proprii sau un obicei propriu. Cele doua asocieri nu pot fi completate simultan.
+- Activitatile folosesc `sessions`, `minutes` sau `km`; obiceiurile folosesc `days`. Tinta este pozitiva, intreaga pentru sesiuni/minute/zile, cu maximum doua zecimale pentru kilometri.
+- Perioadele sunt calendaristice in `Europe/Bucharest`: zi, saptamana luni-duminica, luna sau interval personalizat inclusiv. Prima si ultima perioada sunt limitate de datele obiectivului, fara reducerea proportionala a tintei.
+- `end_date` este obligatoriu pentru `custom` si optional pentru perioadele recurente. Nu poate preceda `start_date`.
+- Progresul se calculeaza la cerere dupa `activity_date`/`completion_date`, fara o tabela de progres. Modificarile, stergerile si debifarile se reflecta imediat. Durata/distanta absenta contribuie cu zero la suma, dar activitatea conteaza ca sesiune.
+- Pentru obiective viitoare se afiseaza prima perioada cu zero realizari; pentru obiective expirate, ultima perioada. Procentul poate depasi 100 si este rotunjit la doua zecimale.
+- Starea obiectivului si starea obiceiului raman independente. Dezactivarea nu ingheata progresul si nu sterge istoricul. Dashboard-ul va selecta obiective active si aflate in intervalul lor de valabilitate.
+- Toata configuratia poate fi modificata, cu recalculare dupa noile reguli, fara versiuni istorice. Realizarile vechi ale unui obicei se numara dupa data lor, chiar daca programul sau starea s-a schimbat.
+- Mai multe obiective pot urmari aceeasi sursa. Stergerea unui obiectiv nu sterge datele sursa. Un tip de activitate utilizat de activitati sau obiective, inclusiv inactive, nu poate fi sters (`409`).

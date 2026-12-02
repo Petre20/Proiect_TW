@@ -21,7 +21,7 @@ from app.schemas.activities import (
     ActivityListQuery,
 )
 
-from app.models import ActivityType, User, Activity
+from app.models import ActivityType, User, Activity, Goal
 
 router = APIRouter(prefix="/api", tags=["Activities"])
 
@@ -393,7 +393,13 @@ def delete_activity_type(
         .limit(1)
     )
 
-    if used_by_activity is not None:
+    used_by_goal = database.scalar(
+        select(Goal.id)
+        .where(Goal.activity_type_id == activity_type_id, Goal.user_id == user.id)
+        .limit(1)
+    )
+
+    if used_by_activity is not None or used_by_goal is not None:
         raise HTTPException(
             409, "The activity type is in use and cannot be deleted."
         )

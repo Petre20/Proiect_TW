@@ -527,6 +527,14 @@ Programarea si `start_date` pot fi schimbate chiar daca exista realizari. Modifi
 | `DELETE` | `/goals/{id}` | Sterge un obiectiv propriu, fara a sterge activitatile sau realizarile obiceiului urmarit. | Utilizator autentificat |
 | `GET` | `/goals/{id}/progress` | Returneaza intervalul evaluat, valoarea realizata, valoarea tinta si procentul de progres, calculate din activitati sau realizarile obiceiului. | Utilizator autentificat |
 
+**Contract implementat pentru Goals:** `POST` primeste `name` (1-150 caractere dupa eliminarea spatiilor de la capete), `target_value` (NUMERIC(10,2), pozitiv), `target_unit`, `period`, `start_date` si optional `activity_type_id`, `habit_id`, `end_date`, `is_active` (implicit `true`). Ambele asocieri sunt implicit `null`; absenta lor indica toate activitatile. Datele folosesc strict `YYYY-MM-DD`, iar starea accepta doar valori JSON booleene. Campurile necunoscute, inclusiv `user_id`, sunt respinse. Proprietarul este determinat din sesiune si verificat inclusiv prin chei externe compuse.
+
+`POST` raspunde `201`; `GET` si `PATCH` raspund `200` cu toate campurile configuratiei, plus `id` si `created_at`, fara `user_id`. `GET /goals` returneaza o lista ordonata dupa `created_at` si `id` descrescator; filtrul `is_active` este optional. `PATCH` combina campurile trimise cu configuratia salvata si valideaza intregul rezultat. `activity_type_id`, `habit_id` si `end_date` pot fi eliminate explicit prin `null`; celelalte campuri nu accepta `null`. Trecerea de la activitate la obicei necesita trimiterea ambelor asocieri si a unitatii compatibile. Cererea goala este respinsa. `DELETE` raspunde `204`; resursele inexistente sau ale altui cont produc `404`, iar configuratiile invalide produc `422`. Operatiile de modificare necesita `X-Requested-With: WellTrack` si o origine permisa.
+
+`GET /goals/{id}/progress` returneaza `goal_id`, `period_start`, `period_end`, `current_value`, `target_value`, `target_unit`, `progress_percent` si `is_completed`. Valorile Decimal sunt serializate ca siruri; procentul este rotunjit la doua zecimale si poate depasi 100. `is_completed` inseamna atingerea tintei in intervalul evaluat, fara schimbarea automata a starii obiectivului.
+
+Perioadele folosesc `Europe/Bucharest`: ziua calendaristica, saptamana luni-duminica, luna calendaristica sau intervalul `custom`. Limitele sunt inclusive si restranse la `start_date`/`end_date`; tinta ramane intreaga inclusiv pentru perioade partiale. Pentru obiective viitoare se returneaza prima perioada cu zero; pentru cele expirate se returneaza ultima perioada. `end_date` este obligatoriu pentru `custom`, optional ca limita generala pentru cele recurente. Se numara exclusiv datele efectuarii pana astazi, nu `created_at`. Nu se rescriu sau sterg activitati/bifari la modificarea ori stergerea obiectivului. Istoricul obiceiurilor inactive ramane inclus, independent de programarea lor curenta. Obiectivele inactive pot fi consultate si evaluate; progresul nu este inghetat.
+
 ### 2.7.5. Dashboard si statistici
 
 | Metoda | Endpoint | Descriere | Acces |
@@ -569,13 +577,13 @@ Endpoint-urile reprezinta o propunere preliminara. Regulile inca deschise privin
 
 Inainte de implementarea efectiva in PostgreSQL, trebuie stabilite urmatoarele:
 
-1. **Obiective recurente:** modul de calcul pentru obiective zilnice, saptamanale, lunare si cu perioada personalizata.
+1. **Obiective recurente:** regulile sunt stabilite si implementate in sectiunea 2.7.4 si in `requirements.md`, sectiunea 7.
 2. **Monitorizarea pasilor:** modelul actual nu permite stocarea numerica a pasilor.
 3. **Stergerea datelor:** reguli pentru stergerea activitatilor, obiceiurilor, obiectivelor si sesiunilor.
 4. **Integritatea datelor:** verificarea apartenentei activitatilor, obiceiurilor si obiectivelor la utilizator.
 5. **Verificarea emailului:** alegerea serviciului SMTP/API, durata de valabilitate a tokenurilor si limitarea retrimiterilor.
 6. **Gestionarea sesiunilor:** durata sesiunilor, expirarea si invalidarea acestora la dezactivarea conturilor.
 7. **Modificarea emailului:** stabilirea procesului de reverificare atunci cand utilizatorul isi schimba adresa.
-8. **Validarea obiectivelor:** definirea combinatiilor permise intre tipurile de obiective, unitatile de masura si perioade.
+8. **Validarea obiectivelor:** combinatiile sunt implementate conform sectiunii 2.7.4.
 
 **Nota:** Acesta este modelul preliminar al bazei de date, versiunea 4. Constrangerile de apartenenta pot fi implementate prin chei externe compuse si verificari suplimentare in backend.

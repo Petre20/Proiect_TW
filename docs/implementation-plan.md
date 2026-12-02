@@ -91,9 +91,15 @@ Modulul se implementeaza dupa Activities, cu activare/dezactivare prin `is_activ
 
 Backend-ul foloseste infrastructura existenta: FastAPI, SQLAlchemy, Alembic si PostgreSQL pe Neon. Nu sunt necesare servicii externe noi pentru Habits. Frontend-ul implementeaza formularul, filtrarea activ/inactiv si actiunile de bifare pe baza contractului API.
 
-Regulile pentru realizari sunt stabilite: bifarea este permisa astazi si pentru zile trecute programate, de la `start_date`, doar pentru obiceiuri active; debifarea istoricului este permisa inclusiv pentru obiceiuri inactive. Modificarea programarii sau a datei de inceput este permisa dupa primele realizari, fara rescrierea istoricului; realizarile noi se valideaza dupa regulile actualizate. Inaintea modulului Goals trebuie stabilit comportamentul obiectivelor asociate unui obicei dezactivat.
+Regulile pentru realizari sunt stabilite: bifarea este permisa astazi si pentru zile trecute programate, de la `start_date`, doar pentru obiceiuri active; debifarea istoricului este permisa inclusiv pentru obiceiuri inactive. Modificarea programarii sau a datei de inceput este permisa dupa primele realizari, fara rescrierea istoricului; realizarile noi se valideaza dupa regulile actualizate. Obiectivele asociate unui obicei dezactivat isi pastreaza starea si istoricul, independent de starea obiceiului.
 
 Testele care scriu date folosesc o baza izolata; baza comuna nu este resetata pentru verificari automate.
+
+### 4.2. Modulul Goals
+
+Implementarea include modelul `Goal`, migratia `0008` dupa `0007`, schemele de creare/actualizare/raspuns, CRUD si calculul progresului la cerere. Sursele sunt verificate prin sesiune si chei externe compuse. Endpoint-ul pentru stergerea tipurilor de activitati respinge acum si tipurile folosite de obiective.
+
+Perioadele calendaristice, unitatile, modificarea configuratiei si starile independente sunt descrise in `requirements.md`, sectiunea 7. Testele folosesc o baza SQLite izolata pentru API, integritate si agregari, plus cazuri pentru limite de saptamana/luna/an si ani bisecti. SQL-ul migratiei este verificat offline pentru PostgreSQL; aplicarea pe Neon ramane un pas manual, urmat de `alembic current`, `alembic check` si verificare in Swagger.
 
 ## 5. Prioritizarea activităților
 

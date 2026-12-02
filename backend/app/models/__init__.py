@@ -5,6 +5,7 @@ from app.models.activity import Activity
 from app.models.habit import Habit
 from app.models.habit_schedule import HabitSchedule
 from app.models.habit_completion import HabitCompletion
+from app.models.goal import Goal
 
 __all__ = [
     "User",
@@ -14,4 +15,5 @@ __all__ = [
     "Habit",
     "HabitSchedule",
     "HabitCompletion",
+    "Goal",
 ]
