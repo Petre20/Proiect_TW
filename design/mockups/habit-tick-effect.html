@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habit tick effect · WellTrack</title>
+<script src="theme.js"></script><link rel="stylesheet" href="globals.css">
+<style>
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--slow:1}
+html.slow{--slow:3}
+body{margin:0;padding:clamp(1rem,3vw,2.5rem)}
+.fx-page{max-width:1180px;margin:0 auto;display:grid;gap:1.4rem}
+.fx-page h1{font:800 clamp(1.5rem,3vw,2rem)/1.1 var(--font-display);letter-spacing:-.03em;margin:0}
+.fx-page p{margin:.4rem 0 0;color:var(--muted-foreground);max-width:62ch}
+.fx-bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.fx-btn{appearance:none;min-height:40px;padding:0 .95rem;border-radius:13px;border:2px solid var(--border);background:var(--control);color:var(--foreground);font:700 .875rem var(--font-ui);cursor:pointer;box-shadow:0 3px 0 var(--border)}
+.fx-btn:active{transform:translateY(3px);box-shadow:none}
+.fx-check{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:0 .95rem;border-radius:13px;border:2px solid var(--border);background:var(--card);font:700 .875rem var(--font-ui);cursor:pointer}
+.fx-check input{accent-color:var(--go);width:18px;height:18px;margin:0}
+
+.fx-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.fx-col{display:grid;gap:.8rem;align-content:start}
+.fx-label{display:grid;gap:.2rem}
+.fx-label b{font:800 1.0625rem var(--font-display);letter-spacing:-.02em}
+.fx-label span{color:var(--muted-foreground);font-weight:600;font-size:.9375rem}
+.fx-pick{display:inline-block;margin-left:.5rem;padding:.2rem .65rem;border-radius:99px;background:var(--volt);color:var(--brand-ink);font:800 .75rem var(--font-ui);vertical-align:middle}
+
+.fx-card{position:relative;display:grid;gap:.95rem;align-content:start;padding:1.1rem;border-radius:var(--r-lg);border:2px solid var(--border);background:var(--card);box-shadow:0 4px 0 var(--border);
+  transition:border-color calc(.35s*var(--slow)) var(--ease),background-color calc(.35s*var(--slow)) var(--ease),box-shadow calc(.35s*var(--slow)) var(--ease)}
+.fx-card.done{border-color:var(--go);background:color-mix(in srgb,var(--go) 6%,var(--card));box-shadow:0 4px 0 var(--go-edge)}
+
+.fx-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center}
+.fx-art{display:grid;place-items:center;width:84px;height:84px;border-radius:26px;background:#DFF3FC;box-shadow:inset 0 0 0 2px color-mix(in srgb,#29B6F6 30%,transparent)}
+[data-theme=dark] .fx-art{background:color-mix(in srgb,#DFF3FC 20%,var(--card))}
+.fx-stk{display:block;width:66px;height:66px;overflow:visible;rotate:-5deg;filter:drop-shadow(0 3px 0 rgba(15,61,46,.26))}
+[data-theme=dark] .fx-stk{filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.fx-name{font:800 1.25rem/1.15 var(--font-display);letter-spacing:-.02em}
+.fx-meta{margin-top:.3rem;color:var(--muted-foreground);font-weight:600;font-size:.9375rem}
+
+.fx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem}
+.fx-d{display:grid;justify-items:center;gap:.25rem;padding:.4rem 0 .45rem;border-radius:16px}
+.fx-d.today{background:rgba(216,244,90,.45)}
+[data-theme=dark] .fx-d.today{background:rgba(216,244,90,.14)}
+.fx-dl{font-size:.75rem;font-weight:800;color:var(--muted-foreground)}
+.fx-d.today .fx-dl{color:var(--foreground)}
+
+.fx-tick{appearance:none;display:grid;place-items:center;width:min(100%,50px);aspect-ratio:1;border:0;padding:0;border-radius:14px;background:var(--control);color:#fff;
+  box-shadow:0 3px 0 var(--control-edge),0 0 0 2px var(--border) inset;transition:transform .12s var(--ease),background-color .2s,box-shadow .12s}
+button.fx-tick{cursor:pointer}
+button.fx-tick:hover{transform:translateY(-1px)}
+button.fx-tick:active{transform:translateY(3px);box-shadow:0 0 0 2px var(--border) inset}
+.fx-tick svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;scale:.3;transition:opacity .15s,scale .35s var(--spring)}
+.fx-tick path{stroke-dasharray:1;stroke-dashoffset:0}
+.fx-tick[aria-pressed=true]{background:var(--go);box-shadow:0 3px 0 var(--go-edge)}
+.fx-tick[aria-pressed=true] svg{opacity:1;scale:1}
+.fx-tick.miss{opacity:.45}
+
+.fx-prog{display:flex;align-items:center;gap:.8rem;font-size:.9375rem;font-weight:600;color:var(--muted-foreground)}
+.fx-prog b{color:var(--foreground)}
+.fx-prog i{flex:1;height:12px;border-radius:99px;background:var(--muted);overflow:hidden;box-shadow:inset 0 2px 3px rgba(0,0,0,.08)}
+.fx-prog i::after{content:"";display:block;width:calc(var(--p,0)*1%);height:100%;border-radius:inherit;background:var(--go);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14);transition:width calc(.5s*var(--slow)) var(--spring)}
+
+.fx-card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;border:3px solid var(--go);opacity:0;pointer-events:none}
+.fx-sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.fx-sheen::after{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:48%;opacity:0;translate:-140% 0;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--volt) 65%,transparent) 38%,color-mix(in srgb,#fff 75%,transparent) 52%,color-mix(in srgb,var(--volt) 45%,transparent) 64%,transparent 100%)}
+
+@keyframes fx-ring{
+  0%{opacity:.75;scale:1}
+  100%{opacity:0;scale:1.07}}
+@keyframes fx-pop{
+  0%{scale:1;rotate:0deg}
+  16%{scale:.968 .952;rotate:0deg}
+  46%{scale:1.04 1.055;rotate:-.7deg}
+  72%{scale:.995;rotate:.25deg}
+  100%{scale:1;rotate:0deg}}
+@keyframes fx-sheen{
+  0%{opacity:0;translate:-140% 0}
+  14%{opacity:1}
+  86%{opacity:1}
+  100%{opacity:0;translate:290% 0}}
+@keyframes fx-hop{
+  0%{translate:0 0;rotate:-5deg;scale:1}
+  32%{translate:0 -10px;rotate:7deg;scale:1.1}
+  62%{translate:0 1px;rotate:-3deg;scale:.97}
+  100%{translate:0 0;rotate:-5deg;scale:1}}
+@keyframes fx-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+.v-b.play,.v-c.play{animation:fx-pop calc(.7s*var(--slow)) var(--ease) both}
+.v-a.play::before,.v-c.play::before{animation:fx-ring calc(.9s*var(--slow)) calc(.06s*var(--slow)) ease-out both}
+.v-a.play .fx-sheen::after,.v-c.play .fx-sheen::after{animation:fx-sheen calc(.85s*var(--slow)) calc(.12s*var(--slow)) var(--ease) both}
+.v-c.play .fx-stk{animation:fx-hop calc(.75s*var(--slow)) calc(.05s*var(--slow)) var(--ease) both}
+.v-c.play .fx-tick.today path{animation:fx-draw calc(.35s*var(--slow)) calc(.05s*var(--slow)) ease-out both}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-card.play,.fx-card.play::before,.fx-card.play .fx-sheen::after,.fx-card.play .fx-stk,.fx-card.play .fx-tick path{animation:none}
+  .fx-card{transition-duration:.15s}
+}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-water" viewBox="0 0 96 96"><g class="body"><g transform="translate(-4 0)"><path d="M24 26H72L67 83Q66.6 87 62.5 87H33.5Q29.4 87 29 83Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/></g><g class="drop"><path d="M83 10Q90 20 90 25.5Q90 32 83 32Q76 32 76 25.5Q76 20 83 10Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/></g><g transform="translate(-4 0)"><path d="M24 26H72L67 83Q66.6 87 62.5 87H33.5Q29.4 87 29 83Z" fill="#EAF8FF" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M28 44Q38 40 48 44T68 44L65.3 81Q65 84 62 84H34Q31 84 30.7 81Z" fill="#29B6F6" opacity="1"/><path d="M28 44Q38 40 48 44T68 44" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 33L34 68" fill="none" stroke="#fff" stroke-width="3.4" opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M41.4 62a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z" fill="none" stroke="#fff" stroke-width="1.8" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 70a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fill="none" stroke="#fff" stroke-width="1.8" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/></g><g class="drop"><path d="M83 10Q90 20 90 25.5Q90 32 83 32Q76 32 76 25.5Q76 20 83 10Z" fill="#29B6F6" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M80 24Q80 28 83 29.5" fill="none" stroke="#fff" stroke-width="2.4" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/></g></g></symbol>
+</defs></svg>
+
+<main class="fx-page">
+  <header>
+    <h1>Habit card: tick effect</h1>
+    <p>Tap today's key on a card, or press Replay. Slow motion stretches every timing by 3 so the sequence is easier to judge. With reduced motion on, only the border and tint change.</p>
+  </header>
+  <div class="fx-bar-top">
+    <button type="button" class="fx-btn" id="replay-all">Replay all</button>
+    <label class="fx-check"><input type="checkbox" id="slow"> Slow motion</label>
+    <button type="button" class="fx-btn" id="theme">Light / dark</button>
+  </div>
+  <section class="fx-grid" id="grid" aria-label="Effect variants">
+    <div class="fx-col" data-v="a" data-title="A · Ripple" data-text="Border turns green and a ring ripples out from the card, with one light sweep across it. The card itself stays still."></div>
+    <div class="fx-col" data-v="b" data-title="B · Pop" data-text="The card presses in, springs past its size and settles back. The border turns green and the tint fades in."></div>
+    <div class="fx-col" data-v="c" data-title="C · Pop, ripple and shimmer" data-text="All of it, plus the sticker hop and the check drawing itself. Still under a second at normal speed." data-pick="My pick"></div>
+  </section>
+</main>
+
+<template id="card">
+  <article class="fx-card" aria-label="Drink water">
+    <header class="fx-top">
+      <div class="fx-art" aria-hidden="true"><svg class="fx-stk" viewBox="0 0 96 96"><use href="#s-water"/></svg></div>
+      <div><div class="fx-name">Drink water</div><div class="fx-meta">Every day</div></div>
+    </header>
+    <div class="fx-days">
+      <div class="fx-d"><span class="fx-dl">M</span><span class="fx-tick" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="fx-d"><span class="fx-dl">T</span><span class="fx-tick" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="fx-d"><span class="fx-dl">W</span><span class="fx-tick miss" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="fx-d"><span class="fx-dl">T</span><span class="fx-tick" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="fx-d"><span class="fx-dl">F</span><span class="fx-tick" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="fx-d"><span class="fx-dl">S</span><span class="fx-tick" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span></div>
+      <div class="fx-d today"><span class="fx-dl">S</span><button type="button" class="fx-tick today" aria-pressed="false" aria-label="Tick Drink water for today"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></button></div>
+    </div>
+    <div class="fx-prog"><i role="presentation"></i><span><b class="fx-count" aria-live="polite">5</b> of 7 this week</span></div>
+    <div class="fx-sheen" aria-hidden="true"></div>
+  </article>
+</template>
+
+<script>
+(function () {
+  var root = document.documentElement, tpl = document.getElementById('card'), cards = [];
+  var BASE = 5, TOTAL = 7;
+
+  function slow() { return root.classList.contains('slow') ? 3 : 1; }
+
+  document.querySelectorAll('.fx-col').forEach(function (col) {
+    var label = document.createElement('div');
+    label.className = 'fx-label';
+    label.innerHTML = '<b></b><span></span>';
+    label.firstChild.textContent = col.dataset.title;
+    if (col.dataset.pick) {
+      var pick = document.createElement('em');
+      pick.className = 'fx-pick'; pick.style.fontStyle = 'normal'; pick.textContent = col.dataset.pick;
+      label.firstChild.appendChild(pick);
+    }
+    label.lastChild.textContent = col.dataset.text;
+
+    var card = tpl.content.firstElementChild.cloneNode(true);
+    card.classList.add('v-' + col.dataset.v);
+    var btn = card.querySelector('button.fx-tick'), replay = document.createElement('button');
+    replay.type = 'button'; replay.className = 'fx-btn'; replay.textContent = 'Replay';
+    replay.style.justifySelf = 'start';
+    col.append(label, card, replay);
+
+    var timer;
+    function set(on, play) {
+      btn.setAttribute('aria-pressed', on);
+      card.classList.toggle('done', on);
+      var done = BASE + (on ? 1 : 0);
+      card.querySelector('.fx-count').textContent = done;
+      card.style.setProperty('--p', Math.round(done / TOTAL * 100));
+      card.classList.remove('play');
+      clearTimeout(timer);
+      if (on && play) {
+        void card.offsetWidth;
+        card.classList.add('play');
+        timer = setTimeout(function () { card.classList.remove('play'); }, 2000 * slow());
+      }
+    }
+    function run() { set(false, false); setTimeout(function () { set(true, true); }, 450 * slow()); }
+
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-pressed') !== 'true', true); });
+    replay.addEventListener('click', run);
+    set(false, false);
+    cards.push(run);
+  });
+
+  document.getElementById('replay-all').addEventListener('click', function () { cards.forEach(function (run) { run(); }); });
+  document.getElementById('slow').addEventListener('change', function (e) { root.classList.toggle('slow', e.target.checked); });
+  document.getElementById('theme').addEventListener('click', function () {
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body></html>
