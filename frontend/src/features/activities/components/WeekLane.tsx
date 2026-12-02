@@ -15,6 +15,8 @@ type Props = {
   planned?: PlannedSession[]
   /** Sessions the person aims for this week. Without it the bib and the goal line are left out. */
   goal?: number
+  /** Replaces the line under the title. */
+  note?: string | null
   onOpen?: (activity: Activity) => void
   className?: string
 }
@@ -27,8 +29,10 @@ function subtitle(sessions: number, goal?: number) {
   return `${left} more ${left === 1 ? 'session' : 'sessions'} to clear your week.`
 }
 
-export function WeekLane({ days, types, planned = [], goal, onOpen, className }: Props) {
+export function WeekLane({ days, types, planned = [], goal, note, onOpen, className }: Props) {
   const totals = weekTotals(days)
+  // bars are scaled to the longest day; an hour is the floor so a short week does not fill the lane
+  const longest = Math.max(60, ...days.map((day) => day.minutes))
   const nameOf = (id: number) => types.find((t) => t.id === id)?.name ?? 'Activity'
 
   return (
@@ -36,8 +40,7 @@ export function WeekLane({ days, types, planned = [], goal, onOpen, className }:
       aria-labelledby="week-lane"
       className={cn(
         'ink-panel grid content-start gap-3.5 rounded-lg p-4.5 sm:px-6 sm:py-5',
-        '[--ppm:1.15px] [--sk:2.75rem] sm:[--ppm:1.7px] sm:[--sk:3.625rem]',
-        totals.sessions === 0 && '[--ppm:0.3px] sm:[--ppm:0.3px]',
+        '[--bar-h:5.5rem] [--sk:2.75rem] sm:[--bar-h:7rem] sm:[--sk:3.625rem]',
         className,
       )}
     >
@@ -47,7 +50,7 @@ export function WeekLane({ days, types, planned = [], goal, onOpen, className }:
             This week
           </h2>
           <p className="mt-1.5 max-w-[30ch] text-label text-on-brand-muted text-pretty">
-            {subtitle(totals.sessions, goal)}
+            {note ?? subtitle(totals.sessions, goal)}
           </p>
         </div>
         {goal ? (
@@ -63,7 +66,7 @@ export function WeekLane({ days, types, planned = [], goal, onOpen, className }:
 
       <ol
         aria-label="Days of this week"
-        className={cn('grid grid-cols-7 border-t-[3px] border-on-brand pt-[3px]', CHALK)}
+        className={cn('grid grid-cols-7', CHALK)}
       >
         {days.map((day) => {
           const plan = day.main ? undefined : planned.find((p) => p.activity_date === day.iso)
@@ -76,7 +79,16 @@ export function WeekLane({ days, types, planned = [], goal, onOpen, className }:
                 day.isToday && 'bg-linear-to-b from-volt/20 to-transparent to-90%',
               )}
             >
-              <div className="flex min-h-[calc(var(--ppm)*60+var(--sk)+22px)] w-full flex-col items-center justify-end border-b-[3px] border-on-brand pt-2.5 mb-2">
+              <div className="flex h-(--bar-h) w-full items-end justify-center pt-2.5">
+                {day.main && (
+                  <span
+                    aria-hidden="true"
+                    style={{ '--r': day.minutes / longest } as React.CSSProperties}
+                    className="h-[max(4px,calc(var(--r)*(var(--bar-h)-0.625rem)))] w-[min(74%,66px)] rounded-t-[11px] bg-linear-to-b from-[#34906B] to-[#1E6A4D] shadow-[inset_0_2px_0_rgb(255_255_255/0.3)]"
+                  />
+                )}
+              </div>
+              <div className="grid min-h-(--sk) w-full place-items-center pt-2 pb-1">
                 {day.main ? (
                   <Slot
                     label={`${formatDay(day.iso)}, ${nameOf(day.main.activity_type_id)}, ${day.minutes} min. Edit`}
@@ -102,14 +114,7 @@ export function WeekLane({ days, types, planned = [], goal, onOpen, className }:
                   <span
                     role="img"
                     aria-label={`${formatDay(day.iso)}, no session`}
-                    className="mb-2.5 block size-8 rounded-[10px] border-[3px] border-dashed border-[#5E8D78] sm:size-10"
-                  />
-                )}
-                {day.main && (
-                  <span
-                    aria-hidden="true"
-                    style={{ '--m': day.minutes } as React.CSSProperties}
-                    className="mt-1 h-[calc(var(--m)*var(--ppm))] w-[min(74%,66px)] rounded-t-[11px] bg-linear-to-b from-[#34906B] to-[#1E6A4D] shadow-[inset_0_2px_0_rgb(255_255_255/0.3)]"
+                    className="block size-8 rounded-[10px] border-[3px] border-dashed border-[#5E8D78] sm:size-10"
                   />
                 )}
               </div>
