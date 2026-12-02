@@ -98,8 +98,31 @@ def list_habits(
     habits = list(database.scalars(
         statement.order_by(func.lower(Habit.name), Habit.id)
     ).all())
+    habit_ids = [habit.id for habit in habits]
     # Incarcam programarea intr-o singura interogare pentru intreaga lista.
-    weekdays_by_habit = _load_weekdays(database, [habit.id for habit in habits])
+    weekdays_by_habit = _load_weekdays(database, habit_ids)
+
+    today = datetime.now(ZoneInfo("Europe/Bucharest")).date()
+    ticked_today = set(database.scalars(
+        select(HabitCompletion.habit_id).where(
+            HabitCompletion.habit_id.in_(habit_ids),
+            HabitCompletion.completion_date == today,
+        )
+    ))
+
+    def priority(habit: Habit) -> int:
+        if not habit.is_active:
+            return 3
+        due = habit.start_date <= today and (
+            habit.frequency == "daily"
+            or today.isoweekday() in weekdays_by_habit.get(habit.id, [])
+        )
+        if not due:
+            return 2
+        return 1 if habit.id in ticked_today else 0
+
+    # Sortarea este stabila, deci in fiecare grup ramane ordinea alfabetica.
+    habits.sort(key=priority)
     return [
         _habit_output(habit, weekdays_by_habit.get(habit.id, []))
         for habit in habits
