@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router'
 import { ErrorPanel } from '@/components/ErrorPanel'
 import { FormError } from '@/components/form/FormError'
 import { Button } from '@/components/ui/button'
+import { useQueryParams } from '@/hooks/use-query-params'
 import { addDays, startOfWeek, toIso } from '@/lib/dates'
 import { ActivityFields } from './components/ActivityFields'
 import { LogStage } from './components/LogStage'
@@ -23,7 +24,9 @@ function LogForm({ types, week, today }: { types: ActivityType[]; week: Activity
   const navigate = useNavigate()
   const create = useCreateActivity()
   const [error, setError] = useState<string | null>(null)
-  const form = useActivityForm({ typeId: types[0]?.id, today })
+  const { getInt } = useQueryParams()
+  const asked = types.find((t) => t.id === getInt('type'))
+  const form = useActivityForm({ typeId: (asked ?? types[0])?.id, today })
   const [typeId, duration, distance, intensity] = useWatch({
     control: form.control,
     name: ['typeId', 'duration', 'distance', 'intensity'],
