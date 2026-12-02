@@ -21,11 +21,16 @@ npm run lint
 `X-Requested-With` header) whose errors are always `ApiError` (`status`, `message`, `fieldErrors` from 422 responses).
 A 401 outside the session probes opens the "session expired" modal.
 
+`src/api/schema.d.ts` is generated from the backend's OpenAPI schema. With the backend running on :8000, run
+`npm run gen:api` after a backend change and commit the result. A feature's `types.ts` aliases the schemas it needs
+(`Goal = components['schemas']['GoalOutput']`) instead of redeclaring them. `openapi-typescript` is run through `npx`
+because its latest release only supports TypeScript 5.
+
 Each feature owns its calls in four files:
 
 | File | Holds | Example |
 |---|---|---|
-| `types.ts` | request and response shapes, matching the backend schemas | `Habit`, `HabitInput` |
+| `types.ts` | request and response shapes, aliased from the generated schema | `Goal`, `GoalInput` |
 | `api.ts` | plain async functions, no React | `habitsApi.list(params, signal)` |
 | `queries.ts` | a key factory and `queryOptions` | `habitKeys.list(params)`, `habitsQuery(params)` |
 | `mutations.ts` | `useMutation` hooks that update or invalidate the cache | `useCreateHabit()` |

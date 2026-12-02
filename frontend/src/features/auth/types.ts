@@ -1,15 +1,8 @@
-export type User = {
-  id: number
-  name: string
-  email: string
-  role: 'user' | 'admin'
-  is_active: boolean
-  email_verified: boolean
-  interests: string[]
-  avatar_url: string | null
-  created_at: string
-}
+import type { components } from '@/api/schema'
 
-export type LoginInput = { email: string; password: string }
-export type RegisterInput = { name: string; email: string; password: string }
-export type Message = { message: string }
+type Schemas = components['schemas']
+
+export type User = Schemas['UserOutput']
+export type LoginInput = Schemas['LoginInput']
+export type RegisterInput = Schemas['RegisterInput']
+export type Message = Schemas['MessageOutput']

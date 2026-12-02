@@ -1,31 +1,13 @@
-export type Intensity = 'light' | 'moderate' | 'hard'
+import type { components } from '@/api/schema'
 
-export type ActivityType = { id: number; name: string; created_at: string }
+type Schemas = components['schemas']
 
-export type Activity = {
-  id: number
-  activity_type_id: number
-  activity_date: string
-  start_time: string | null
-  duration_minutes: number | null
-  /** A decimal, so the API sends it as a string. */
-  distance_km: string | null
-  intensity: Intensity | null
-  notes: string | null
-  created_at: string
-}
+export type ActivityType = Schemas['ActivityTypeOutput']
+export type Activity = Schemas['ActivityOutput']
+export type ActivityPage = Schemas['ActivityListOutput']
+export type ActivityInput = Schemas['ActivityCreate']
 
-export type ActivityPage = { items: Activity[]; total: number; page: number; page_size: number }
-
-export type ActivityInput = {
-  activity_type_id: number
-  activity_date: string
-  start_time?: string | null
-  duration_minutes?: number | null
-  distance_km?: number | null
-  intensity?: Intensity | null
-  notes?: string | null
-}
+export type Intensity = NonNullable<Activity['intensity']>
 
 export type ActivityFilters = {
   page?: number
