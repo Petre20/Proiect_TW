@@ -24,7 +24,7 @@ type Props = { variant: 'page' | 'modal' }
 const NOT_VERIFIED_PREFIX = 'Verify your email address'
 
 export function LoginForm({ variant }: Props) {
-  const { setMode, close } = useAuthModal()
+  const { mode, setMode, close } = useAuthModal()
   const navigate = useNavigate()
   const { get } = useQueryParams()
   const location = useLocation()
@@ -50,7 +50,8 @@ export function LoginForm({ variant }: Props) {
     }
     if (variant === 'modal') {
       close()
-      await queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'auth' })
+      if (mode === 'session-expired') await queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'auth' })
+      else navigate('/dashboard')
     } else {
       navigate(safeNext(get('next')), { replace: true })
     }
