@@ -1689,6 +1689,106 @@
   }
 }
 
+.st-t-set {
+  --fx: #7c6cff;
+}
+.st-cog {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-set
+  .st-cog {
+  animation: cogturn 0.8s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-set
+  .st-spark {
+  animation-delay: 0.5s;
+}
+.st-t-dash .st-body,
+.st-t-stat .st-body,
+.st-t-learn .st-body,
+.st-t-xfer .st-body,
+.st-t-users .st-body,
+.st-t-docs .st-body {
+  transform-origin: 48px 50px;
+}
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-dash
+  .st-body,
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-stat
+  .st-body,
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-learn
+  .st-body,
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-xfer
+  .st-body,
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-users
+  .st-body,
+:is(
+    [data-fx]:hover,
+    [data-fx]:has(:focus-visible),
+    [data-fx][data-go],
+    [data-fx][aria-pressed='true']
+  )
+  .st-t-docs
+  .st-body {
+  animation: pop 0.5s var(--ease) both;
+}
+@keyframes cogturn {
+  0% {
+    transform: none;
+  }
+  55% {
+    transform: rotate(52deg);
+  }
+  78% {
+    transform: rotate(42deg);
+  }
+  100% {
+    transform: rotate(45deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sticker {
     transition: none !important;
@@ -1718,7 +1818,8 @@
   .st-shand,
   .st-crown,
   .st-chk,
-  .st-dart {
+  .st-dart,
+  .st-cog {
     animation: none !important;
   }
 }

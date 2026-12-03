@@ -243,9 +243,10 @@ h1{font-size:1.75rem} h2{font-size:1.25rem} h3{font-size:1rem}
 /* ---------- desktop: rail replaces tabbar ---------- */
 @media (min-width:1024px){
   .app{display:grid;grid-template-columns:248px 1fr;padding-bottom:0}
-  .rail{display:flex;flex-direction:column;gap:.25rem;background:var(--brand-ink);color:var(--on-brand);padding:1.4rem 1rem;position:sticky;top:0;height:100dvh}
+  .rail{display:flex;flex-direction:column;gap:.5rem;background:var(--brand-ink);color:var(--on-brand);padding:1.4rem 1rem;position:sticky;top:0;height:100dvh}
   .rail .brand{margin:0 .5rem 1.6rem;font-size:1.25rem}
   .rail a.nav{display:flex;align-items:center;gap:.8rem;min-height:48px;padding:0 .9rem;border-radius:14px;color:#C3D9CC;text-decoration:none;font-weight:700}
+  .rail a.nav .stk{flex:none;width:28px;height:28px;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
   .rail a.nav:hover{background:var(--brand-ink-2)}
   .rail a.nav[aria-current=page]{background:var(--volt);color:var(--brand-ink);box-shadow:0 4px 0 var(--volt-edge)}
   .rail .me{margin-top:auto;display:flex;align-items:center;gap:.7rem;padding:.7rem;border-radius:16px;background:var(--brand-ink-2);font-weight:700;text-decoration:none}

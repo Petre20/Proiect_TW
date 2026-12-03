@@ -1,10 +1,11 @@
-import { BarChart3, BookOpen, Goal, LayoutDashboard, ListChecks, MoreHorizontal, Plus, Activity, ArrowLeftRight, Users, FileText } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
-import { NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Avatar } from '@/components/Avatar'
 import { HurdleTrack } from '@/components/brand/HurdleTrack'
 import { Logo } from '@/components/brand/Logo'
-import { ThemeToggle } from '@/components/brand/ThemeToggle'
+import { Sticker } from '@/components/stickers/Sticker'
+import type { PageStickerKey } from '@/components/stickers/sticker-data'
 import { AuthModal } from '@/features/auth/components/AuthModal'
 import { LogoutButton } from '@/features/auth/components/LogoutButton'
 import { meQuery } from '@/features/auth/queries'
@@ -21,25 +22,29 @@ export function RootLayout() {
   )
 }
 
-const NAV = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/activities', label: 'Activities', icon: Activity },
-  { to: '/habits', label: 'Habits', icon: ListChecks },
-  { to: '/goals', label: 'Goals', icon: Goal },
-  { to: '/statistics', label: 'Statistics', icon: BarChart3 },
-  { to: '/learn', label: 'Learn', icon: BookOpen },
-  { to: '/import-export', label: 'Import / Export', icon: ArrowLeftRight },
+type RailItem = { to: string; label: string; sticker: PageStickerKey }
+
+const NAV: RailItem[] = [
+  { to: '/dashboard', label: 'Dashboard', sticker: 'dashboard' },
+  { to: '/activities', label: 'Activities', sticker: 'activities' },
+  { to: '/habits', label: 'Habits', sticker: 'habits' },
+  { to: '/goals', label: 'Goals', sticker: 'goals' },
+  { to: '/statistics', label: 'Statistics', sticker: 'statistics' },
+  { to: '/learn', label: 'Learn', sticker: 'learn' },
+  { to: '/import-export', label: 'Import / Export', sticker: 'transfer' },
 ]
-const ADMIN = [
-  { to: '/admin/users', label: 'Users', icon: Users },
-  { to: '/admin/articles', label: 'Articles', icon: FileText },
+const ADMIN: RailItem[] = [
+  { to: '/admin/users', label: 'Users', sticker: 'users' },
+  { to: '/admin/articles', label: 'Articles', sticker: 'articles' },
 ]
-const TABS = [
-  { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
-  { to: '/habits', label: 'Habits', icon: ListChecks },
+const MORE_PAGES = ['/more', '/activities', '/statistics', '/learn', '/import-export', '/settings']
+
+const TABS: ({ to: string; label: string; sticker: PageStickerKey } | null)[] = [
+  { to: '/dashboard', label: 'Home', sticker: 'dashboard' },
+  { to: '/habits', label: 'Habits', sticker: 'habits' },
   null,
-  { to: '/goals', label: 'Goals', icon: Goal },
-  { to: '/more', label: 'More', icon: MoreHorizontal },
+  { to: '/goals', label: 'Goals', sticker: 'goals' },
+  { to: '/more', label: 'More', sticker: 'more' },
 ]
 
 const railLink = ({ isActive }: { isActive: boolean }) =>
@@ -48,29 +53,33 @@ const railLink = ({ isActive }: { isActive: boolean }) =>
     isActive && 'bg-volt text-brand-ink shadow-[0_4px_0_var(--volt-edge)] hover:bg-volt',
   )
 
+function RailLink({ to, label, sticker }: RailItem) {
+  return (
+    <NavLink to={to} data-fx className={railLink}>
+      <Sticker name={sticker} className="size-7" />
+      {label}
+    </NavLink>
+  )
+}
+
 export function AppLayout() {
   const { data: user } = useQuery(meQuery)
   const hideNav = useHideOnScroll()
+  const { pathname } = useLocation()
+  const inMore = pathname !== '/activities/log' && MORE_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`))
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[248px_1fr]">
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-1 bg-brand-ink p-4 text-on-brand lg:flex" aria-label="Sidebar">
+      <aside className="sticky top-0 hidden h-dvh flex-col gap-2 bg-brand-ink p-4 text-on-brand lg:flex" aria-label="Sidebar">
         <Logo onDark className="mb-6 px-2 text-on-brand" />
-        {NAV.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={railLink}><Icon className="size-5" />{label}</NavLink>
-        ))}
+        {NAV.map((item) => <RailLink key={item.to} {...item} />)}
         <p className="mt-4 px-3.5 text-xs font-bold uppercase tracking-wide text-on-brand-muted/70">Admin</p>
-        {ADMIN.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={railLink}><Icon className="size-5" />{label}</NavLink>
-        ))}
+        {ADMIN.map((item) => <RailLink key={item.to} {...item} />)}
         <div className="mt-auto flex items-center justify-between rounded-2xl bg-brand-ink-2 p-3">
-          <NavLink to="/profile" className="flex min-w-0 items-center gap-2.5 font-bold">
+          <NavLink to="/settings" className="flex min-w-0 items-center gap-2.5 font-bold">
             <Avatar name={user?.name ?? ''} src={user?.avatar_url ?? null} className="size-9" />
-            <span className="truncate">{user?.name ?? 'Profile'}</span>
+            <span className="truncate">{user?.name ?? 'Settings'}</span>
           </NavLink>
-          <div className="flex items-center gap-1">
-            <ThemeToggle className="text-on-brand hover:bg-brand-ink" />
-            <LogoutButton showLabel={false} variant="ghost" className="text-on-brand hover:bg-brand-ink" />
-          </div>
+          <LogoutButton showLabel={false} variant="ghost" className="text-on-brand hover:bg-brand-ink" />
         </div>
       </aside>
 
@@ -92,9 +101,13 @@ export function AppLayout() {
           t ? (
             <NavLink
               key={t.to} to={t.to}
-              className={({ isActive }) => cn('grid min-h-14 justify-items-center gap-0.5 py-2 text-xs font-bold text-on-brand-muted', isActive && 'text-volt')}
+              className={({ isActive }) => {
+                const active = t.to === '/more' ? inMore : isActive
+                return cn('grid min-h-14 justify-items-center gap-0.5 py-2 text-xs font-bold text-on-brand-muted', active && 'text-volt')
+              }}
             >
-              <t.icon className="size-5" />{t.label}
+              <Sticker name={t.sticker} className="size-7" />
+              {t.label}
             </NavLink>
           ) : (
             <NavLink

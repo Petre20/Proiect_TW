@@ -35,15 +35,21 @@ def ico(name, cls="i"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#{name}"/></svg>'
 
 
-NAV = [("dashboard", "Dashboard", "home"), ("activities", "Activities", "activity"), ("habits", "Habits", "habit"),
-       ("goals", "Goals", "goal"), ("statistics", "Statistics", "stats"), ("learn", "Learn", "learn"),
-       ("import", "Import / Export", "transfer")]
+NAV = [("dashboard", "Dashboard", "dash"), ("activities", "Activities", "act"), ("habits", "Habits", "hab"),
+       ("goals", "Goals", "goal"), ("statistics", "Statistics", "stat"), ("learn", "Learn", "learn"),
+       ("import", "Import / Export", "xfer")]
+
+
+def rail_art(key):
+    import stickers as S
+    t = next(p for p in S.PAGES if p[0] == key)
+    return S.sticker(t[2](t[3]), key, ("", ""))
 MORE_GROUP = {"more", "activities", "statistics", "learn", "import"}
 
 
 def shell(title, active, body, *, tabbar=True, head="", script="", lang_desc="WellTrack"):
     rail = "".join(
-        f'<a class="nav" href="{k}.html"{" aria-current=\"page\"" if k == active else ""}>{ico(i)}{n}</a>'
+        f'<a class="nav" href="{k}.html"{" aria-current=\"page\"" if k == active else ""}>{rail_art(i)}{n}</a>'
         for k, n, i in NAV)
     def tab(href, key, label, icon):
         cur = ' aria-current="page"' if (active == key or (key == "more" and active in MORE_GROUP)) else ""
@@ -63,7 +69,7 @@ def shell(title, active, body, *, tabbar=True, head="", script="", lang_desc="We
 <div class="app">
 <aside class="rail" aria-label="Sidebar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a>{rail}
 <a class="streak streak-rail" href="streak-history.html">{ico("flame")}13<span class="sr"> day streak</span><span aria-hidden="true">day streak</span></a>
-<a class="me" href="profile.html"><span class="avatar" aria-hidden="true">AP</span>Ana Popescu</a></aside>
+<a class="me" href="settings.html"><span class="avatar" aria-hidden="true">AP</span>Ana Popescu</a></aside>
 <div class="main">
 <header class="topbar"><a class="brand" href="dashboard.html">{LOGO}WellTrack</a><span class="topright"><a class="streak" href="streak-history.html">{ico("flame")}13<span class="sr"> day streak</span></a><a class="avatar" href="more.html" aria-label="Ana Popescu, account">AP</a></span></header>
 {body}
@@ -185,7 +191,7 @@ def more():
         return f'<a class="row-link" href="{href}">{ico(icon)}<span class="grow"><b>{label}</b>{f"<br><span class=muted>{sub}</span>" if sub else ""}</span>{ico("chev")}</a>'
     body = f"""<main class="page" id="main"><div class="pagehead"><div><h1>More</h1></div></div>
 <section class="card" style="padding:.4rem 1.1rem"><div class="rows">
-{item("activities.html", "activity", "Activities", "42 sessions logged")}{item("statistics.html", "stats", "Statistics", "Week and month")}{item("learn.html", "learn", "Learn", "Articles picked for running and routines")}{item("import.html", "transfer", "Import / Export", "CSV")}{item("profile.html", "user", "Profile and settings")}
+{item("activities.html", "activity", "Activities", "42 sessions logged")}{item("statistics.html", "stats", "Statistics", "Week and month")}{item("learn.html", "learn", "Learn", "Articles picked for running and routines")}{item("import.html", "transfer", "Import / Export", "CSV")}{item("settings.html", "user", "Settings", "Profile, appearance and account")}
 </div></section>
 <a class="btn danger block" href="login.html" style="margin-top:.4rem">{ico("logout")}Log out</a></main>"""
     css = "<style>.row-link{text-decoration:none;min-height:72px}.row-link b{font-weight:800}</style>"
@@ -281,7 +287,7 @@ def simple_stub(title, active, h, p):
 
 def index():
     shots = [("landing", "Landing"), ("dashboard", "Dashboard"), ("habits", "Habits"), ("log", "Log activity"), ("log-error", "Log: error"), ("log-saved", "Log: saved"), ("goals", "Goals"), ("goals-empty", "Goals: empty"), ("goal-new", "New goal"), ("goal-created", "Goal created"), ("goal-reached", "Goals reached"), ("goal-reached-one", "Goal reached: one"), ("goal-reached-many", "Goals reached: many"), ("statistics", "Statistics"), ("activities", "Activities"), ("activities-edit", "Edit activity"),
-             ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("login", "Log in"), ("onboarding", "Onboarding"),
+             ("dashboard-comeback", "Comeback state"), ("activities-empty", "Empty state"), ("more", "More"), ("settings", "Settings"), ("settings-appearance", "Settings: appearance"), ("settings-account", "Settings: account"), ("login", "Log in"), ("onboarding", "Onboarding"),
              ("not-found", "Not found"), ("not-found-guest", "Not found: guest"), ("not-found-habit", "Not found: habit")]
     ph = "".join(f'<figure><iframe src="{k}.html" title="{n} on phone" loading="lazy"></iframe><figcaption>{n}</figcaption></figure>' for k, n in shots)
     desk = "".join(f'<a class="btn line sm" href="{k}.html">{n}</a>' for k, n in shots)
@@ -306,6 +312,7 @@ import habits_screen
 import log_screen
 import notfound_screen
 import pickers_screen
+import settings_screen
 import streaks
 from types import SimpleNamespace
 
@@ -315,7 +322,6 @@ PAGES = {
     "login": login(), "onboarding": onboarding(),
     "learn": simple_stub("Learn", "learn", "Learn", "Short articles matched to your interests."),
     "import": simple_stub("Import / Export", "import", "Import / Export", "Move your activities in and out as CSV."),
-    "profile": simple_stub("Profile", "more", "Profile and settings", "Account, password and your data."),
 }
 PAGES.update(activities_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(dashboard_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
@@ -325,6 +331,7 @@ PAGES.update(goals_page.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(goals_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(goals_reached.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(pickers_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
+PAGES.update(settings_screen.make_pages(SimpleNamespace(shell=shell, ico=ico)))
 PAGES.update(notfound_screen.make_pages(SimpleNamespace(ico=ico, logo=LOGO, sprite=SPRITE)))
 PAGES.update(streaks.make_pages(SimpleNamespace(shell=shell, ico=ico, minutes_chart=minutes_chart, streak=streak, D1=D1, DAYS=DAYS)))
 for name, html in PAGES.items():

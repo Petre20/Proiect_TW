@@ -1,5 +1,5 @@
 """Sticker sheet spike: activity-type art drawn as SVG. Run: python3 stickers.py  ->  stickers.html"""
-from math import hypot, sqrt
+from math import cos, hypot, pi, sin, sqrt
 from pathlib import Path
 
 INK = "#0F3D2E"
@@ -535,17 +535,119 @@ def art_sadgoal(c="#F0463C"):
     ]
 
 
+def gear(cx, cy, r_out, r_in, teeth):
+    step = 2 * pi / teeth
+    base, tip = step * .3, step * .17
+    pt = lambda r, a: f"{cx + r * cos(a):.1f} {cy + r * sin(a):.1f}"
+    d = f"M{pt(r_in, -base)}"
+    for i in range(teeth):
+        a = i * step
+        d += f"L{pt(r_out, a - tip)}L{pt(r_out, a + tip)}L{pt(r_in, a + base)}"
+        d += f"A{r_in} {r_in} 0 0 1 {pt(r_in, a + step - base)}"
+    return d + "z"
+
+
+def art_set(c="#7C6CFF"):
+    return [
+        group(None,
+              fill(gear(48, 52, 34, 26, 8), c),
+              detail("M22 40Q26 31 35 26", "#fff", 3.4, .6),
+              cls="cog"),
+        fill(circ(48, 52, 14), CREAM, 2.6),
+        fill(circ(48, 52, 5.5), VOLT, 2.4),
+    ]
+
+
+def art_dash(c="#3D8BFF"):
+    return [
+        fill("M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z", CREAM),
+        fill("M23 23H46V46H23Z", c, 2.6),
+        fill("M52 23H73V36H52Z", VOLT, 2.6),
+        fill("M52 42H73V73H52Z", "#FFC23D", 2.6),
+        fill("M23 52H46V73H23Z", "#FF7A3D", 2.6),
+        detail("M28 29H38", "#fff", 3, .7),
+    ]
+
+
+def art_stat(c="#9B6BFF"):
+    return [
+        fill("M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z", CREAM),
+        fill("M24 54H36V70H24Z", c, 2.6),
+        fill("M42 40H54V70H42Z", c, 2.6),
+        fill("M60 26H72V70H60Z", VOLT, 2.6),
+        detail("M20 74H76", INK, 2.6, .35),
+        detail("M25 31H44", INK, 2.6, .35),
+    ]
+
+
+def art_learn(c="#FFC23D"):
+    return [
+        fill("M10 28Q32 18 48 28Q64 18 86 28V76Q64 68 48 78Q32 68 10 76Z", c),
+        fill("M16 33Q34 26 46 34V72Q34 65 16 69Z", CREAM, 2.6),
+        fill("M80 33Q62 26 50 34V72Q62 65 80 69Z", CREAM, 2.6),
+        detail("M21 43Q30 40 40 44M21 52Q30 49 40 53M21 61Q30 58 40 62", INK, 2.6, .35),
+        detail("M56 44Q66 40 75 43M56 53Q66 49 75 52", INK, 2.6, .35),
+    ]
+
+
+def art_xfer(c="#19B8AE"):
+    return [
+        fill("M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z", c),
+        line("M34 68V30M24 40L34 28L44 40", CREAM, 6),
+        line("M62 28V66M52 56L62 68L72 56", VOLT, 6),
+    ]
+
+
+def art_users(c="#3D8BFF"):
+    return [
+        fill("M44 80Q44 55 63 55Q82 55 82 80Z", "#9B6BFF"),
+        fill(circ(63, 35, 12), CREAM),
+        fill("M12 86Q12 60 36 60Q60 60 60 86Z", c),
+        fill(circ(36, 39, 14), CREAM),
+        detail("M24 74Q26 68 31 65", "#fff", 3, .55),
+    ]
+
+
+def art_docs(c="#E8506E"):
+    return [
+        fill("M24 12H58L78 32V82Q78 88 72 88H24Q18 88 18 82V18Q18 12 24 12Z", CREAM),
+        fill("M58 12V28Q58 32 62 32H78Z", c, 2.6),
+        fill("M27 42H53V50H27Z", c, 2.4),
+        detail("M27 61H69M27 71H69M27 80H52", INK, 3, .35),
+    ]
+
+
+def art_more(c="#FF9A4D"):
+    return [
+        fill("M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z", c),
+        fill(circ(29, 48, 6.5), CREAM, 2.6),
+        fill(circ(48, 48, 6.5), CREAM, 2.6),
+        fill(circ(67, 48, 6.5), CREAM, 2.6),
+        detail("M22 24Q25 21 34 21", "#fff", 3, .6),
+    ]
+
+
 PAGES = [
     ("act", "Activities", art_act, "#FF7A3D", "#FFE6D6", "#7A3008", "the hand sweeps, the crown clicks"),
     ("hab", "Habits", art_hab, "#34D3A3", "#D5F7EA", "#0B5B43", "the check stamps down"),
     ("goal", "Goals", art_goal, "#F0463C", "#FFE0DE", "#7A1D17", "a dart thunks into the bullseye"),
     ("sad", "Sad goal", art_sadgoal, "#F0463C", "#FFE0DE", "#7A1D17", "it sobs, tears roll down"),
+    ("set", "Settings", art_set, "#7C6CFF", "#E6E3FF", "#2E2480", "the gear clicks one notch"),
+    ("dash", "Dashboard", art_dash, "#3D8BFF", "#DCEBFF", "#17408A", "the tiles pop"),
+    ("stat", "Statistics", art_stat, "#9B6BFF", "#EBE2FF", "#3B1E8A", "the bars pop"),
+    ("learn", "Learn", art_learn, "#FFC23D", "#FFF0C9", "#6B4A00", "the book pops"),
+    ("xfer", "Transfer", art_xfer, "#19B8AE", "#D2F3F0", "#0B5C57", "the arrows pop"),
+    ("users", "Users", art_users, "#3D8BFF", "#DCEBFF", "#17408A", "the pair pops"),
+    ("docs", "Articles", art_docs, "#E8506E", "#FFDDE4", "#7A1730", "the page pops"),
+    ("more", "More", art_more, "#FF9A4D", "#FFE9D6", "#7A3A08", "the dots pop"),
 ]
 FX.update({
     "act": ("", sparks([(12, 34, 5.5), (86, 28, 5), (89, 66, 4)])),
     "hab": ("", sparks([(9, 52, 4.5), (88, 12, 5), (91, 54, 4)])),
     "goal": ('<circle class="ring r1" cx="46" cy="54" r="26"/>', sparks([(10, 24, 5), (88, 66, 4.5), (14, 86, 4)])),
     "sad": ("", "".join(f'<circle class="tear k{i + 1}" cx="{x}" cy="{y}" r="2.6"/>' for i, (x, y) in enumerate([(34, 62), (58, 62), (34, 66), (58, 66)]))),
+    "set": ("", sparks([(9, 22, 5), (89, 30, 4.5), (87, 84, 4)])),
+    **{k: ("", "") for k in ("dash", "stat", "learn", "xfer", "users", "docs", "more")},
 })
 
 CSS = """
@@ -775,7 +877,15 @@ body{padding:0}
 @keyframes sob{0%,100%{transform:none}20%{transform:translateY(2px) scale(1.02,.96)}40%{transform:translateY(-1px)}60%{transform:translateY(2px) scale(1.02,.96)}80%{transform:translateY(-1px)}}
 @keyframes cry{0%{opacity:0;translate:0 -4px;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;translate:0 24px}}
 
-@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart{animation:none!important}}
+.t-set{--fx:#7C6CFF}
+.cog{transform-box:fill-box;transform-origin:center}
+@GO .t-set .cog{animation:cogturn .8s cubic-bezier(.3,.8,.3,1) both}
+@GO .t-set .spark{animation-delay:.5s}
+.t-dash .body,.t-stat .body,.t-learn .body,.t-xfer .body,.t-users .body,.t-docs .body{transform-origin:48px 50px}
+@GO .t-dash .body,@GO .t-stat .body,@GO .t-learn .body,@GO .t-xfer .body,@GO .t-users .body,@GO .t-docs .body{animation:pop .5s var(--ease) both}
+@keyframes cogturn{0%{transform:none}55%{transform:rotate(52deg)}78%{transform:rotate(42deg)}100%{transform:rotate(45deg)}}
+
+@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart,.cog{animation:none!important}}
 """.replace("@GO", ":is(.tile:hover,.tile.go,.pk[aria-pressed=true])")
 
 JS = """<script>
@@ -814,7 +924,11 @@ def picker(selected=0):
     return f'<div class="picker" role="group" aria-label="Type">{out}</div>'
 
 
-SUBS = {"act": "Every session you have logged.", "hab": "Tap a day to tick it off.", "goal": "What you are aiming for."}
+SUBS = {"act": "Every session you have logged.", "hab": "Tap a day to tick it off.", "goal": "What you are aiming for.",
+        "sad": "Nothing reached yet.", "set": "Make WellTrack yours.",
+        "dash": "Your day at a glance.", "stat": "Your weeks in numbers.", "learn": "Short reads that help.",
+        "xfer": "Move your data in and out.", "users": "Everyone who signed up.", "docs": "What the Learn page shows.",
+        "more": "Everything else."}
 
 
 def heads(small=False):

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F3D2E"><title>Settings · WellTrack</title>
+<script src="theme.js"></script><link rel="stylesheet" href="globals.css"><link rel="stylesheet" href="activities.css"><style>/* ---- select effects: art layers are .fxb (behind) and .fxf (in front); .body is the sticker itself ---- */
+.fxb,.fxf{pointer-events:none}
+.fxb path,.fxb circle{fill:none;stroke:var(--fx);stroke-linecap:round}
+.t-read{--fx:#E8506E}.t-water{--fx:#29B6F6}.t-sleep{--fx:#5B66E8}.t-med{--fx:#6FA27C}.t-apple{--fx:#F0463C}.t-meal{--fx:#A3C21B}.t-jrnl{--fx:#1D6A4E}.t-vit{--fx:#43B04A}
+.t-run{--fx:#FF6B3D}.t-cyc{--fx:#3D8BFF}.t-swm{--fx:#19B8AE}.t-yog{--fx:#9B6BFF}.t-gym{--fx:#E0A100}.t-wlk{--fx:#7CC62E}
+.body{transform-origin:48px 80px}
+.spin,.pl,.pr,.ring,.spark,.hit,.dy,.dust circle,.z1,.z2,.f1,.f2,.f3,.drop,.rip,.pen{transform-box:fill-box;transform-origin:center}
+.pg,.sprout{transform-box:fill-box}.pg{transform-origin:0 50%}.sprout{transform-origin:50% 100%}
+.wind path,.wave,.ring,.spark,.hit,.dy,.dust circle,.rip,.scr,.steam path,.bird{opacity:0}
+.wind path{stroke-width:3.6}
+
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-run .body{animation:run-go .85s var(--ease) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-run .wind path,:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-cyc .wind path{animation:wind .7s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .wind path:nth-child(2){animation-delay:.07s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .wind path:nth-child(3){animation-delay:.14s}
+@keyframes run-go{0%{transform:none}22%{transform:translate(-4px,2px) rotate(-6deg)}55%{transform:translate(9px,-7px) rotate(5deg)}100%{transform:none}}
+@keyframes wind{0%{opacity:0;translate:14px 0}25%{opacity:1}100%{opacity:0;translate:-14px 0}}
+
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-cyc .body{animation:ride .9s var(--ease) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-cyc .spin{animation:spin .95s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ride{0%{transform:none}25%{transform:translate(-3px,0) rotate(-2deg)}60%{transform:translate(8px,0) rotate(2deg)}100%{transform:none}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(540deg)}}
+
+.wave{stroke-width:3.2}.wave.w2{stroke-width:2.6}
+.dy{fill:#fff;stroke:var(--fx);stroke-width:1.8}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-swm .body{animation:bob 1s var(--ease) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-swm .wave{animation:wave 1.1s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-swm .wave.w2{animation-delay:.1s}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-swm .dx{animation:dx .85s linear both;animation-delay:calc(var(--d) + .1s)}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-swm .dy{animation:dy .85s both;animation-delay:calc(var(--d) + .1s)}
+@keyframes bob{0%{transform:none}28%{transform:translate(0,6px) rotate(-3deg)}58%{transform:translate(0,-5px) rotate(2deg)}100%{transform:none}}
+@keyframes wave{0%{opacity:0;translate:-10px 0}25%{opacity:1}75%{opacity:1;translate:6px 0}100%{opacity:0;translate:10px 0}}
+@keyframes dx{from{translate:0 0}to{translate:var(--dx) 0}}
+@keyframes dy{0%{translate:0 0;opacity:0;scale:.4;animation-timing-function:cubic-bezier(.2,.8,.4,1)}12%{opacity:1;scale:1}
+  45%{translate:0 var(--dy);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{translate:0 12px;opacity:0}}
+
+.ring{stroke-width:3.4}
+.spark{fill:var(--fx);stroke:none}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-yog .body{animation:breathe 1.2s ease-in-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .ring{animation:aura 1.1s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .ring.r2{animation-delay:.2s}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .spark{animation:rise 1.1s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .spark.s2{animation-delay:.15s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .spark.s3{animation-delay:.3s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .spark.s4{animation-delay:.45s}
+@keyframes breathe{0%{transform:none}45%{transform:scale(1.07,1.04)}100%{transform:none}}
+@keyframes aura{0%{opacity:1;transform:scale(.72)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes rise{0%{opacity:0;transform:translateY(6px) scale(.3)}30%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-16px) scale(.6)}}
+
+.hit path{fill:none;stroke:var(--fx);stroke-width:3;stroke-linecap:round}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-gym .body{animation:lift 1s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-gym .hit{animation:impact .5s ease-out .5s both}
+@keyframes lift{0%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}30%{transform:translate(0,-17px) rotate(-5deg);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+  52%{transform:translate(0,1px) scale(1.1,.86);animation-timing-function:cubic-bezier(.22,1,.36,1)}70%{transform:translate(0,-3px) scale(.98,1.04)}100%{transform:none}}
+@keyframes impact{0%{opacity:0;transform:scale(.6)}20%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+
+.dust circle{fill:var(--fx)}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-wlk .pl{animation:step .55s var(--ease) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-wlk .pr{animation:step .55s var(--ease) .28s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-wlk .dust circle{animation:puff .6s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-wlk .dust circle:nth-child(1){animation-delay:.12s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-wlk .dust circle:nth-child(2){animation-delay:.2s}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-wlk .dust circle:nth-child(3){animation-delay:.4s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-wlk .dust circle:nth-child(4){animation-delay:.48s}
+@keyframes step{0%{transform:none}40%{transform:translateY(-5px) scale(1.12)}100%{transform:none}}
+@keyframes puff{0%{opacity:0;transform:scale(.3)}30%{opacity:.7}100%{opacity:0;transform:translateY(-6px) scale(1.6)}}
+
+/* ---- habit stickers ---- */
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-read .pg{animation:flutter .75s ease-in-out both}
+@keyframes flutter{0%{transform:none}45%{transform:scaleX(.2) skewY(-10deg)}100%{transform:none}}
+
+.rip{fill:none;stroke:#fff;stroke-width:2.6}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-water .drop{animation:fall .95s ease-in both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-water .body{animation:slosh .95s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-water .rip{animation:rip .95s ease-out both}
+@keyframes fall{0%{transform:none;opacity:1}48%{transform:translate(-36px,22px) scale(.8);opacity:1}54%{transform:translate(-36px,22px) scale(.2);opacity:0}84%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+@keyframes slosh{0%,48%{transform:none}60%{transform:translateY(2px) scale(1.03,.97)}80%{transform:translateY(-1px) scale(.99,1.01)}100%{transform:none}}
+@keyframes rip{0%,48%{opacity:0;transform:scale(.3)}58%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sleep .body{animation:rock 1.1s ease-in-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sleep .z1{animation:zpop .8s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sleep .z2{animation:zpop .8s ease-out .14s both}
+@keyframes rock{0%{transform:none}30%{transform:rotate(-6deg)}65%{transform:rotate(5deg)}100%{transform:none}}
+@keyframes zpop{0%{transform:none}35%{transform:translate(2px,-6px) scale(1.3)}100%{transform:none}}
+
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-med .body{animation:breathe 1.2s ease-in-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-med .sprout{animation:sway 1s ease-in-out both}
+@keyframes sway{0%{transform:none}30%{transform:rotate(-10deg)}65%{transform:rotate(8deg)}100%{transform:none}}
+
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-apple .body{animation:bounce .9s both}
+@keyframes bounce{0%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}30%{transform:translate(0,-12px) scale(.96,1.05);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+  55%{transform:scale(1.1,.88);animation-timing-function:cubic-bezier(.22,1,.36,1)}75%{transform:translate(0,-3px) scale(.99,1.02)}100%{transform:none}}
+
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-meal .f1{animation:hop .5s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-meal .f2{animation:hop .5s ease-out .12s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-meal .f3{animation:hop .5s ease-out .24s both}
+.steam path{fill:none;stroke:var(--fx);stroke-width:3;stroke-linecap:round}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-meal .steam path{animation:steam 1s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-meal .steam path:nth-child(2){animation-delay:.12s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-meal .steam path:nth-child(3){animation-delay:.24s}
+@keyframes hop{0%{transform:none}40%{transform:translateY(-8px) scale(1.06)}100%{transform:none}}
+@keyframes steam{0%{opacity:0;translate:0 6px}30%{opacity:.9}100%{opacity:0;translate:0 -9px}}
+
+.scr{fill:none;stroke:#D8F45A;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-jrnl .pen{animation:scribble 1s ease-in-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-jrnl .scr{animation:write 1s ease-in-out both}
+@keyframes scribble{0%{transform:none}15%{transform:translate(-4px,0)}30%{transform:translate(4px,0)}45%{transform:translate(-4px,0)}60%{transform:translate(4px,0)}78%{transform:translate(-3px,0)}100%{transform:none}}
+@keyframes write{0%{opacity:1;stroke-dashoffset:1}70%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+
+.t-vit .body{transform-origin:48px 52px}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-vit .body{animation:rattle .7s ease-in-out both}
+@keyframes rattle{0%{transform:none}15%{transform:rotate(-7deg)}30%{transform:rotate(6deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}100%{transform:none}}
+
+/* ---- habit stickers, batch 2 ---- */
+.t-tidy{--fx:#1FA37E}.t-study{--fx:#F0463C}.t-sugar{--fx:#E5383B}.t-outdoors{--fx:#0B4F7A}.t-screen{--fx:#D8F45A}
+.t-tidy .body{transform-origin:62px 18px}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-tidy .body{animation:sweep .9s ease-in-out both}
+@keyframes sweep{0%{transform:none}22%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}78%{transform:rotate(-6deg)}100%{transform:none}}
+
+.hand{transform-box:view-box;transform-origin:68px 65px}
+.tom,.slash,.sun,.pwr,.pls{transform-box:fill-box;transform-origin:center}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-study .hand{animation:tick .9s cubic-bezier(.5,0,.2,1) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-study .tom{animation:ding .5s ease-out .7s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-study .spark{animation-delay:.75s}
+@keyframes tick{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes ding{0%{transform:none}40%{transform:translateY(-6px) rotate(-6deg)}70%{transform:rotate(5deg)}100%{transform:none}}
+
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sugar .slash{animation:slam .5s cubic-bezier(.3,1.4,.5,1) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sugar .body{animation:nope .8s ease-in-out .4s both}
+.t-sugar .body{transform-origin:48px 48px}
+@keyframes slam{0%{opacity:0;transform:scale(1.8)}60%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:none}}
+@keyframes nope{0%{transform:none}20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}100%{transform:none}}
+
+.bird{fill:none;stroke:var(--fx);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-outdoors .sun{animation:sunspin 1s cubic-bezier(.3,.7,.2,1) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-outdoors .bird{animation:fly 1.2s ease-in-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-outdoors .bird.b2{animation-delay:.2s}
+@keyframes sunspin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(45deg) scale(1.18)}100%{transform:rotate(90deg) scale(1)}}
+@keyframes fly{0%{opacity:0;translate:-22px 6px}20%{opacity:1}80%{opacity:1}100%{opacity:0;translate:30px -6px}}
+
+.pls{fill:none;stroke:var(--fx);stroke-width:3;opacity:0}
+.flash{fill:#fff;opacity:0}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-screen .flash{animation:flash .5s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-screen .pwr{animation:pwr .8s cubic-bezier(.34,1.56,.64,1) .25s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-screen .pls{animation:aura .9s ease-out .25s both}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+@keyframes pwr{0%{transform:none}40%{transform:scale(1.35)}100%{transform:none}}
+
+/* ---- page stickers: Activities, Habits, Goals ---- */
+.t-act{--fx:#FF7A3D}.t-hab{--fx:#1FA37E}.t-goal{--fx:#F0463C}
+.shand{transform-box:view-box;transform-origin:48px 58px}
+.crown,.chk,.dart{transform-box:fill-box;transform-origin:center}
+.t-act .body{transform-origin:48px 58px}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-act .crown{animation:press .4s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-act .shand{animation:sweepfull 1s cubic-bezier(.3,.7,.2,1) .15s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-act .body{animation:pop .5s var(--ease) 1s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-act .spark{animation-delay:1s}
+@keyframes press{0%{transform:none}45%{transform:translateY(5px)}100%{transform:none}}
+@keyframes sweepfull{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:none}40%{transform:scale(1.07)}100%{transform:none}}
+
+.chk{opacity:1}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-hab .chk{animation:stamp .6s cubic-bezier(.3,1.4,.5,1) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-hab .body{animation:thud .5s ease-out .22s both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-hab .spark{animation-delay:.3s}
+@keyframes stamp{0%{opacity:0;transform:scale(2.1) rotate(-14deg)}55%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:none}}
+@keyframes thud{0%{transform:none}35%{transform:translateY(2px) scale(1.02,.98)}100%{transform:none}}
+
+.t-goal .body{transform-origin:46px 54px}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-goal .dart{animation:fling .75s cubic-bezier(.2,.8,.3,1) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-goal .body{animation:thunk .9s ease-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-goal .ring{animation-delay:.42s}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-goal .spark.s1{animation-delay:.45s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-goal .spark.s2{animation-delay:.55s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-goal .spark.s3{animation-delay:.65s}
+@keyframes fling{0%{opacity:0;transform:translate(30px,-30px)}25%{opacity:1}55%{transform:translate(-3px,3px)}70%{transform:translate(1px,-1px)}100%{opacity:1;transform:none}}
+@keyframes thunk{0%,45%{transform:none}55%{transform:rotate(-4deg) scale(.97)}75%{transform:rotate(2deg)}100%{transform:none}}
+
+.t-sad{--fx:#29B6F6}
+.t-sad .body{transform-origin:46px 50px}
+.tear{transform-box:fill-box;transform-origin:center;opacity:0;fill:#7FD3FF;stroke:var(--fx);stroke-width:1.6}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .body{animation:sob 1s ease-in-out both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear{animation:cry 1s ease-in both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear.k2{animation-delay:.12s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear.k3{animation-delay:.45s}:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-sad .tear.k4{animation-delay:.57s}
+@keyframes sob{0%,100%{transform:none}20%{transform:translateY(2px) scale(1.02,.96)}40%{transform:translateY(-1px)}60%{transform:translateY(2px) scale(1.02,.96)}80%{transform:translateY(-1px)}}
+@keyframes cry{0%{opacity:0;translate:0 -4px;scale:.5}20%{opacity:1;scale:1}100%{opacity:0;translate:0 24px}}
+
+.t-set{--fx:#7C6CFF}
+.cog{transform-box:fill-box;transform-origin:center}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-set .cog{animation:cogturn .8s cubic-bezier(.3,.8,.3,1) both}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-set .spark{animation-delay:.5s}
+.t-dash .body,.t-stat .body,.t-learn .body,.t-xfer .body,.t-users .body,.t-docs .body{transform-origin:48px 50px}
+:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-dash .body,:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-stat .body,:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-learn .body,:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-xfer .body,:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-users .body,:is(.fx:hover,.fx:has(:focus-visible),.fx.go,.pk[aria-pressed=true]) .t-docs .body{animation:pop .5s var(--ease) both}
+@keyframes cogturn{0%{transform:none}55%{transform:rotate(52deg)}78%{transform:rotate(42deg)}100%{transform:rotate(45deg)}}
+
+@media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart,.cog{animation:none!important}}
+
+main.page{grid-template-columns:minmax(0,1fr)}
+.set{display:grid;gap:1rem}
+.set-head{display:flex;align-items:center;gap:.9rem;padding:.2rem 0}
+.set-ht{min-width:0}.set-ht h1{margin:0}.set-ht p{color:var(--muted-foreground);margin-top:.15rem}
+.set-head .stk{width:56px;height:56px;--tilt:-6deg}
+.set-list{display:grid;gap:1rem;align-content:start;min-width:0}
+.set-nav{display:grid;gap:.7rem}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;min-height:76px;padding:.7rem .9rem;
+  border:2px solid var(--border);border-radius:20px;background:var(--control);box-shadow:0 4px 0 var(--control-edge);color:var(--foreground);text-decoration:none;
+  transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .2s}
+.srow:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--control-edge)}
+.srow:active{transform:translateY(3px);box-shadow:0 1px 0 var(--control-edge)}
+.srow .stk{width:48px;height:48px}
+.sr-t{min-width:0}
+.sr-t b{display:block;font:800 1rem/1.2 var(--font-display);letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-t small{display:block;color:var(--muted-foreground);font-weight:600;margin-top:.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow>.i{color:var(--muted-foreground)}
+.set-pane{display:grid;gap:1rem;align-content:start;min-width:0;max-width:640px}
+.pane-h{display:grid;gap:.1rem}
+.pane-h h2{margin:0}
+.back{display:inline-flex;align-items:center;gap:.2rem;min-height:44px;margin-left:-.4rem;padding:0 .6rem 0 .3rem;border-radius:12px;font-weight:800;color:var(--muted-foreground);text-decoration:none;width:fit-content}
+.back:hover{color:var(--foreground);background:var(--muted)}
+.back .i{rotate:180deg}
+.pane-card{display:grid;gap:0}
+.pane-card h3{font:800 1.125rem var(--font-display);margin-bottom:.8rem}
+.pane-card .field:last-child{margin-bottom:0}
+.pane-card>.btn{justify-self:start;margin-top:.4rem}
+.photo{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem;margin-bottom:1.2rem}
+.avatar.big{width:96px;height:96px;border-radius:30px;font-size:2rem;box-shadow:0 5px 0 #06241A}
+.photo-t{display:grid;gap:.5rem;min-width:0}
+.photo-b{display:flex;gap:.5rem;flex-wrap:wrap}
+.photo-b .btn.ghost{border:0;outline:0;background-image:none}
+.pw{position:relative}.pw .input{padding-right:3.6rem}
+.eye{position:absolute;right:.3rem;top:4px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted-foreground);display:grid;place-items:center;cursor:pointer}
+.eye:hover{background:var(--muted);color:var(--foreground)}
+.eye:focus-visible{outline:3px solid var(--ring);outline-offset:1px}
+.mail{font-weight:700;overflow-wrap:anywhere;margin-bottom:.2rem}
+.gnote{display:flex;gap:.7rem;align-items:flex-start;font-weight:600}
+.gnote .i{flex:none;margin-top:.1rem;color:var(--go)}
+.lab{font-weight:700;font-size:.9375rem}
+@media (max-width:1023.98px){
+  .is-index .set-pane{display:none}
+  .is-section .set-list{display:none}
+}
+@media (min-width:1024px){
+  .set{grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:2.4rem;align-items:start}
+  .set-list{position:sticky;top:1.8rem}
+  .back{display:none}
+  .srow.on,.srow[aria-current=page]{background:var(--muted);border-color:var(--brand-ink);box-shadow:0 4px 0 var(--brand-ink);transform:translateY(-1px)}
+  [data-theme=dark] .srow.on,[data-theme=dark] .srow[aria-current=page]{border-color:var(--volt);box-shadow:0 4px 0 var(--volt-edge)}
+  .srow.on>.i,.srow[aria-current=page]>.i{color:var(--foreground)}
+}
+@media (prefers-reduced-motion:reduce){.srow{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="habit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="stats" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+<symbol id="learn" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="transfer" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+<symbol id="logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+</defs></svg>
+<div class="app">
+<aside class="rail" aria-label="Sidebar"><a class="brand" href="dashboard.html"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#D8F45A"/><path d="M9 24V11M23 24V11M7 12.5h18M7 18.5h18" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round"/></svg>WellTrack</a><a class="nav" href="dashboard.html"><svg class="stk t-dash" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M23 23H46V46H23Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M52 23H73V36H52Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M52 42H73V73H52Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M23 52H46V73H23Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M23 23H46V46H23Z" fill="#3D8BFF" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 23H73V36H52Z" fill="#D8F45A" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 42H73V73H52Z" fill="#FFC23D" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M23 52H46V73H23Z" fill="#FF7A3D" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M28 29H38" fill="none" stroke="#fff" stroke-width="3" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Dashboard</a><a class="nav" href="activities.html"><svg class="stk t-act" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><g class="crown"><path d="M39 7H57Q60 7 60 10V16H36V10Q36 7 39 7Z" fill="#fff" stroke="#fff" stroke-width="11.8" stroke-linejoin="round"/></g><path d="M43 16H53V25H43Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M17 58a31 31 0 1 0 62 0a31 31 0 1 0 -62 0z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M25 58a23 23 0 1 0 46 0a23 23 0 1 0 -46 0z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><g class="shand"><path d="M48 58L63 49" fill="none" stroke="#fff" stroke-width="15.7" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M44.4 58a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z" fill="#fff" stroke="#fff" stroke-width="11.2" stroke-linejoin="round"/><g class="crown"><path d="M39 7H57Q60 7 60 10V16H36V10Q36 7 39 7Z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="2.8" stroke-linejoin="round"/></g><path d="M43 16H53V25H43Z" fill="#CBD5D1" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M17 58a31 31 0 1 0 62 0a31 31 0 1 0 -62 0z" fill="#FF7A3D" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 58a23 23 0 1 0 46 0a23 23 0 1 0 -46 0z" fill="#FFF8E4" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M48 58V38A20 20 0 0 1 65.3 48Z" fill="#D8F45A" opacity="0.95"/><path d="M48 38V42M48 74V78M28 58H32M64 58H68" fill="none" stroke="#0F3D2E" stroke-width="2.4" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/><g class="shand"><path d="M48 58L63 49" fill="none" stroke="#0F3D2E" stroke-width="6.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 58L63 49" fill="none" stroke="#FF4B3A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M44.4 58a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z" fill="#FF4B3A" stroke="#0F3D2E" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 50Q25 42 32 36" fill="none" stroke="#fff" stroke-width="3.4" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Activities</a><a class="nav" href="habits.html"><svg class="stk t-hab" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M20 20H76Q82 20 82 26V78Q82 84 76 84H20Q14 84 14 78V26Q14 20 20 20Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M14 26Q14 20 20 20H76Q82 20 82 26V37H14Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M31 11V26" fill="none" stroke="#fff" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 11V26" fill="none" stroke="#fff" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M36.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M50.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M63.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M23.6 60a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M36.6 60a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#fff" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><g class="chk"><path d="M50.5 71a15.5 15.5 0 1 0 31 0a15.5 15.5 0 1 0 -31 0z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></g><path d="M20 20H76Q82 20 82 26V78Q82 84 76 84H20Q14 84 14 78V26Q14 20 20 20Z" fill="#FFF8E4" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 26Q14 20 20 20H76Q82 20 82 26V37H14Z" fill="#34D3A3" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 31H44" fill="none" stroke="#fff" stroke-width="3" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 11V26" fill="none" stroke="#0F3D2E" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 11V26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 11V26" fill="none" stroke="#0F3D2E" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 11V26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#34D3A3" stroke="#0F3D2E" stroke-width="2" stroke-linejoin="round"/><path d="M36.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#34D3A3" stroke="#0F3D2E" stroke-width="2" stroke-linejoin="round"/><path d="M50.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#34D3A3" stroke="#0F3D2E" stroke-width="2" stroke-linejoin="round"/><path d="M63.6 47a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#34D3A3" stroke="#0F3D2E" stroke-width="2" stroke-linejoin="round"/><path d="M23.6 60a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#34D3A3" stroke="#0F3D2E" stroke-width="2" stroke-linejoin="round"/><path d="M36.6 60a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0z" fill="#34D3A3" stroke="#0F3D2E" stroke-width="2" stroke-linejoin="round"/><path d="M50.8 60a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0z" fill="none" stroke="#0F3D2E" stroke-width="2" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M63.8 60a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0z" fill="none" stroke="#0F3D2E" stroke-width="2" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M23.8 73a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0z" fill="none" stroke="#0F3D2E" stroke-width="2" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M36.8 73a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0z" fill="none" stroke="#0F3D2E" stroke-width="2" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/><g class="chk"><path d="M50.5 71a15.5 15.5 0 1 0 31 0a15.5 15.5 0 1 0 -31 0z" fill="#D8F45A" stroke="#0F3D2E" stroke-width="3" stroke-linejoin="round"/><path d="M58.5 71.5L64.5 77.5L75 64.5" fill="none" stroke="#0F3D2E" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>Habits</a><a class="nav" href="goals.html"><svg class="stk t-goal" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M14 54a32 32 0 1 0 64 0a32 32 0 1 0 -64 0z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M23 54a23 23 0 1 0 46 0a23 23 0 1 0 -46 0z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M31.5 54a14.5 14.5 0 1 0 29 0a14.5 14.5 0 1 0 -29 0z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M39.5 54a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><g transform="translate(46 54) rotate(-45)"><g class="dart"><path d="M0 0H36" fill="none" stroke="#fff" stroke-width="16.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 0L35 -9.5H49L42 0L49 9.5H35Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/></g></g><path d="M14 54a32 32 0 1 0 64 0a32 32 0 1 0 -64 0z" fill="#F0463C" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M23 54a23 23 0 1 0 46 0a23 23 0 1 0 -46 0z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M31.5 54a14.5 14.5 0 1 0 29 0a14.5 14.5 0 1 0 -29 0z" fill="#F0463C" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M39.5 54a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z" fill="#D8F45A" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 40Q26 31 35 26" fill="none" stroke="#fff" stroke-width="3.4" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(46 54) rotate(-45)"><g class="dart"><path d="M0 0H36" fill="none" stroke="#0F3D2E" stroke-width="7.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0H36" fill="none" stroke="#CBD5D1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 0L35 -9.5H49L42 0L49 9.5H35Z" fill="#FFC23D" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 -5.2H44" fill="none" stroke="#fff" stroke-width="2.2" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>Goals</a><a class="nav" href="statistics.html"><svg class="stk t-stat" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M24 54H36V70H24Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M42 40H54V70H42Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M60 26H72V70H60Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 54H36V70H24Z" fill="#9B6BFF" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M42 40H54V70H42Z" fill="#9B6BFF" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M60 26H72V70H60Z" fill="#D8F45A" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 74H76" fill="none" stroke="#0F3D2E" stroke-width="2.6" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 31H44" fill="none" stroke="#0F3D2E" stroke-width="2.6" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Statistics</a><a class="nav" href="learn.html"><svg class="stk t-learn" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M10 28Q32 18 48 28Q64 18 86 28V76Q64 68 48 78Q32 68 10 76Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M16 33Q34 26 46 34V72Q34 65 16 69Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M80 33Q62 26 50 34V72Q62 65 80 69Z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M10 28Q32 18 48 28Q64 18 86 28V76Q64 68 48 78Q32 68 10 76Z" fill="#FFC23D" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 33Q34 26 46 34V72Q34 65 16 69Z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M80 33Q62 26 50 34V72Q62 65 80 69Z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 43Q30 40 40 44M21 52Q30 49 40 53M21 61Q30 58 40 62" fill="none" stroke="#0F3D2E" stroke-width="2.6" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 44Q66 40 75 43M56 53Q66 49 75 52" fill="none" stroke="#0F3D2E" stroke-width="2.6" opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Learn</a><a class="nav" href="import.html"><svg class="stk t-xfer" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M34 68V30M24 40L34 28L44 40" fill="none" stroke="#fff" stroke-width="18.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28V66M52 56L62 68L72 56" fill="none" stroke="#fff" stroke-width="18.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 14H76Q82 14 82 20V76Q82 82 76 82H20Q14 82 14 76V20Q14 14 20 14Z" fill="#19B8AE" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 68V30M24 40L34 28L44 40" fill="none" stroke="#0F3D2E" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 68V30M24 40L34 28L44 40" fill="none" stroke="#FFF4DE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28V66M52 56L62 68L72 56" fill="none" stroke="#0F3D2E" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 28V66M52 56L62 68L72 56" fill="none" stroke="#D8F45A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Import / Export</a>
+<a class="streak streak-rail" href="streak-history.html"><svg class="i" aria-hidden="true"><use href="#flame"/></svg>13<span class="sr"> day streak</span><span aria-hidden="true">day streak</span></a>
+<a class="me" href="settings.html"><span class="avatar" aria-hidden="true">AP</span>Ana Popescu</a></aside>
+<div class="main">
+<header class="topbar"><a class="brand" href="dashboard.html"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#D8F45A"/><path d="M9 24V11M23 24V11M7 12.5h18M7 18.5h18" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round"/></svg>WellTrack</a><span class="topright"><a class="streak" href="streak-history.html"><svg class="i" aria-hidden="true"><use href="#flame"/></svg>13<span class="sr"> day streak</span></a><a class="avatar" href="more.html" aria-label="Ana Popescu, account">AP</a></span></header>
+<main class="page" id="main"><div class="set is-section"><div class="set-list"><div class="set-head"><span class="fx ph-art" id="hart"><svg class="stk t-set" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><g class="cog"><path d="M73.3 45.9L81.7 47.5L81.7 56.5L73.3 58.1A26 26 0 0 1 70.2 65.6L75.0 72.6L68.6 79.0L61.6 74.2A26 26 0 0 1 54.1 77.3L52.5 85.7L43.5 85.7L41.9 77.3A26 26 0 0 1 34.4 74.2L27.4 79.0L21.0 72.6L25.8 65.6A26 26 0 0 1 22.7 58.1L14.3 56.5L14.3 47.5L22.7 45.9A26 26 0 0 1 25.8 38.4L21.0 31.4L27.4 25.0L34.4 29.8A26 26 0 0 1 41.9 26.7L43.5 18.3L52.5 18.3L54.1 26.7A26 26 0 0 1 61.6 29.8L68.6 25.0L75.0 31.4L70.2 38.4A26 26 0 0 1 73.3 45.9z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/></g><path d="M34 52a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z" fill="#fff" stroke="#fff" stroke-width="11.6" stroke-linejoin="round"/><path d="M42.5 52a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z" fill="#fff" stroke="#fff" stroke-width="11.4" stroke-linejoin="round"/><g class="cog"><path d="M73.3 45.9L81.7 47.5L81.7 56.5L73.3 58.1A26 26 0 0 1 70.2 65.6L75.0 72.6L68.6 79.0L61.6 74.2A26 26 0 0 1 54.1 77.3L52.5 85.7L43.5 85.7L41.9 77.3A26 26 0 0 1 34.4 74.2L27.4 79.0L21.0 72.6L25.8 65.6A26 26 0 0 1 22.7 58.1L14.3 56.5L14.3 47.5L22.7 45.9A26 26 0 0 1 25.8 38.4L21.0 31.4L27.4 25.0L34.4 29.8A26 26 0 0 1 41.9 26.7L43.5 18.3L52.5 18.3L54.1 26.7A26 26 0 0 1 61.6 29.8L68.6 25.0L75.0 31.4L70.2 38.4A26 26 0 0 1 73.3 45.9z" fill="#7C6CFF" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 40Q26 31 35 26" fill="none" stroke="#fff" stroke-width="3.4" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M34 52a14 14 0 1 0 28 0a14 14 0 1 0 -28 0z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="2.6" stroke-linejoin="round"/><path d="M42.5 52a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z" fill="#D8F45A" stroke="#0F3D2E" stroke-width="2.4" stroke-linejoin="round"/></g><g class="fxf"><path class="spark s1" d="M9 17Q9.9 21.1 14 22Q9.9 22.9 9 27Q8.1 22.9 4 22Q8.1 21.1 9 17Z"/><path class="spark s2" d="M89 25.5Q89.81 29.19 93.5 30Q89.81 30.81 89 34.5Q88.19 30.81 84.5 30Q88.19 29.19 89 25.5Z"/><path class="spark s3" d="M87 80Q87.72 83.28 91 84Q87.72 84.72 87 88Q86.28 84.72 83 84Q86.28 83.28 87 80Z"/></g></svg></span><div class="set-ht"><h1>Settings</h1><p>Make WellTrack yours.</p></div></div><nav class="set-nav" aria-label="Settings sections"><a class="srow" href="settings-profile.html"><span class="sr-art"><svg class="stk" style="--tilt:-4deg" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M16 86Q16 58 48 58Q80 58 80 86Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M30 36a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M16 86Q16 58 48 58Q80 58 80 86Z" fill="#3D8BFF" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 36a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z" fill="#FFF4DE" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 30Q38 24 44 22" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 72Q28 66 33 63" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="sr-t"><b>Profile</b><small>Your photo and name</small></span><svg class="i" aria-hidden="true"><use href="#chev"/></svg></a><a class="srow" href="settings-appearance.html" aria-current="page"><span class="sr-art"><svg class="stk" style="--tilt:3deg" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M15 50a33 33 0 1 0 66 0a33 33 0 1 0 -66 0z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M15 50a33 33 0 1 0 66 0a33 33 0 1 0 -66 0z" fill="#FFC23D" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M48 17A33 33 0 0 0 48 83Z" fill="#5B66E8" opacity="1"/><path d="M29.5 40a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z" fill="#3B44B8" opacity="0.8"/><path d="M27 58a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z" fill="#3B44B8" opacity="0.8"/><path d="M37.6 68a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z" fill="#3B44B8" opacity="0.8"/><path d="M48 17V83" fill="none" stroke="#0F3D2E" stroke-width="3" opacity="0.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 36L72 30M62 50H76M60 64L72 70" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 34Q26 26 33 22" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="sr-t"><b>Appearance</b><small>Light, dark or follow your device</small></span><svg class="i" aria-hidden="true"><use href="#chev"/></svg></a><a class="srow" href="settings-account.html"><span class="sr-art"><svg class="stk" style="--tilt:-3deg" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="body"><path d="M33 46V36A15 15 0 0 1 63 36V46" fill="none" stroke="#fff" stroke-width="18.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 46H70Q75 46 75 51V79Q75 85 69 85H27Q21 85 21 79V51Q21 46 26 46Z" fill="#fff" stroke="#fff" stroke-width="12.5" stroke-linejoin="round"/><path d="M41.5 63a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M48 66V74" fill="none" stroke="#fff" stroke-width="15.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 46V36A15 15 0 0 1 63 36V46" fill="none" stroke="#0F3D2E" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 46V36A15 15 0 0 1 63 36V46" fill="none" stroke="#CBD5D1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 46H70Q75 46 75 51V79Q75 85 69 85H27Q21 85 21 79V51Q21 46 26 46Z" fill="#19B8AE" stroke="#0F3D2E" stroke-width="3.5" stroke-linejoin="round"/><path d="M41.5 63a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z" fill="#0F3D2E" stroke="#0F3D2E" stroke-width="1" stroke-linejoin="round"/><path d="M48 66V74" fill="none" stroke="#0F3D2E" stroke-width="6.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 66V74" fill="none" stroke="#0F3D2E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 55H42" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="sr-t"><b>Account</b><small>Password and signing out</small></span><svg class="i" aria-hidden="true"><use href="#chev"/></svg></a></nav></div><div class="set-pane"><header class="pane-h"><a class="back" href="settings.html"><svg class="i" aria-hidden="true"><use href="#chev"/></svg>Settings</a><h2>Appearance</h2><p class="muted">Choose how WellTrack looks.</p></header><section class="card pane-card" aria-label="Appearance"><div class="field"><span class="lab" id="thl">Theme</span><div class="seg" role="group" aria-labelledby="thl" id="themeseg"><button type="button" data-v="light" aria-pressed="false">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button><button type="button" data-v="system" aria-pressed="true">System</button></div><p class="muted small">System follows your device and changes with it.</p></div></section></div></div></main>
+</div></div><nav class="tabbar" aria-label="Main"><a href="dashboard.html"><svg class="i" aria-hidden="true"><use href="#home"/></svg><span>Home</span></a><a href="habits.html"><svg class="i" aria-hidden="true"><use href="#habit"/></svg><span>Habits</span></a><a class="fab" href="log.html" aria-label="Log activity"><svg class="i" aria-hidden="true"><use href="#plus"/></svg></a><a href="goals.html"><svg class="i" aria-hidden="true"><use href="#goal"/></svg><span>Goals</span></a><a href="more.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#more"/></svg><span>More</span></a></nav>
+<script src="app.js"></script><script>
+(function(){
+var qa=function(s){return[].slice.call(document.querySelectorAll(s))};
+function play(el){el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('go')},1700)}
+window.addEventListener('load',function(){var h=document.getElementById('hart');if(h)play(h)});
+qa('.srow').forEach(function(r){r.addEventListener('mouseenter',function(){var a=r.querySelector('.stk');a&&play(r)})});
+qa('.eye').forEach(function(b){b.addEventListener('click',function(){var i=b.parentNode.querySelector('input');var show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-label',show?'Hide password':'Show password')})});
+var seg=document.getElementById('themeseg');
+if(seg){var r=document.documentElement;seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+qa('#themeseg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+var v=b.dataset.v;try{v==='system'?localStorage.removeItem('wt-theme'):localStorage.setItem('wt-theme',v)}catch(_){}
+r.setAttribute('data-theme',(v==='system'?matchMedia('(prefers-color-scheme: dark)').matches:v==='dark')?'dark':'light')})}
+})();
+</script></body></html>

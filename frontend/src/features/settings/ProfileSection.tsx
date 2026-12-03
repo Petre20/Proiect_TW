@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { meQuery } from '@/features/auth/queries'
+import { SectionHeader } from './components/SectionHeader'
+import { SettingsCard } from './components/SettingsCard'
 import { useRemoveAvatar, useUpdateName, useUploadAvatar } from './mutations'
 import { AVATAR_TYPES, profileSchema, type ProfileValues } from './schemas'
 
@@ -41,18 +43,16 @@ export function Component() {
   const photoBusy = uploadAvatar.isPending || removeAvatar.isPending
 
   return (
-    <main className="mx-auto grid max-w-3xl gap-6 p-4 lg:p-10">
-      <header className="grid gap-1">
-        <h1 className="text-3xl">Profile and settings</h1>
-        <p className="text-muted-foreground">Manage your account.</p>
-      </header>
-
-      <section aria-labelledby="account-title" className="grid gap-6 rounded-3xl border-2 border-border bg-card p-5 lg:p-8">
-        <h2 id="account-title" className="text-xl">Account</h2>
-
-        <div className="flex flex-wrap items-center gap-5">
-          <Avatar name={user.name} src={user.avatar_url} className="size-24 text-3xl" />
-          <div className="grid gap-2">
+    <>
+      <SectionHeader title="Profile" hint="Your photo and name." />
+      <SettingsCard label="Profile">
+        <div className="flex flex-wrap items-center gap-4.5">
+          <Avatar
+            name={user.name}
+            src={user.avatar_url}
+            className="size-24 rounded-[30px] text-3xl shadow-[0_5px_0_var(--brand-ink-edge)]"
+          />
+          <div className="grid min-w-0 gap-2">
             <div className="flex flex-wrap gap-2">
               <Button type="button" variant="outline" size="sm" disabled={photoBusy} onClick={() => fileInput.current?.click()}>
                 {uploadAvatar.isPending ? 'Uploading…' : 'Upload photo'}
@@ -65,13 +65,7 @@ export function Component() {
             </div>
             <p className="text-sm text-muted-foreground">JPEG, PNG or WebP, up to 5 MB.</p>
           </div>
-          <input
-            ref={fileInput}
-            type="file"
-            accept={AVATAR_TYPES.join(',')}
-            hidden
-            onChange={onPhotoSelected}
-          />
+          <input ref={fileInput} type="file" accept={AVATAR_TYPES.join(',')} hidden onChange={onPhotoSelected} />
         </div>
         <FormError message={uploadAvatar.error?.message ?? removeAvatar.error?.message} />
 
@@ -89,7 +83,7 @@ export function Component() {
             {updateName.isPending ? 'Saving…' : 'Save changes'}
           </Button>
         </form>
-      </section>
-    </main>
+      </SettingsCard>
+    </>
   )
 }
