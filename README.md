@@ -51,6 +51,10 @@ Sistemul include doua roluri:
 - Sistem de realizari si insigne virtuale.
 - Compararea progresului intre diferite perioade.
 
+### Stare curenta
+
+Versiunea beta cuprinde: autentificarea (cu verificare prin email si Google), activitatile, obiceiurile, obiectivele (inclusiv editarea lor), dashboard-ul si setarile de profil. Raman pentru dupa beta ecranul Statistics (API-ul exista), import/export CSV, administrarea conturilor, Learn si onboarding-ul. Tabelele de stare pe fiecare cerinta sunt in [docs/implementation-plan.md](docs/implementation-plan.md), sectiunea 9.
+
 ## 5. Tehnologii utilizate
 
 | Componenta | Tehnologii |
@@ -79,7 +83,7 @@ Comunicarea dintre frontend si backend se realizeaza prin cereri HTTP, folosind 
 |---|---|
 | `frontend/` | aplicatia React, vezi [frontend/README.md](frontend/README.md) |
 | `backend/` | API-ul FastAPI, migrarile si testele, vezi [backend/README.md](backend/README.md) |
-| `design/mockups/` | machete HTML statice pentru directia vizuala a ecranelor |
+| `design/mockups/` | machete HTML statice pentru directia vizuala a ecranelor; din ele se exporta stickerele SVG folosite in aplicatie (`python3 sticker_export.py`) |
 | `docs/` | cerinte, cazuri de utilizare, model de date, arhitectura si planul de implementare |
 
 ## 6. Rularea proiectului

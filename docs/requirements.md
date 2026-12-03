@@ -90,3 +90,16 @@ Cerintele nefunctionale descriu calitatea aplicatiei si conditiile in care aceas
 - Statistics include totaluri, serii pe zi/saptamana/luna, date zilnice pentru calendar si distributia activitatilor pe tipuri. Comparatiile intre perioade si obiectivele atinse in perioade istorice sunt amanate.
 - Intervalul este inclusiv, implicit saptamana curenta. Un interval explicit necesita ambele limite, strict `YYYY-MM-DD`, maximum 366 de zile. Filtrul dupa tip afecteaza numai activitatile, nu bifarile obiceiurilor.
 - Lipsa datelor produce indicatori zero si liste goale unde nu exista elemente. Modificarile si stergerile se reflecta la urmatoarea cerere. Toate datele sunt limitate la contul autentificat.
+
+## 10. Domeniul versiunii beta
+
+Beta cuprinde ce este deja construit: RF-01 – RF-10, RF-14 si setarile de profil, inclusiv editarea unui obiectiv (RF-08, completa). Celelalte cerinte raman in plan, dar sunt **in afara beta** si se implementeaza dupa ea:
+
+| Cerinta | Stare |
+|---|---|
+| RF-11 – ecranul Statistics | Dupa beta. API-ul `GET /api/statistics` exista deja; ecranul nu este construit. |
+| RF-04 – gestionarea tipurilor de activitati in interfata | Dupa beta. Aplicatia foloseste tipurile implicite. |
+| RF-12 – import / export CSV | Dupa beta. |
+| RF-13 – administrarea conturilor | Dupa beta. |
+| RF-15, RF-16 – calendar si compararea perioadelor | Dupa beta. RF-16 este acoperita doar de comparatia saptamanii din Dashboard. |
+| Schimbarea parolei, Learn, articole, onboarding | Dupa beta. Schimbarea parolei necesita si un endpoint nou in backend. |

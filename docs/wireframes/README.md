@@ -7,10 +7,13 @@ Mock-up-urile complete sunt în Figma:
 
 Sunt **12 ecrane pentru desktop** (1280 × 820) și **7 ecrane pentru mobil** (390 px lățime). Textele din interfață sunt în engleză, așa cum apar în mock-up-uri.
 
+> **Notă.** Aceste mock-up-uri sunt o schiță inițială: păstrează lista ecranelor și funcționalitățile, nu aspectul. Interfața construită le înlocuiește; direcția vizuală actuală este în `design/mockups/` (machete HTML), iar starea fiecărui ecran este în `docs/implementation-plan.md`, secțiunea 9. Diferențele de navigare sunt descrise mai jos.
+
 ## Cum este organizată aplicația
 
 - **Desktop:** navigarea se face printr-un **sidebar în stânga**, prezent pe toate ecranele după autentificare. Sus are logo-ul WellTrack, apoi secțiunile *Dashboard, Activities, Habits, Goals, Statistics, Learn, Import / Export*. Secțiunea în care se află utilizatorul este evidențiată. Jos, în sidebar, se află numele utilizatorului, cu acces la *Profile and settings*. Conținutul paginii se afișează în dreapta sidebar-ului.
-- **Mobil:** o bară jos, cu patru taburi: *Home, Activities, Goals, More*. Restul secțiunilor (Habits, Statistics, Import / Export, Learn, Profile) sunt în tabul *More*.
+- **Mobil:** o bară jos, cu taburile *Home, Habits, Goals, More* și, la mijloc, butonul mare *Log activity*. Restul secțiunilor (Activities, Statistics, Import / Export, Learn, Settings) sunt în tabul *More*, care rămâne evidențiat pe paginile lor. *(Schița inițială avea patru taburi: Home, Activities, Goals, More.)*
+- **Setări:** ecranul *Profile and settings* din schiță a devenit **Settings**, cu trei secțiuni care se deschid separat: *Profile* (poză și nume), *Appearance* (temă) și *Account* (email, deconectare). Pe mobil lista și o secțiune nu apar împreună; de la 1024 px apar alăturat.
 - **Administrator:** același sidebar, la care se adaugă o secțiune *Administration*, cu *Users* și *Articles*.
 
 ---
