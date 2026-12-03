@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
-import { stickerKeyFor } from '@/components/stickers/lookup'
 import { Button } from '@/components/ui/button'
 import type { ActivityType } from '@/features/activities/types'
 import type { Habit } from '@/features/habits/types'
 import { useHabitSticker } from '@/features/habits/use-habit-sticker'
 import { cn } from '@/lib/utils'
-import { isUnsaved } from '@/features/habits/lib/habits'
 import {
   countsText,
   formatAmount,
@@ -17,15 +15,16 @@ import {
   periodText,
   quickTargets,
   reviewStart,
+  sourcePatch,
   startText,
   targetError,
   targetText,
   toInput,
   unitsFor,
   type Draft,
-  type SourceOption,
 } from '../lib/draft'
 import { startingDraft } from '../lib/presets'
+import { sourceOptions } from '../lib/sources'
 import { useCreateGoal } from '../mutations'
 import { GoalCreated } from './GoalCreated'
 import { GoalPreview } from './GoalPreview'
@@ -56,26 +55,7 @@ export function GoalForm({ types, habits, preset }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
   const firstRender = useRef(true)
 
-  const options: SourceOption[] = [
-    { key: 'any', kind: 'any', id: null, label: 'Any activity', stickerKey: null },
-    ...types.map((type) => ({
-      key: `type:${type.id}`,
-      kind: 'type' as const,
-      id: type.id,
-      label: type.name,
-      stickerKey: stickerKeyFor(type.name),
-    })),
-    ...habits
-      .filter((habit) => habit.is_active && !isUnsaved(habit))
-      .map((habit) => ({
-        key: `habit:${habit.id}`,
-        kind: 'habit' as const,
-        id: habit.id,
-        label: habit.name,
-        stickerKey: stickerOf(habit),
-        weekdays: habit.weekdays,
-      })),
-  ]
+  const options = sourceOptions(types, habits, stickerOf)
   const source = options.find((option) => option.key === draft.sourceKey) ?? options[0]
 
   const targetProblem = targetError(draft, source, today)
@@ -93,9 +73,7 @@ export function GoalForm({ types, habits, preset }: Props) {
   }
 
   function pickSource(key: string) {
-    const units = unitsFor(options.find((option) => option.key === key) ?? source)
-    if (units.includes(draft.unit)) change({ sourceKey: key })
-    else change({ sourceKey: key, unit: units.includes('minutes') ? 'minutes' : units[0], target: null })
+    change(sourcePatch(draft, options.find((option) => option.key === key) ?? source))
   }
 
   function goTo(next: number) {

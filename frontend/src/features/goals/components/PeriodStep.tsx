@@ -25,7 +25,8 @@ type Props = {
   endInDays: number
   note: string
   onPeriod: (period: GoalPeriod) => void
-  onStart: (days: number) => void
+  /** Leave it out to keep the start date as it is. */
+  onStart?: (days: number) => void
   onEnd: (days: number) => void
 }
 
@@ -43,18 +44,20 @@ export function PeriodStep({ period, startInDays, endInDays, note, onPeriod, onS
         <SegmentedControl value={period} onChange={onPeriod} options={PERIODS} labelledBy={periodId} />
       </Field>
 
-      <Field>
-        <span id={startId} className="text-label font-bold">
-          Starts
-        </span>
-        <div role="group" aria-labelledby={startId} className="flex flex-wrap gap-2">
-          {START_CHOICES.map((choice) => (
-            <ChoiceChip key={choice.value} pressed={startInDays === choice.value} onClick={() => onStart(choice.value)}>
-              {choice.label}
-            </ChoiceChip>
-          ))}
-        </div>
-      </Field>
+      {onStart && (
+        <Field>
+          <span id={startId} className="text-label font-bold">
+            Starts
+          </span>
+          <div role="group" aria-labelledby={startId} className="flex flex-wrap gap-2">
+            {START_CHOICES.map((choice) => (
+              <ChoiceChip key={choice.value} pressed={startInDays === choice.value} onClick={() => onStart(choice.value)}>
+                {choice.label}
+              </ChoiceChip>
+            ))}
+          </div>
+        </Field>
+      )}
 
       <Collapse open={period === 'custom'} gap="0.75rem">
         <Field>

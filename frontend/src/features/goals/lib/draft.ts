@@ -60,6 +60,13 @@ export function unitsFor(source: SourceOption): GoalUnit[] {
   return ['sessions', 'minutes', 'km']
 }
 
+/** Picking another source keeps the unit when it still fits, otherwise falls back to one that does. */
+export function sourcePatch(draft: Draft, source: SourceOption): Partial<Draft> {
+  const units = unitsFor(source)
+  if (units.includes(draft.unit)) return { sourceKey: source.key }
+  return { sourceKey: source.key, unit: units.includes('minutes') ? 'minutes' : units[0], target: null }
+}
+
 export type SourceKind = 'any' | 'type' | 'habit'
 
 export type SourceOption = {

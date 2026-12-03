@@ -36,6 +36,7 @@ export const router = createBrowserRouter([
           { path: 'habits/:id/edit', lazy: () => import('@/features/habits/EditHabitPage') },
           { path: 'goals', lazy: () => import('@/features/goals/GoalsPage') },
           { path: 'goals/new', lazy: () => import('@/features/goals/NewGoalPage') },
+          { path: 'goals/:id/edit', lazy: () => import('@/features/goals/EditGoalPage') },
           { path: 'goals/reached', lazy: () => import('@/features/goals/ReachedPage') },
           { path: 'statistics', lazy: () => import('@/features/statistics/StatisticsPage') },
           { path: 'learn', lazy: () => import('@/features/learn/LearnPage') },
