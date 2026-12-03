@@ -10,7 +10,7 @@ export const KNOWN_ROUTES: KnownRoute[] = [
   { path: '/statistics', label: 'Statistics' },
   { path: '/learn', label: 'Learn' },
   { path: '/import-export', label: 'Import / Export' },
-  { path: '/profile', label: 'Profile' },
+  { path: '/settings', label: 'Settings' },
   { path: '/more', label: 'More' },
 ]
 

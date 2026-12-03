@@ -41,8 +41,16 @@ export const router = createBrowserRouter([
           { path: 'learn', lazy: () => import('@/features/learn/LearnPage') },
           { path: 'learn/:slug', lazy: () => import('@/features/learn/ArticlePage') },
           { path: 'import-export', lazy: () => import('@/features/import-export/ImportExportPage') },
-          { path: 'profile', lazy: () => import('@/features/profile/ProfilePage') },
-          { path: 'more', lazy: () => import('@/features/more/MorePage') },
+          {
+            path: 'settings',
+            lazy: () => import('@/features/settings/SettingsLayout'),
+            children: [
+              { index: true, lazy: () => import('@/features/settings/ProfileSection') },
+              { path: 'profile', lazy: () => import('@/features/settings/ProfileSection') },
+              { path: 'appearance', lazy: () => import('@/features/settings/AppearanceSection') },
+              { path: 'account', lazy: () => import('@/features/settings/AccountSection') },
+            ],
+          },          { path: 'more', lazy: () => import('@/features/more/MorePage') },
           {
             path: 'admin',
             loader: requireAdmin,
