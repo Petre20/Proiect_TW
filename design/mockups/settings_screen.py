@@ -39,6 +39,8 @@ def art_account(c="#19B8AE"):
     ]
 
 
+ART = {"profile": art_profile(), "appearance": art_appearance(), "account": art_account()}
+
 SECTIONS = [
     ("profile", "Profile", "Your photo and name", art_profile),
     ("appearance", "Appearance", "Light, dark or follow your device", art_appearance),

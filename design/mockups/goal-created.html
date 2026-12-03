@@ -187,6 +187,8 @@
 .cog{transform-box:fill-box;transform-origin:center}
 :is(.hs.go) .t-set .cog{animation:cogturn .8s cubic-bezier(.3,.8,.3,1) both}
 :is(.hs.go) .t-set .spark{animation-delay:.5s}
+.t-dash .body,.t-stat .body,.t-learn .body,.t-xfer .body,.t-users .body,.t-docs .body{transform-origin:48px 50px}
+:is(.hs.go) .t-dash .body,:is(.hs.go) .t-stat .body,:is(.hs.go) .t-learn .body,:is(.hs.go) .t-xfer .body,:is(.hs.go) .t-users .body,:is(.hs.go) .t-docs .body{animation:pop .5s var(--ease) both}
 @keyframes cogturn{0%{transform:none}55%{transform:rotate(52deg)}78%{transform:rotate(42deg)}100%{transform:rotate(45deg)}}
 
 @media (prefers-reduced-motion:reduce){.stk,.pk{transition:none}.fxb,.fxf{display:none}.body,.spin,.pl,.pr,.pg,.sprout,.z1,.z2,.f1,.f2,.f3,.pen,.drop,.tom,.hand,.slash,.sun,.pwr,.shand,.crown,.chk,.dart,.cog{animation:none!important}}

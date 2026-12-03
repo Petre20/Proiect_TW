@@ -35,15 +35,21 @@ def ico(name, cls="i"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#{name}"/></svg>'
 
 
-NAV = [("dashboard", "Dashboard", "home"), ("activities", "Activities", "activity"), ("habits", "Habits", "habit"),
-       ("goals", "Goals", "goal"), ("statistics", "Statistics", "stats"), ("learn", "Learn", "learn"),
-       ("import", "Import / Export", "transfer")]
+NAV = [("dashboard", "Dashboard", "dash"), ("activities", "Activities", "act"), ("habits", "Habits", "hab"),
+       ("goals", "Goals", "goal"), ("statistics", "Statistics", "stat"), ("learn", "Learn", "learn"),
+       ("import", "Import / Export", "xfer")]
+
+
+def rail_art(key):
+    import stickers as S
+    t = next(p for p in S.PAGES if p[0] == key)
+    return S.sticker(t[2](t[3]), key, ("", ""))
 MORE_GROUP = {"more", "activities", "statistics", "learn", "import"}
 
 
 def shell(title, active, body, *, tabbar=True, head="", script="", lang_desc="WellTrack"):
     rail = "".join(
-        f'<a class="nav" href="{k}.html"{" aria-current=\"page\"" if k == active else ""}>{ico(i)}{n}</a>'
+        f'<a class="nav" href="{k}.html"{" aria-current=\"page\"" if k == active else ""}>{rail_art(i)}{n}</a>'
         for k, n, i in NAV)
     def tab(href, key, label, icon):
         cur = ' aria-current="page"' if (active == key or (key == "more" and active in MORE_GROUP)) else ""
