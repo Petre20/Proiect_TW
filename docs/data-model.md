@@ -30,7 +30,8 @@ Stocheaza informatiile necesare autentificarii, verificarii emailului, administr
 | `id` | BIGINT (PK) | Identificator unic |
 | `name` | VARCHAR(100) | Numele utilizatorului |
 | `email` | VARCHAR(255) | Adresa de email |
-| `password_hash` | TEXT | Hash-ul parolei |
+| `password_hash` | TEXT, NULL | Hash-ul parolei; `NULL` pentru conturile create doar prin Google |
+| `google_sub` | VARCHAR(255), NULL, UNIQUE | Identificatorul contului Google, pentru autentificarea cu Google |
 | `role` | VARCHAR(20) | `user` sau `admin` |
 | `is_active` | BOOLEAN | Starea contului |
 | `email_verified` | BOOLEAN | Indica daca emailul a fost verificat |
@@ -46,7 +47,8 @@ Stocheaza informatiile necesare autentificarii, verificarii emailului, administr
 - `is_active` are implicit valoarea `TRUE`.
 - `email_verified` are implicit valoarea `FALSE`.
 - Un cont dezactivat nu poate accesa aplicatia.
-- Autentificarea este permisa numai dupa verificarea emailului.
+- Un cont are cel putin o metoda de autentificare: `password_hash` sau `google_sub`.
+- Autentificarea este permisa numai dupa verificarea emailului. Conturile create prin Google sunt marcate ca verificate la creare.
 - Campurile tokenului si expirarii sunt fie ambele completate, fie ambele `NULL`.
 - Un utilizator poate avea un singur token de verificare valid la un moment dat.
 - `interests` este obligatoriu si are implicit valoarea unui tablou gol (`{}`).
@@ -472,7 +474,15 @@ Backend-ul FastAPI va expune un API REST cu prefixul `/api`. Rutele din tabelele
 | `POST` | `/auth/resend-verification` | Primeste adresa de email si solicita trimiterea unui token nou de verificare, invalidandu-l pe cel anterior. | Public |
 | `POST` | `/auth/login` | Verifica emailul, parola si starea contului, creeaza sesiunea si seteaza cookie-ul `HttpOnly`. | Public |
 | `POST` | `/auth/logout` | Invalideaza sesiunea curenta si elimina cookie-ul de autentificare. | Utilizator autentificat |
-| `GET` | `/auth/me` | Returneaza datele contului autentificat, inclusiv rolul, fara parola hash-uita sau tokenuri. | Utilizator autentificat |
+| `GET` | `/auth/me` | Returneaza datele contului autentificat, inclusiv rolul si `avatar_url`, fara parola hash-uita sau tokenuri. | Utilizator autentificat |
+| `GET` | `/auth/google/start` | Porneste autentificarea cu Google si redirectioneaza catre Google. | Public |
+| `GET` | `/auth/google/callback` | Primeste raspunsul Google, creeaza sau gaseste contul, creeaza sesiunea si redirectioneaza catre aplicatie. | Public |
+| `PATCH` | `/users/me` | Modifica numele utilizatorului curent (1-100 de caractere). Emailul nu poate fi modificat. | Utilizator autentificat |
+| `PUT` | `/users/me/avatar` | Inlocuieste poza de profil; corpul cererii este fisierul (JPEG, PNG sau WebP, cel mult 5 MB). | Utilizator autentificat |
+| `GET` | `/users/me/avatar` | Returneaza poza de profil a utilizatorului curent. | Utilizator autentificat |
+| `DELETE` | `/users/me/avatar` | Elimina poza de profil. | Utilizator autentificat |
+
+**Neimplementat (necesar pentru Setari):** `POST /users/me/password` cu `current_password` si `new_password`, care raspunde `204`, iar la parola curenta gresita `400` sau `422` cu eroare pe camp, niciodata `401` (interfata trateaza orice `401` ca sesiune expirata). `UserOutput` ar trebui sa contina si `has_password`, pentru ca un cont Google nu are parola.
 
 ### 2.7.2. Tipuri de activitati si activitati efectuate
 

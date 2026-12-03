@@ -65,7 +65,19 @@ flowchart TB
 - Gestionarea navigării și a stării interfeței.
 - Adaptarea interfeței pentru desktop și dispozitive mobile.
 
-**Tehnologii:** React, JavaScript, HTML5, CSS3.
+**Tehnologii:** React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, React Router, TanStack Query, Zustand, react-hook-form și zod. Lista completă este în `frontend/README.md`.
+
+**Organizarea codului (`frontend/src/`):**
+
+| Director | Rol |
+|---|---|
+| `app/` | Rutele (`router.tsx`), layout-urile, protecția rutelor (`guards.ts`), clientul de cache și furnizorii globali. |
+| `features/<ecran>/` | Câte un director pe ecran: `auth`, `habits`, `goals`, `activities`, `dashboard`, `settings` ș.a. Fiecare își are apelurile către API în `api.ts`, cheile și interogările în `queries.ts`, scrierile în `mutations.ts` și tipurile în `types.ts`. |
+| `components/` | Piese comune: primitivele shadcn (`ui/`), câmpurile de formular, selectoarele de dată și oră, stickerele SVG. |
+| `lib/`, `hooks/`, `stores/` | Funcții de ajutor (`http.ts` este singurul loc care apelează rețeaua), hook-uri comune și două mici stări Zustand (fereastra de autentificare și pozele alese pentru obiceiuri). |
+| `api/schema.d.ts` | Tipurile generate din schema OpenAPI a backend-ului (`npm run gen:api`). |
+
+**Reguli de lucru:** componentele nu apelează `http` direct; ele folosesc interogări (`useQuery`) și hook-uri de mutație. Statisticile și seriile (streak) se calculează în backend, nu în browser. La schimbări, interfața actualizează cache-ul imediat (optimist) și revine la starea anterioară dacă serverul refuză cererea.
 
 ### 3.2. Backend – FastAPI
 
@@ -99,11 +111,13 @@ PostgreSQL va stoca informațiile necesare funcționării aplicației.
 | `habit_schedule` | Programarea obiceiurilor |
 | `habit_completions` | Istoricul realizării obiceiurilor |
 | `goals` | Obiectivele personale |
-| `articles` | Articole educative |
+| `articles` | Articole educative (planificat, încă neimplementat) |
 
-Accesul la baza de date se realizează exclusiv prin backend, utilizând interogări parametrizate sau un ORM.
+Accesul la baza de date se realizează exclusiv prin backend, prin SQLAlchemy, cu migrări Alembic (`backend/migrations/`).
 
-Modelul relațional este documentat separat în `docs/database.md`.
+Poza de profil nu se păstrează în PostgreSQL: baza de date reține doar cheia obiectului (`users.avatar_key`), iar fișierul este într-un depozit de obiecte, accesat prin backend.
+
+Modelul relațional este documentat separat în `docs/data-model.md`.
 
 
 ### 3.4. Serviciul de email – Resend (Opțional)
@@ -131,6 +145,12 @@ Aplicația utilizează autentificare session-based, cu sesiuni stocate în Postg
 6. La cererile următoare, backend-ul validează sesiunea și drepturile utilizatorului.
 
 La deconectare, sesiunea este invalidată, iar cookie-ul este eliminat.
+
+Cererile care modifică date trebuie să trimită antetul `X-Requested-With: WellTrack`, altfel backend-ul răspunde `403`. Clientul HTTP al frontend-ului îl adaugă singur. Un răspuns `401` în afara apelurilor de sesiune (`/auth/me`, `/auth/login`, `/auth/logout`) înseamnă sesiune expirată: interfața deschide fereastra de reconectare și păstrează pagina curentă.
+
+**Autentificarea cu Google.** Butonul „Continue with Google” duce la `/api/auth/google/start`. Backend-ul conduce tot fluxul OAuth, iar `/api/auth/google/callback` creează aceeași sesiune cu cookie `HttpOnly`. Un cont Google are `users.google_sub` și poate să nu aibă `password_hash`.
+
+**Protecția rutelor.** Rutele aplicației sunt protejate în frontend de un loader (`requireAuth`), care folosește același cache ca restul interfeței. Un vizitator este trimis la `/auth?next=<pagina cerută>`, iar după autentificare ajunge la pagina cerută sau la dashboard. Protecția adevărată rămâne în backend (RNF-01); cea din frontend doar evită ecranele goale.
 
 ### 4.2. Fluxul de înregistrare a unei activități
 

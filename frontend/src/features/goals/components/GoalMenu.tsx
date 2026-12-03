@@ -1,18 +1,20 @@
-import { MoreHorizontal, Pause, Play, Trash2 } from 'lucide-react'
+import { MoreHorizontal, Pause, Pencil, Play, Trash2 } from 'lucide-react'
 import { DropdownMenu } from 'radix-ui'
+import { Link } from 'react-router'
 import { cn } from '@/lib/utils'
 
 const ITEM =
   'flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-label font-bold outline-none data-[highlighted]:bg-muted [&_svg]:size-4.5'
 
 type Props = {
+  goalId: number
   goalName: string
   paused: boolean
   onToggle: () => void
   onDelete: () => void
 }
 
-export function GoalMenu({ goalName, paused, onToggle, onDelete }: Props) {
+export function GoalMenu({ goalId, goalName, paused, onToggle, onDelete }: Props) {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
@@ -30,6 +32,12 @@ export function GoalMenu({ goalName, paused, onToggle, onDelete }: Props) {
             'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
           )}
         >
+          <DropdownMenu.Item asChild className={ITEM}>
+            <Link to={`/goals/${goalId}/edit`}>
+              <Pencil aria-hidden="true" />
+              Edit
+            </Link>
+          </DropdownMenu.Item>
           <DropdownMenu.Item onSelect={onToggle} className={ITEM}>
             {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
             {paused ? 'Resume' : 'Pause'}

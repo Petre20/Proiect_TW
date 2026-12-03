@@ -40,6 +40,24 @@ export function useCreateGoal() {
   })
 }
 
+export function useUpdateGoal() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, input }: { id: number; input: GoalInput }) => goalsApi.update(id, input),
+    onMutate: ({ id, input }) =>
+      changeList(queryClient, (list) =>
+        list.map((goal) =>
+          goal.id === id ? { ...draftGoal(input, id), is_active: goal.is_active, created_at: goal.created_at } : goal,
+        ),
+      ),
+    onError: (error, _variables, rollback) => {
+      rollback?.()
+      toast.error(`Could not save the goal. ${errorMessage(error)}`)
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: goalKeys.all }),
+  })
+}
+
 function useSetActive() {
   const queryClient = useQueryClient()
   return useMutation({

@@ -38,7 +38,7 @@ export function sourceOf(goal: Goal, { types, habits, stickerOf }: Sources): Sou
 
 const PERIOD_WORD = { daily: 'Today', weekly: 'This week', monthly: 'This month', custom: 'This period' }
 
-const daysBetween =(from: Date, to: Date) => Math.round((to.getTime() - from.getTime()) / 864e5)
+export const daysBetween = (from: Date, to: Date) => Math.round((to.getTime() - from.getTime()) / 864e5)
 
 // until the server answers, a new goal shows as untouched
 function fallbackProgress(goal: Goal): GoalProgress {

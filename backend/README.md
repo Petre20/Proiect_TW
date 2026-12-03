@@ -1,6 +1,8 @@
 # Backend WellTrack
 
-Backend-ul foloseste FastAPI, SQLAlchemy, Alembic si PostgreSQL. Sunt implementate tabelele `users` si `sessions`, inregistrarea, verificarea emailului, autentificarea prin cookie, datele utilizatorului curent si logout-ul.
+Backend-ul foloseste FastAPI, SQLAlchemy, Alembic si PostgreSQL. Migrarile `0001`–`0008` creeaza `users`, `sessions`, conturile Google, `activity_types`, `activities`, poza de profil, `habits` (cu programarea si realizarile) si `goals`.
+
+Sunt implementate: inregistrarea, verificarea emailului, autentificarea prin cookie si cu Google, profilul (nume si poza), tipurile de activitati si activitatile, obiceiurile si bifarea lor, obiectivele cu progresul, streak-ul general, dashboard-ul si statisticile. Lipsesc inca: schimbarea parolei, import/export CSV, administrarea conturilor, articolele si actualizarea intereselor. Lista endpoint-urilor este in `docs/data-model.md`, sectiunea 2.7.
 
 ## 1. Mediul Python
 
@@ -116,7 +118,7 @@ Implicit, `EMAIL_DELIVERY=local`: nu se trimit emailuri pe internet. Continutul 
    {"name": "Test User", "email": "test@example.com", "password": "O-parola-de-test-2026!"}
    ```
 
-3. Deschide cel mai recent fisier JSON din `.local/emails/`. Campul `verification_url` contine `token=...`; copiaza valoarea tokenului. Linkul vizeaza viitoarea pagina React `/verify-email`, care nu este implementata in backend.
+3. Deschide cel mai recent fisier JSON din `.local/emails/`. Campul `verification_url` contine `token=...`; copiaza valoarea tokenului. Linkul duce la pagina React `/auth/verify-email` (adresa din `FRONTEND_URL`), care trimite tokenul la `POST /api/auth/verify-email`.
 4. Executa `POST /api/auth/verify-email`, cu acelasi header si corpul `{"token": "valoarea-copiata"}`.
 5. Executa `POST /api/auth/login` cu emailul, parola si acelasi header. Browserul pastreaza cookie-ul `welltrack_session`.
 6. Executa `GET /api/auth/me`, apoi `POST /api/auth/logout`. Dupa logout, `/me` raspunde cu 401.

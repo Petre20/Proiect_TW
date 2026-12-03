@@ -61,7 +61,7 @@ export function GoalCardView({ card, onToggle, onDelete }: Props) {
           </p>
         </div>
 
-        {!unsaved && <GoalMenu goalName={goal.name} paused={paused} onToggle={onToggle} onDelete={onDelete} />}
+        {!unsaved && <GoalMenu goalId={goal.id} goalName={goal.name} paused={paused} onToggle={onToggle} onDelete={onDelete} />}
       </div>
 
       {!unsaved &&
